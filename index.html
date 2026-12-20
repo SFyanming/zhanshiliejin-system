@@ -1,0 +1,3079 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="1Eluwey9o45QadfRFaDsaD">
+<head data-page-node-id="Auled1JKhY43MdoE2TFoQu">
+<meta charset="UTF-8" data-page-node-id="6bQ68uwKJEAnFZ1WkwcFXk">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" data-page-node-id="4SNgaSGxZbJBk7zxTECL5G">
+<title>斩势猎金作战系统</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+ background:linear-gradient(160deg,#fff7ee 0%,#ffedd5 45%,#ffe8d6 100%);
+ min-height:100vh;color:#3a2a20;padding:0 0 28px}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px}
+
+/* ── Hero：冰火两重天 ── */
+.hero{background:
+ radial-gradient(46% 40% at 56% 48%,rgba(255,255,255,.16),transparent 62%),
+ radial-gradient(75% 55% at 100% 0%,rgba(255,206,150,.24),transparent 55%),
+ linear-gradient(38deg,#0d3550 0%,#14567f 17%,#2a7aa8 32%,#4f93b5 43%,#8f7f66 52%,#cf5a1a 64%,#e23a0e 76%,#ff7a1f 100%);
+ color:#fff;padding:32px 22px 34px;border-radius:0 0 26px 26px;
+ text-align:center;box-shadow:0 10px 32px rgba(20,53,80,.30);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.15);
+ border-radius:18px;pointer-events:none;z-index:2}
+.hero::after{content:"";position:absolute;inset:0;
+ background:
+  radial-gradient(circle at 10% 80%,rgba(190,235,255,.30),transparent 30%),
+  radial-gradient(circle at 22% 58%,rgba(210,240,255,.14),transparent 22%),
+  radial-gradient(circle at 6% 40%,rgba(255,255,255,.10),transparent 18%),
+  radial-gradient(circle at 90% 10%,rgba(255,224,170,.20),transparent 42%)}
+/* 冰火氛围粒子 */
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.fx span{position:absolute;font-size:13px;opacity:.65;animation:fxfloat 7s ease-in-out infinite}
+.fx span.snow{color:#d9f2ff;text-shadow:0 0 8px rgba(190,235,255,.8)}
+.fx span.ember{color:#ffd9a0;text-shadow:0 0 9px rgba(255,150,60,.9);font-size:11px}
+@keyframes fxfloat{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-9px);opacity:.85}}
+.eyebrow{font-size:9.5px;letter-spacing:4px;opacity:.72;font-weight:500;position:relative;z-index:3}
+.hero h1{display:flex;align-items:center;justify-content:center;gap:13px;
+ font-size:21px;font-weight:600;letter-spacing:5px;text-indent:5px;position:relative;z-index:3;margin-top:10px}
+.hero h1::before,.hero h1::after{content:"";width:26px;height:1px;flex:none;
+ background:linear-gradient(90deg,transparent,rgba(255,224,178,.85))}
+.hero h1::after{background:linear-gradient(90deg,rgba(255,224,178,.85),transparent)}
+.hero .date{font-size:11px;letter-spacing:2px;opacity:.82;margin-top:9px;position:relative;z-index:3}
+/* ── 温度计主体 ── */
+.trow{display:flex;align-items:flex-start;justify-content:center;gap:0;
+ margin-top:16px;position:relative;z-index:3}
+.thermo{flex:none;filter:drop-shadow(0 5px 14px rgba(60,10,0,.30))}
+.tlbls{flex:none;position:relative;width:40px;height:204px;margin-top:8px;margin-left:-6px}
+.tlbls span{position:absolute;right:0;transform:translateY(-50%);
+ font-size:12.5px;font-weight:600;letter-spacing:3px;opacity:.92;
+ text-shadow:0 1px 7px rgba(10,30,50,.45);white-space:nowrap}
+.tinfo{flex:1;min-width:0;text-align:left;padding-top:30px;margin-left:22px}
+.tnum{display:flex;align-items:baseline;gap:7px}
+.tnum b{font-size:54px;line-height:1;font-weight:200;letter-spacing:1px;
+ font-variant-numeric:tabular-nums;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.tnum i{font-style:normal;font-size:10.5px;letter-spacing:2px;opacity:.85}
+.tlv{margin-top:12px;font-size:23px;font-weight:700;letter-spacing:6px;
+ text-shadow:0 3px 14px rgba(0,0,0,.28)}
+.tlvsub{font-size:12px;margin-top:7px;opacity:.92;line-height:1.65;letter-spacing:.5px}
+/* ── 待检状态：医药箱（整体居中）── */
+.twait{padding-top:20px;text-align:center;animation:fadein .8s ease both}
+.kit{width:92px;height:92px;margin:0 auto 16px;position:relative}
+.kit .ring{position:absolute;inset:-8px;border-radius:22px;
+ border:2px solid rgba(255,255,255,.5);animation:twring 2.2s ease-out infinite}
+.kit .kfloat{animation:kfloat 3.4s ease-in-out infinite}
+@keyframes twring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.32);opacity:0}}
+@keyframes kfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.tw-t{font-size:21px;font-weight:800;letter-spacing:5px;margin-bottom:9px;
+ text-shadow:0 2px 10px rgba(0,0,0,.22)}
+.tw-d{font-size:11.5px;line-height:1.85;opacity:.88;letter-spacing:.5px}
+.tresult{animation:fadein .55s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+/* 水银柱动画：待检上下波动 → 诊断后落到真实分位 */
+.merc{transform-box:fill-box;transform-origin:center bottom;
+ transform:scaleY(0);transition:transform 1.5s cubic-bezier(.2,.8,.2,1)}
+.merc.on{transform:scaleY(1)}
+.merc.idle{animation:mercsway 4.6s ease-in-out infinite}
+@keyframes mercsway{
+ 0%,100%{transform:scaleY(.26)}
+ 28%{transform:scaleY(.64)}
+ 52%{transform:scaleY(.40)}
+ 76%{transform:scaleY(.78)}
+}
+
+/* ── 卡片 ── */
+.card{background:#fff;border-radius:16px;padding:18px 16px;margin-top:16px;
+ box-shadow:0 3px 14px rgba(180,90,30,.09)}
+.card h2{font-size:15px;color:#e23a0e;font-weight:700;margin-bottom:4px;
+ display:flex;align-items:center;gap:7px}
+/* 迷你温度计图标：竖管 + 球泡 */
+.card h2::before{content:"";flex:none;width:5px;height:13px;margin-bottom:9px;
+ border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#ff9a4d,#e23a0e);
+ box-shadow:0 16px 0 -1px #e23a0e}
+.card .sub{font-size:11px;color:#a8917f;margin:0 0 14px 11px;line-height:1.5}
+
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:8px;
+ background:#fff2e4;color:#c2410c;font-weight:600;margin-left:6px;vertical-align:2px}
+.tag.new{background:linear-gradient(135deg,#e23a0e,#ff6a00);color:#fff}
+
+/* ── 得分条 ── */
+.row{margin-bottom:15px}
+.row:last-child{margin-bottom:0}
+.rname{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:7px}
+.rname b{font-weight:600}
+.rname span{font-weight:700;font-size:13px}
+/* 得分条 = 迷你温度计：左侧球泡 + 管身 */
+.bar{height:9px;background:#f3e6da;border-radius:5px;
+ margin-left:17px;position:relative}
+.bar::before{content:"";position:absolute;left:-17px;top:50%;
+ transform:translateY(-50%);width:12px;height:12px;border-radius:50%;
+ background:linear-gradient(135deg,#ff9a4d,#e23a0e);
+ box-shadow:0 1px 5px rgba(226,58,14,.45)}
+.bar i{display:block;height:100%;border-radius:5px;transition:width .8s ease}
+.rdesc{font-size:11.5px;color:#8a7365;margin-top:6px;line-height:1.55}
+.rdesc em{font-style:normal;color:#e23a0e;font-weight:700}
+
+.c-good{color:#e23a0e}.c-mid{color:#f59e0b}.c-bad{color:#dc2626}
+.bg-good{background:linear-gradient(90deg,#ff8a5c,#e23a0e)}
+.bg-mid{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.bg-bad{background:linear-gradient(90deg,#f87171,#dc2626)}
+
+/* ════ 诊断系统 ════ */
+/* 诊断键 · 烈焰红 + 针筒 */
+.diagbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:13px;
+ width:74%;min-width:300px;margin:24px auto 0;padding:16px 12px;border:none;border-radius:16px;cursor:pointer;
+ background:linear-gradient(160deg,#b3260c,#e23a0e 55%,#f0601c);
+ box-shadow:0 10px 26px rgba(160,35,8,.45),inset 0 0 0 1.5px rgba(255,220,180,.55);
+ transition:transform .16s ease,box-shadow .16s ease;z-index:3}
+.diagbtn:active{transform:scale(.97)}
+.diagbtn[disabled]{opacity:.55;cursor:wait}
+.diagbtn .dtxt{font-size:23px;font-weight:800;color:#fff;letter-spacing:7px;text-indent:7px;
+ text-shadow:0 2px 8px rgba(90,15,0,.4)}
+.diagbtn .sub2{display:block;font-size:10.5px;letter-spacing:1.5px;font-weight:500;
+ color:#ffdcc2;margin-top:5px;text-indent:0}
+.diagbtn .syr{width:46px;height:46px;flex:none}
+.diagbtn .syr .plunger{animation:push 3.2s ease-in-out infinite}
+.diagbtn .syr .liquid{animation:liquid 3.2s ease-in-out infinite}
+@keyframes push{0%,55%,100%{transform:translateX(0)}72%{transform:translateX(5px)}86%{transform:translateX(5px)}}
+@keyframes liquid{0%,55%,100%{opacity:.9}72%{opacity:.5}}
+
+/* ── PART 2 入口 · 热点观测台 ── */
+#part2Teaser{margin-top:28px}
+.wgate{position:relative;border-radius:20px;overflow:hidden;padding:30px 22px 26px;
+ background:radial-gradient(120% 100% at 50% 0%,#e8541a 0%,#c93a0e 60%,#a02a0a 100%);
+ box-shadow:0 10px 30px rgba(150,40,5,.5);animation:fadein .7s ease both}
+.wgate::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,230,190,.4);
+ border-radius:14px;pointer-events:none}
+.wgate .weg{font-size:10px;letter-spacing:4px;color:#ffd9b8;text-align:center;opacity:.9}
+.wgate .wt{font-size:22px;font-weight:800;color:#fff;letter-spacing:4px;text-align:center;
+ margin-top:8px;text-shadow:0 2px 10px rgba(120,30,0,.5)}
+.wgate .wsub{font-size:11.5px;color:#ffe4c8;letter-spacing:1.5px;text-align:center;
+ margin-top:8px;line-height:1.85}
+.wpin{width:86px;height:86px;margin:14px auto 6px;position:relative;
+ filter:drop-shadow(0 4px 10px rgba(120,30,0,.35))}
+.wpin .blades{position:absolute;inset:0;animation:wgspin 4.2s linear infinite}
+.wpin .blades span{position:absolute;left:50%;top:50%;width:12px;height:36px;margin-left:-6px;
+ transform-origin:50% 0;border-radius:0 0 12px 12px;background:rgba(255,235,210,.92)}
+.wpin .blades span:nth-child(2){transform:rotate(120deg)}
+.wpin .blades span:nth-child(3){transform:rotate(240deg)}
+.wpin .hubc{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;
+ border-radius:50%;background:#e23a0e;box-shadow:0 0 8px rgba(255,120,40,.9)}
+.wpin .pole{position:absolute;left:50%;top:50%;width:3px;height:34px;margin-left:-1.5px;
+ background:rgba(255,235,210,.85)}
+@keyframes wgspin{to{transform:rotate(360deg)}}
+.wgate .wbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+ margin-top:18px;padding:16px;border:none;border-radius:14px;cursor:pointer;position:relative;
+ background:linear-gradient(160deg,#fffdf6,#ffedd6);
+ box-shadow:0 8px 20px rgba(100,20,0,.35);transition:transform .16s ease}
+.wgate .wbtn:active{transform:scale(.97)}
+.wgate .wbtn[disabled]{opacity:.55;cursor:wait}
+.wgate .wbtn b{font-size:20px;font-weight:800;color:#c22a0e;letter-spacing:6px;text-indent:6px}
+.wgate .wbtn i{font-style:normal;font-size:10.5px;color:#b0764a;letter-spacing:1.5px;display:block;margin-top:4px}
+
+/* ── PART 3 入口 · 黄金坑观测台（方案A 深坑剖面） ── */
+#gpTeaser{margin-top:28px}
+.ggate{position:relative;border-radius:20px;overflow:hidden;padding:30px 22px 26px;
+ background:linear-gradient(180deg,#2b1606 0%,#4a2708 42%,#6e3c0c 78%,#8a4e10 100%);
+ box-shadow:0 12px 32px rgba(60,28,4,.55);animation:fadein .7s ease both}
+.ggate::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,214,140,.35);
+ border-radius:14px;pointer-events:none}
+.ggate .weg{font-size:10px;letter-spacing:4px;color:#f3c878;text-align:center;opacity:.9}
+.ggate .gt{font-size:22px;font-weight:800;color:#ffe9c4;letter-spacing:4px;text-align:center;
+ margin-top:8px;text-shadow:0 2px 10px rgba(40,16,0,.6)}
+.ggate .gsub{font-size:11.5px;color:#e8c795;letter-spacing:1.5px;text-align:center;
+ margin-top:8px;line-height:1.85}
+.gpit{width:150px;height:92px;margin:16px auto 4px;display:block;
+ filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+.gpit .glowdot{animation:gpblink 2.2s ease-in-out infinite}
+.gpit .glowdot:nth-of-type(2){animation-delay:.5s}
+.gpit .glowdot:nth-of-type(3){animation-delay:1.1s}
+.gpit .glowdot:nth-of-type(4){animation-delay:1.6s}
+@keyframes gpblink{0%,100%{opacity:.25}50%{opacity:1}}
+.ggate .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+ margin-top:18px;padding:16px;border:none;border-radius:14px;cursor:pointer;position:relative;
+ background:linear-gradient(160deg,#ffe9b8,#f7c05a);
+ box-shadow:0 8px 20px rgba(30,12,0,.5),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .16s ease}
+.ggate .gbtn:active{transform:scale(.97)}
+.ggate .gbtn[disabled]{opacity:.55;cursor:wait}
+.ggate .gbtn b{font-size:20px;font-weight:800;color:#6b3405;letter-spacing:6px;text-indent:6px}
+.ggate .gbtn i{font-style:normal;font-size:10.5px;color:#964a12;letter-spacing:1.5px;display:block;margin-top:4px}
+/* 斜按小手：骑在按钮右上角，指尖斜插向左下（角度A -135°） */
+.tapcorner{position:absolute;right:8px;top:-16px;width:50px;height:50px;z-index:6;pointer-events:none}
+.tapcorner svg.hand{width:100%;height:100%;transform-origin:50% 50%}
+.tapcorner .rip2{position:absolute;left:-2px;top:30px;width:22px;height:22px;border-radius:50%;
+ border:2.5px solid rgba(255,240,200,.95);opacity:0;animation:ripgrow 1.6s ease-out infinite}
+.ggate .tapcorner .rip2{border-color:rgba(255,208,86,.95)}
+.tapcorner svg.hand{animation:tapbobA 1.6s ease-in-out infinite}
+@keyframes tapbobA{0%,55%,100%{transform:rotate(-135deg) translateY(0)}70%{transform:rotate(-135deg) translate(-3px,3px) scale(.96)}85%{transform:rotate(-135deg) translate(-1px,1px)}}
+@keyframes ripgrow{0%{transform:scale(.4);opacity:.9}70%{transform:scale(1.3);opacity:0}100%{opacity:0}}
+/* 黄金坑头部区 v2：单行迷你指标 + 暗金矿洞判决 + 矿层漏斗 */
+.gphead{display:flex;align-items:center;gap:8px}
+.gphead .hbar{width:5px;height:20px;border-radius:3px;flex:none;background:linear-gradient(180deg,#ff8a3d,#e23a0e)}
+.gphead h2{font-size:18px;color:#c22a0e;letter-spacing:1px;font-weight:800}
+.gphead .hz{font-size:10px;color:#c9a888;letter-spacing:2px;margin-left:auto;flex:none}
+.gfb{margin-top:8px;font-size:10.5px;color:#b45309;background:#fff6e6;border:1px dashed #f2d9a8;
+ border-radius:8px;padding:5px 9px;display:inline-block}
+.gfb2{color:#c22a0e;background:#fdeeec;border-color:#f3c8a8}
+.gfb-warn{color:#9a1b0c;background:#fdece8;border-color:#e8a08c;font-weight:600}
+/* DDX速查表档位标签（泳道内） */
+.gpbbi.pat{font-weight:800;letter-spacing:.2px}
+.gpbbi.pat.best{background:#fdeeec;color:#c22a0e;border-color:#f0b8a8}
+.gpbbi.pat.mid{background:#fff4e0;color:#b45309;border-color:#f0d3a8}
+.gpbbi.pat.bad{background:#fff7ee;color:#a8620f;border-color:#f0dcb4}
+.gpbbi.pat.worst{background:#eef9f0;color:#0f7a3d;border-color:#bfe6c9}
+/* 东财三级行业净流入榜（与东财 App 同口径，供学员逐行对账） */
+.emrank{margin-top:11px;border:1px solid #f3dcc2;border-radius:11px;background:#fffdf8;padding:9px 11px}
+.emrt{font-size:11px;font-weight:800;color:#8a6a52;letter-spacing:.5px;
+ display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.emrt .emts{font-size:9.5px;font-weight:400;color:#a3866a;letter-spacing:0}
+.emrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.emc{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#6b5233;
+ background:#faf4ec;border:1px solid #efe0cc;border-radius:7px;padding:3px 7px}
+.emc b{font-size:9.5px;color:#b09a88;font-weight:800}
+.emc i{font-style:normal;font-size:10px;color:#c22a0e;font-weight:700}
+.emc.hit{background:#fdeeec;border-color:#e8b9a5;box-shadow:0 1px 4px rgba(226,58,14,.16)}
+.emc.hit b{color:#e23a0e}
+.emrel{margin-top:6px;font-size:10px;color:#a3866a;line-height:1.65}
+.emrel b{color:#c22a0e}
+/* 《DDX多日资金流速查表》——课件口径五档，原样呈现供学员对照 */
+.ddxtb{margin-top:11px;border:1px solid #e8d9c6;border-radius:11px;background:#fffdf9;padding:9px 11px}
+.ddxth{font-size:11px;font-weight:800;color:#8a6a52;letter-spacing:.5px;
+ display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ddxth span{font-size:9.5px;font-weight:400;color:#a3866a;letter-spacing:0}
+.ddxrow{display:flex;align-items:center;gap:5px;padding:3px 5px;border-radius:6px;font-size:10.5px}
+.ddxrow:nth-child(odd){background:#fdfaf5}
+.ddxrow .dc{width:19px;height:17px;line-height:17px;text-align:center;border-radius:4px;
+ font-size:9.5px;font-weight:800;flex:none}
+.ddxrow .dc.r{background:#fde3e0;color:#c22a0e;border:1px solid #f3c8c1}
+.ddxrow .dc.g{background:#e6f5ea;color:#0f7a3d;border:1px solid #c2e4cd}
+.ddxrow .dm{color:#6b5233;flex:1;min-width:0}
+.ddxrow .da{flex:none;font-weight:800;color:#8a6a52}
+.ddxrow .da.best{color:#c22a0e}
+.ddxrow .da.worst{color:#0f7a3d}
+.ddxrow.hit{background:#fdeeec;box-shadow:inset 0 0 0 1px #f3c8a1}
+.ddxrow.hit .dm{color:#c22a0e;font-weight:700}
+/* 《DDZ大资金博弈强弱参考》速查表 */
+.ddztab{border-color:#e0cdb0}
+.ddzrow{display:flex;align-items:center;gap:8px;padding:3px 5px;border-radius:6px;font-size:10.5px}
+.ddzrow:nth-child(odd){background:#fdfaf5}
+.ddzrow .dzv{flex:none;width:52px;text-align:center;font-weight:800;font-size:10.5px;
+ border-radius:5px;padding:1px 0}
+.ddzrow .dzv.best{background:#fde3e0;color:#c22a0e;border:1px solid #f3c8c1}
+.ddzrow .dzv.mid{background:#fff4e0;color:#b45309;border:1px solid #f0d3a8}
+.ddzrow .dzv.worst{background:#e6f5ea;color:#0f7a3d;border:1px solid #c2e4cd}
+.ddzrow .dzm{color:#6b5233;flex:1;min-width:0}
+.ddzrow .dza{flex:none;font-weight:800;color:#8a6a52}
+.ddzrow .dza.best{color:#c22a0e}
+.ddzrow .dza.worst{color:#0f7a3d}
+/* 《DDY散户行为参考》速查表 */
+.ddytab{border-color:#dcc7d0}
+.ddyrow{display:flex;align-items:center;gap:8px;padding:3px 5px;border-radius:6px;font-size:10.5px}
+.ddyrow:nth-child(odd){background:#fdfaf5}
+.ddyrow .dyv{flex:none;width:64px;text-align:center;font-weight:800;font-size:10px;
+ border-radius:5px;padding:1px 0}
+.ddyrow .dyv.best{background:#fde3e0;color:#c22a0e;border:1px solid #f3c8c1}
+.ddyrow .dyv.mid{background:#fff4e0;color:#b45309;border:1px solid #f0d3a8}
+.ddyrow .dyv.worst{background:#e6f5ea;color:#0f7a3d;border:1px solid #c2e4cd}
+.ddyrow .dym{color:#6b5233;flex:1;min-width:0}
+.ddyrow .dya{flex:none;font-weight:800;color:#8a6a52}
+.ddyrow .dya.best{color:#c22a0e}
+.ddyrow .dya.worst{color:#0f7a3d}
+.ddyrule{margin-top:6px;padding:6px 7px;font-size:10px;line-height:1.75;color:#7a6146;
+ background:#fdf6ee;border-radius:7px;border:1px dashed #e8d5bd}
+.ddyrule b{color:#c22a0e}
+/* 三表速查折叠区：默认收起（省版面），学员点开对照；展开状态记住选择 */
+.ddxwrap{margin-top:11px;border:1px solid #e8d9c6;border-radius:11px;background:#fffdf9;overflow:hidden}
+.ddxwt{display:flex;align-items:center;gap:7px;padding:9px 11px;cursor:pointer;
+ background:linear-gradient(180deg,#fdf7ee,#fbf1e2);user-select:none;-webkit-tap-highlight-color:transparent}
+.ddxwt:active{background:#f7e6cf}
+.ddxwti{font-size:13px;flex:none;line-height:1}
+.ddxwtm{font-size:11.5px;font-weight:800;color:#8a5a28;letter-spacing:.5px;flex:none}
+.ddxwts{font-size:9.5px;color:#a3866a;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddxwta{flex:none;font-size:10px;color:#b08a5e;line-height:1;transition:transform .22s ease}
+.ddxwrap.open .ddxwta{transform:rotate(90deg)}
+.ddxwrap.open .ddxwt{border-bottom:1px solid #f0e2cc}
+.ddxwc{display:none;padding:0 11px 2px}
+.ddxwrap.open .ddxwc{display:block}
+.ddxwc .ddxtb{margin-top:10px}
+.ddxwc .ddxtb:last-child{margin-bottom:9px}
+.mini4{display:flex;gap:6px;margin-top:11px}
+.m4{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 2px 7px;
+ border-radius:10px;background:linear-gradient(180deg,#fffaf4,#fff3e6);border:1px solid #f3dcc2}
+.m4 b{font-size:11.5px;color:#c22a0e;letter-spacing:1px}
+.m4 i{font-style:normal;font-size:9px;color:#b09478;margin-top:2px;letter-spacing:.5px}
+.m4.gold{background:linear-gradient(180deg,#fff7e0,#ffedc2);border-color:#eed59a}
+.m4.gold b{color:#a06a08}
+.mine{margin-top:13px;border-radius:14px;padding:15px 15px 13px;position:relative;overflow:hidden;
+ background:linear-gradient(160deg,#2b1606,#4a2708 55%,#6e3c0c);box-shadow:0 7px 18px rgba(60,28,4,.4)}
+.mine::before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,214,140,.3);
+ border-radius:10px;pointer-events:none}
+.mine .mv{display:flex;align-items:baseline;gap:4px 9px;flex-wrap:wrap;position:relative;padding-right:26px}
+.mine .mvw{font-size:23px;font-weight:900;letter-spacing:3px;color:#ffd76a;
+ text-shadow:0 2px 10px rgba(0,0,0,.5);flex:none}
+.mine .mvs{font-size:11px;color:#e8c795;letter-spacing:.5px;flex:1 1 100%;min-width:0;line-height:1.7;margin-top:4px}
+/* 候选态（贰层未复验）：整体降一档视觉权重，不与"已确认黄金坑"同分量 */
+.mine.cand{background:linear-gradient(160deg,#2b1a08,#3f2a10 55%,#553714);box-shadow:0 5px 14px rgba(60,28,4,.32)}
+.mine.cand .mvw{color:#e8c489}
+.mine.cand::before{border-color:rgba(255,214,140,.18)}
+.mine .mrico{position:absolute;right:2px;top:-2px;font-size:22px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.mine .layer{margin-top:10px;position:relative}
+.mine .ly{display:flex;align-items:center;gap:8px;margin-top:5px}
+.mine .ly:first-child{margin-top:0}
+.mine .lk{flex:none;width:34px;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:1px;
+ color:#f3c878;border:1px solid rgba(243,200,120,.45);border-radius:6px;padding:3px 0}
+.mine .lbar{height:20px;border-radius:6px;background:linear-gradient(90deg,#f0b25e,#e89a3a);
+ display:block;line-height:20px;padding:0 9px;font-size:10px;color:#5a3408;font-weight:700;
+ letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mine .l1 .lbar{flex:1}
+.mine .l2 .lbar{width:62%;background:linear-gradient(90deg,#ec8348,#e23a0e);color:#fff}
+.mine .l3 .lbar{width:36%;background:linear-gradient(90deg,#ffd76a,#f7c05a);color:#5a3408}
+.mine .l3 .lbar.zero{background:rgba(255,214,140,.16);color:#c9a06a}
+.mine .lv{flex:none;font-size:11px;font-weight:800;color:#ffd76a}
+.mine .lv.dim{color:#c9a06a}
+
+/* ── 题材风口 ── */
+#part2Wrap .wstrip{display:flex;align-items:center;gap:15px;padding:12px 18px 12px 14px;
+ border-radius:14px;margin-bottom:18px;background:linear-gradient(135deg,#fff1e4,#ffe3cc);
+ border:1px solid #ffd9b8;box-shadow:0 3px 10px rgba(226,106,26,.1)}
+#part2Wrap .wstrip .wpin{width:54px;height:54px;margin:0;flex:none;
+ filter:drop-shadow(0 3px 8px rgba(120,30,0,.28));
+ background:radial-gradient(circle,#fff 0%,#fff 62%,transparent 64%)}
+/* 叶片改烈焰红渐变——奶油底上看不清的米白叶片废弃 */
+#part2Wrap .wstrip .blades span{width:13px;height:22px;border-radius:0 0 13px 13px;
+ background:linear-gradient(180deg,#ff8a3d,#e23a0e)}
+#part2Wrap .wstrip .pole{background:#e23a0e;height:20px}
+#part2Wrap .wstrip .hubc{background:#fff;border:2.5px solid #e23a0e;width:11px;height:11px;
+ margin:-5.5px;box-shadow:0 0 6px rgba(226,58,14,.55)}
+#part2Wrap .wstrip .wtx b{display:block;font-size:15px;color:#c22a0e;letter-spacing:2px}
+#part2Wrap .wstrip .wtx i{display:block;font-style:normal;font-size:11px;color:#b0764a;
+ letter-spacing:1px;margin-top:3px}
+/* 热点板块白话解读条 */
+.tword{margin-top:9px;padding:9px 12px;border-radius:10px;
+ background:linear-gradient(135deg,#fff7ef,#fff1e3);border:1px dashed #f0b57e;
+ font-size:12.5px;line-height:1.8;color:#8a4b26}
+.tword b{color:#e23a0e}
+/* 课件三大标准检验 chips */
+.tkchk{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tkchk .tk{font-size:10.5px;font-weight:600;letter-spacing:.3px;color:#8a6b50;
+ padding:4px 9px;border-radius:8px;background:#faf6f0;border:1px solid #ecdfcf}
+.tkchk .tk.ok{color:#c22a0e;background:#fdeeec;border-color:#f5c6bd;font-weight:700}
+.tkchk .tk.mid{color:#b45309;background:#fff6e6;border-color:#f2d9a8;font-weight:700}
+.stagebox{display:flex;align-items:center;gap:15px;margin:6px 0 16px;
+ padding:17px 18px;border-radius:14px;
+ background:linear-gradient(135deg,#7a1f05 0%,#b3300a 55%,#e23a0e 100%);
+ border:none;box-shadow:0 8px 22px rgba(140,35,5,.35);position:relative;overflow:hidden}
+.stagebox::before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.22);
+ border-radius:10px;pointer-events:none}
+.stagebox .stg{flex:none;font-size:16px;font-weight:800;letter-spacing:3px;text-indent:3px;
+ color:#c22a0e;padding:11px 16px;border-radius:12px;
+ background:linear-gradient(160deg,#fffdf6,#ffe8d2);
+ box-shadow:0 4px 12px rgba(60,10,0,.4)}
+.stagebox.st-my .stg{color:#b45309}
+.stagebox.st-tc .stg{color:#4b5563}
+.stagebox .sdesc{font-size:13.5px;color:#ffe4d0;line-height:1.8;position:relative}
+.stagebox .sdesc b{font-size:15.5px;color:#ffd76a !important}
+.choice{border:1px solid #ffd9b8;border-radius:12px;padding:12px 13px;margin-bottom:10px;
+ background:#fffaf5}
+.choice.alt{background:#fff5f0}
+.choice .ct{font-size:13.5px;font-weight:800;color:#e23a0e;letter-spacing:1px;margin-bottom:5px}
+.choice .ct::before{content:"";display:inline-block;width:5px;height:11px;margin-right:7px;
+ border-radius:2px;background:linear-gradient(180deg,#ff9a4d,#e23a0e)}
+.choice .cc{font-size:12.5px;color:#5a4032;line-height:1.7}
+
+/* 扫描动画 */
+.scanning{margin-top:16px;background:linear-gradient(135deg,#fff4e8,#ffe9d6);
+ border-radius:16px;padding:26px 18px;text-align:center;position:relative;overflow:hidden}
+.scanning .spin{width:34px;height:34px;margin:0 auto 12px;border-radius:50%;
+ border:3px solid #ffd9b8;border-top-color:#e23a0e;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.scanning .tt{font-size:14px;color:#c2410c;font-weight:700;letter-spacing:2px}
+.scanning .ss{font-size:11.5px;color:#a8917f;margin-top:7px;line-height:1.7}
+.scanbar{height:4px;background:#ffe0cc;border-radius:3px;margin-top:14px;overflow:hidden}
+.scanbar i{display:block;height:100%;width:0;border-radius:3px;
+ background:linear-gradient(90deg,#ff9a4d,#e23a0e);animation:fill 1.5s ease forwards}
+@keyframes fill{to{width:100%}}
+
+/* 诊断结论卡 */
+.dcard{background:#fff;border-radius:18px;padding:20px 16px;margin-top:16px;
+ box-shadow:0 4px 18px rgba(180,90,30,.11);border-top:4px solid #e23a0e}
+.dcard::after{content:"";display:block;clear:both}
+/* 体检总结论横幅 */
+.vhead{display:flex;align-items:center;justify-content:center;gap:13px;
+ padding:14px 14px;border-radius:14px;margin-bottom:16px;
+ background:linear-gradient(135deg,#b3260c,#e23a0e 55%,#f0601c);
+ box-shadow:0 6px 16px rgba(160,35,8,.3),inset 0 0 0 1.5px rgba(255,220,180,.5)}
+.vhead .vplus{font-size:17px;color:#ffd9b8;font-weight:700}
+.vhead .vt{font-size:19px;font-weight:800;color:#fff;letter-spacing:5px;text-indent:5px;
+ text-shadow:0 2px 8px rgba(90,15,0,.4)}
+.vhead .vsev{font-size:11px;font-weight:700;color:#b3260c;background:#fff;
+ padding:5px 13px;border-radius:20px;letter-spacing:2px;
+ box-shadow:0 2px 8px rgba(90,15,0,.25)}
+.vtag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:9px;
+ font-weight:700;letter-spacing:1px;margin-bottom:11px}
+.sev-h{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}
+.sev-m{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff}
+.sev-l{background:linear-gradient(135deg,#fbbf24,#fde68a);color:#78350f}
+.sev-g{background:linear-gradient(135deg,#16a34a,#4ade80);color:#fff}
+.vdesc{font-size:12.5px;color:#8a7365;margin-top:-5px;margin-bottom:14px;line-height:1.6}
+
+.dzname{font-size:24px;font-weight:800;color:#e23a0e;letter-spacing:1px;
+ line-height:1.3;margin-bottom:9px}
+.dzname .dx{font-size:30px;margin-right:6px}
+.cause{font-size:13.5px;color:#5a4032;line-height:1.75;background:#fff8f2;
+ border-left:3px solid #ff9a4d;border-radius:0 10px 10px 0;padding:12px 13px;margin-bottom:15px}
+.cause b{color:#e23a0e}
+
+/* 分区标题 = 温度计刻度线分隔 */
+.sect{font-size:12px;color:#a8917f;font-weight:700;letter-spacing:1.5px;margin:16px 0 10px;
+ padding-bottom:10px;position:relative;border-bottom:none}
+/* 战法来源横幅（重点突出） */
+.sch{margin:18px 0 12px;padding:11px 14px;border-radius:11px;
+ background:linear-gradient(135deg,#ff7a30,#e23a0e);color:#fff;
+ font-size:13.5px;font-weight:800;letter-spacing:2px;text-align:center;
+ box-shadow:0 3px 10px rgba(226,58,14,.25)}
+.sect::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+ background:
+  linear-gradient(#ffd9b8,#ffd9b8) left bottom/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,#ffd9b8 0 1px,transparent 1px 9px) left bottom/100% 5px no-repeat}
+
+/* ── 两大板块分区横幅 ── */
+.part{display:flex;align-items:center;gap:11px;margin:30px 2px 14px;position:relative}
+.part .pn{flex:none;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#fff;
+ padding:5px 10px;border-radius:9px;background:linear-gradient(135deg,#9a2c0c,#e23a0e);
+ box-shadow:0 3px 10px rgba(154,44,12,.25)}
+.part .pt{flex:1;min-width:0}
+.part .pt b{display:block;font-size:16.5px;color:#3a2a20;letter-spacing:1.5px}
+.part .pt i{display:block;font-style:normal;font-size:11px;color:#a8917f;margin-top:3px;letter-spacing:.5px}
+.part::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:6px;
+ background:
+  linear-gradient(#ffd9b8,#ffd9b8) left bottom/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,#ffd9b8 0 1px,transparent 1px 9px) left bottom/100% 5px no-repeat}
+.part.p2 .pn{background:linear-gradient(135deg,#7c3a0d,#c47a1a);
+ box-shadow:0 3px 10px rgba(124,58,13,.25)}
+
+/* ── 内容揭示动画（点击后才展开） ── */
+.reveal{animation:fadeUp .55s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* PART2 推演入口卡 */
+.tscard{display:flex;align-items:center;gap:12px;margin-top:26px;padding:16px;
+ border:1.5px dashed #f0a56a;border-radius:16px;background:rgba(255,255,255,.65)}
+.tscard .tsicon{flex:none;width:42px;height:42px;border-radius:13px;display:flex;
+ align-items:center;justify-content:center;font-size:21px;
+ background:linear-gradient(135deg,#fff4e8,#ffe9d6);box-shadow:inset 0 0 0 1px #ffd9b8}
+.tscard .tst b{display:block;font-size:15.5px;color:#7c3a0d;letter-spacing:1px}
+.tscard .tst i{display:block;font-style:normal;font-size:11px;color:#a8917f;margin-top:3px}
+
+/* 热门个股列表（点开展开） */
+.stbtn{width:100%;margin:2px 0 14px;padding:11px;border:none;border-radius:11px;
+ background:linear-gradient(135deg,#ff7a30,#e23a0e);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:1.5px;cursor:pointer;
+ box-shadow:0 3px 10px rgba(226,58,14,.28);
+ transition:transform .12s ease,background .2s ease}
+.stbtn.open{background:linear-gradient(135deg,#8a4a2a,#6b3418);box-shadow:none}
+.stbtn:active{transform:scale(.98)}
+.stkbox{margin:-8px 0 14px;background:#fff8f2;border:1px solid #ffd9b8;border-radius:13px;padding:11px 12px}
+.stkbox .skh{display:flex;justify-content:space-between;font-size:10px;color:#a8917f;
+ letter-spacing:1px;padding-bottom:7px;border-bottom:1px solid #ffd9b8}
+.stk{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px dashed #ffd0a8}
+.stk:last-child{border-bottom:none;padding-bottom:2px}
+.stk .nm{flex:1;min-width:0;font-weight:700;color:#3a2a20;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk .nm i{font-style:normal;color:#a8917f;font-weight:400;font-size:10.5px;margin-left:4px}
+.stk .bd2{flex:none;font-size:12px;font-weight:800;color:#e23a0e;white-space:nowrap}
+.stk .bd2.b1{color:#c2410c}
+.stk .meta{flex:none;color:#8a7365;font-size:11px;white-space:nowrap}
+.stk.top1 .nm{color:#e23a0e}
+
+/* 病灶清单 */
+.les{display:flex;gap:9px;padding:11px 12px;margin-bottom:8px;border-radius:11px;
+ background:#fafafa;border-left:3px solid #ddd}
+.les:last-child{margin-bottom:0}
+.les.l-h{background:#fff5f5;border-left-color:#dc2626}
+.les.l-m{background:#fffbf0;border-left-color:#f59e0b}
+.les.l-l{background:#fafafa;border-left-color:#d4d4d4}
+.les.l-g{background:#f4fdf6;border-left-color:#16a34a}
+.les .mk{flex:0 0 auto;font-size:14px;line-height:1.45}
+.les .bd{flex:1;min-width:0}
+.les .nm{font-size:13.5px;font-weight:700;color:#3a2a20;margin-bottom:3px}
+.les .nm i{font-style:normal;font-size:10px;font-weight:600;color:#fff;padding:1.5px 6px;
+ border-radius:6px;margin-left:6px;vertical-align:1.5px}
+.les .ev{font-size:12px;color:#7a6255;line-height:1.6}
+.les .ev b{color:#e23a0e;font-weight:700;font-size:13.5px}
+.les .dim{font-size:10px;color:#b09a8a;margin-top:4px}
+.les.l-h .nm i{background:#dc2626}
+.les.l-m .nm i{background:#f59e0b}
+.les.l-l .nm i{background:#a3a3a3}
+.les.l-g .nm i{background:#16a34a}
+
+/* 处方 */
+.rx{background:linear-gradient(135deg,#fff4e8,#ffe9d6);border-radius:13px;padding:15px 14px}
+.rx ul{list-style:none}
+.rx li{font-size:13.5px;line-height:1.7;color:#5a4032;padding:8px 0 8px 24px;position:relative;
+ border-bottom:1px dashed #ffd0a8}
+.rx li:last-child{border-bottom:none}
+.rx li::before{content:"▸";position:absolute;left:6px;top:8px;color:#e23a0e;font-weight:700}
+.rx li b{color:#e23a0e}
+
+/* 仓位 */
+.posbox{display:flex;align-items:center;gap:13px;margin-top:15px;padding:15px 14px;
+ background:linear-gradient(135deg,#e23a0e,#ff6a00);border-radius:14px;color:#fff}
+.posbox .pv{font-size:27px;font-weight:800;letter-spacing:1px;white-space:nowrap;
+ text-shadow:0 2px 8px rgba(0,0,0,.2)}
+.posbox .pd{font-size:12px;opacity:.93;line-height:1.55}
+
+.summary{display:flex;gap:8px;margin-top:14px}
+.summary .sm{flex:1;background:#fafafa;border-radius:11px;padding:11px 6px;text-align:center}
+.summary .sm .v{font-size:20px;font-weight:800;line-height:1.1}
+.summary .sm .k{font-size:10.5px;color:#a8917f;margin-top:4px}
+.vh{color:#dc2626}.vm{color:#f59e0b}.vl{color:#a3a3a3}.vg{color:#16a34a}
+
+/* ── 诊断结论大横幅（并入总结论卡，重点突出）── */
+.dxhero{margin:16px -4px 4px;padding:17px 16px 15px;border-radius:16px;color:#fff;
+ background:linear-gradient(135deg,#b91c0c 0%,#e23a0e 55%,#ff6a00 100%);
+ box-shadow:0 10px 26px rgba(226,58,14,.28);position:relative;overflow:hidden}
+.dxhero::after{content:"";position:absolute;right:-38px;top:-38px;width:130px;height:130px;
+ border-radius:50%;background:rgba(255,255,255,.09)}
+.dxlab{font-size:10.5px;font-weight:700;letter-spacing:3px;color:#ffd9c2;margin-bottom:7px}
+.dxhname{font-size:31px;font-weight:900;letter-spacing:2px;line-height:1.15;
+ text-shadow:0 3px 10px rgba(0,0,0,.25);margin-bottom:9px}
+.dxcause{font-size:12.5px;line-height:1.7;color:#ffe9dd;background:rgba(0,0,0,.14);
+ border-radius:10px;padding:9px 11px;margin-bottom:11px}
+.dxcause b{color:#ffd9c2}
+.dxbrow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.dxbrow .cnt{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;
+ background:rgba(255,255,255,.16);backdrop-filter:blur(2px)}
+.dxbrow .cnt.h{background:rgba(255,255,255,.32)}
+.dxbrow .cnt.g{background:rgba(22,163,52,.5)}
+.pospill{display:flex;align-items:center;gap:12px;background:#fff;color:#3a2a20;
+ border-radius:13px;padding:11px 14px}
+.pospill .pv{font-size:25px;font-weight:900;color:#e23a0e;white-space:nowrap;letter-spacing:1px}
+.pospill .pd{font-size:11.5px;line-height:1.5;color:#7a6255}
+.pospill .pd b{color:#e23a0e;font-size:12.5px}
+
+/* ── 病灶检验报告单（医院病历风）── */
+.medical{margin-top:12px;background:#fffdf8;border:1.5px solid #d9c4a8;border-radius:8px;
+ overflow:hidden;box-shadow:0 4px 16px rgba(160,120,80,.13)}
+.medhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+ padding:13px 16px 10px;background:#fff;border-bottom:2px solid #3a2a20;position:relative}
+.medhead::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:#3a2a20}
+.mh-t{font-size:17px;font-weight:900;letter-spacing:5px;color:#3a2a20;white-space:nowrap}
+.mh-i{font-size:10px;color:#a8917f;font-family:Menlo,Consolas,monospace;text-align:right}
+.medbody{padding:5px 16px 8px}
+.medrow{display:flex;gap:12px;padding:13px 2px;border-bottom:1px dashed #e3d2ba}
+.medrow:last-child{border-bottom:none}
+.mno{flex:0 0 auto;font-family:Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;color:#c9a97f;
+ border:1px solid #e3d2ba;border-radius:6px;width:30px;height:30px;display:flex;
+ align-items:center;justify-content:center;background:#fff}
+.mbody{flex:1;min-width:0}
+.mname{font-size:14.5px;font-weight:800;color:#3a2a20;margin-bottom:5px;
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stamp{font-size:10.5px;font-weight:900;letter-spacing:3px;padding:2px 8px 2px 11px;
+ border:2px solid currentColor;border-radius:5px;transform:rotate(-5deg);
+ display:inline-block;line-height:1.4}
+.stamp.h{color:#dc2626;background:#fff5f5}
+.stamp.m{color:#d97706;background:#fffbf0}
+.stamp.l{color:#9ca3af;background:#fafafa}
+.stamp.g{color:#16a34a;background:#f4fdf6}
+.mev{font-size:12.5px;color:#7a6255;line-height:1.75}
+.mev b{color:#e23a0e;font-weight:700}
+.mdim{font-size:10.5px;color:#b09a8a;margin-top:5px}
+.mdim::before{content:"◉ ";color:#e23a0e;font-size:8px}
+.medfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+ padding:10px 16px;background:#fff;border-top:1.5px solid #3a2a20;
+ font-size:10.5px;color:#a8917f}
+.medfoot b{color:#e23a0e}
+
+/* ── 处方笺（医院处方风）── */
+.rxslip{margin-top:12px;position:relative;background:#fffdf8;border:1.5px solid #d9c4a8;
+ border-radius:8px;overflow:hidden;box-shadow:0 4px 16px rgba(160,120,80,.13)}
+.rxhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+ padding:13px 16px 10px;background:#fff;border-bottom:2px solid #3a2a20;position:relative}
+.rxhead::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:#3a2a20}
+.rxt{font-size:17px;font-weight:900;letter-spacing:6px;color:#3a2a20;white-space:nowrap}
+.rxi{font-size:10px;color:#a8917f;font-family:Menlo,Consolas,monospace;text-align:right}
+.rxwm{position:absolute;right:18px;top:44px;font-size:72px;font-weight:900;line-height:1;
+ color:rgba(226,58,14,.07);font-style:italic;font-family:Georgia,"Times New Roman",serif;
+ pointer-events:none;user-select:none}
+.rxbody{padding:10px 16px 4px;position:relative}
+.rxline{display:flex;gap:11px;padding:10px 2px;border-bottom:1px dashed #e3d2ba;align-items:flex-start}
+.rxline:last-child{border-bottom:none}
+.rxno{flex:0 0 auto;font-family:Menlo,Consolas,monospace;font-size:13.5px;font-weight:700;
+ color:#e23a0e;padding-top:2px}
+.rxc{flex:1;font-size:13.5px;color:#5a4032;line-height:1.75}
+.rxc b{color:#e23a0e;font-weight:700}
+.rxbottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+ padding:10px 16px;background:#fff;border-top:1.5px solid #3a2a20;
+ font-size:10.5px;color:#a8917f}
+.rxbottom b{color:#e23a0e}
+
+/* ── 信号 ── */
+.sig{background:linear-gradient(135deg,#fff4e8,#ffe9d6);border-left:4px solid #ff6a00;
+ border-radius:0 12px 12px 0;padding:13px 14px;margin-bottom:10px}
+.sig:last-child{margin-bottom:0}
+.sig.warn{background:linear-gradient(135deg,#fff1f0,#ffe0dc);border-left-color:#dc2626}
+.sig.good{background:linear-gradient(135deg,#fff1f0,#ffe0dc);border-left-color:#e23a0e}
+.sig .t{font-size:11px;color:#c2410c;font-weight:700;letter-spacing:.6px}
+.sig.warn .t{color:#b91c1c}
+.sig.good .t{color:#b3261e}
+.sig .c{font-size:13px;color:#5a4032;margin-top:5px;line-height:1.65}
+.sig .c em{font-style:normal;color:#e23a0e;font-weight:700;font-size:15px}
+.sig .c .up{color:#dc2626;font-weight:700}
+.sig .c .dn{color:#16a34a;font-weight:700}
+.sig .c .warnv{color:#dc2626;font-weight:700}
+
+/* ── 梯队 ── */
+.ladder{display:flex;flex-wrap:wrap;gap:8px}
+.lad{flex:1 1 calc(33.33% - 6px);min-width:88px;background:linear-gradient(135deg,#fff4e8,#ffe9d6);
+ border-radius:11px;padding:11px 8px;text-align:center;border:1px solid #ffd9b8}
+.lad .n{font-size:21px;font-weight:700;color:#e23a0e;line-height:1}
+.lad .l{font-size:10.5px;color:#a8917f;margin-top:4px}
+.lad.top{background:linear-gradient(135deg,#e23a0e,#ff6a00);border-color:#ff6a00}
+.lad.top .n{color:#fff}.lad.top .l{color:rgba(255,255,255,.88)}
+
+/* ── 晋级链 ── */
+.pr{margin-bottom:9px}
+.pr:last-child{margin-bottom:0}
+.prl{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:5px}
+.prl b{font-weight:600}
+.prl span{font-weight:700;font-size:13px}
+.prl em{font-style:normal;color:#a8917f;font-size:11px;margin-left:5px}
+
+/* ── 建议列表 ── */
+.advice{background:linear-gradient(135deg,#e23a0e,#ff6a00);color:#fff;
+ border-radius:14px;padding:17px 16px;font-size:14.5px;line-height:1.75;font-weight:500}
+/* ── 分区序号条（题材风口 / 重大消息面 共用）── */
+.wsec{display:flex;align-items:center;gap:9px;margin:22px 0 14px}
+.wsec .wsn{flex:0 0 auto;width:24px;height:24px;border-radius:7px;
+ background:linear-gradient(135deg,#ff7a30,#e23a0e);color:#fff;font-size:11px;font-weight:800;
+ display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(226,58,14,.25)}
+.wsec .wst{font-size:15.5px;font-weight:800;color:#b34526;letter-spacing:1px}
+.wsec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffd9b8,transparent)}
+/* ── 重大消息面（偏多 / 偏空）· 来自 daily-stock-news-v2 框架 ── */
+.wsec .wsn.nwarm{background:linear-gradient(135deg,#e23a0e,#c0392b)}
+.wsec .wsn.ncold{background:linear-gradient(135deg,#1faa5a,#0f7a3d)}
+.wsec .wsn.nneutral{background:linear-gradient(135deg,#f0b429,#c88100);box-shadow:0 2px 5px rgba(200,129,0,.25)}
+.wsec .wst.nneutralt{color:#96650a}
+/* 2026-11-11：黄色中性档——方向证据不足、汇编/日程/冲突降级类消息 */
+.nlist.neutral li{background:#fff9e8;border-color:#f1dda5}
+.nlist.neutral li::before{content:"🟡"}
+.nlist.neutral li .nlc{background:linear-gradient(135deg,#d99a12,#a86d00);box-shadow:0 2px 6px rgba(168,109,0,.25)}
+.nlist.neutral li .nlb font{color:#9a6300}
+.nlist.neutral li .nmore{color:#9a6300}
+.nlist{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:13px}
+.nlist li{position:relative;padding:14px 15px 13px 36px;border-radius:14px;font-size:15px;line-height:1.75;color:#3a2e26;
+ background:#fff8f2;border:1px solid #ffe3d3}
+.nlist li::before{position:absolute;left:12px;top:14px;font-weight:800;font-size:16px}
+.nlist.warm li{background:#fdeeec;border-color:#f5c6bd}
+.nlist.warm li::before{content:"🔴";filter:saturate(1.1)}
+.nlist.cold li{background:#eefaf1;border-color:#bfe6cc}
+.nlist.cold li::before{content:"🟢";filter:saturate(1.1)}
+/* 标题行：深棕加粗大字，不再涂红——红粗只留给正文关键点，降低视觉密度 */
+.nlist li .nlt{display:block;font-size:16.5px;font-weight:800;color:#4a2c14;line-height:1.55;letter-spacing:.3px}
+/* 结论条：单独拿出来，紧跟标题，实底色白字，一眼定调 */
+.nlist li .nlc{display:block;margin-top:10px;font-size:15px;font-weight:800;line-height:1.6;
+ padding:10px 13px;border-radius:10px;color:#fff;background:linear-gradient(135deg,#e23a0e,#c0392b);
+ box-shadow:0 2px 6px rgba(226,58,14,.25)}
+.nlist.cold li .nlc{background:linear-gradient(135deg,#0f7a3d,#1faa5a);box-shadow:0 2px 6px rgba(15,122,61,.25)}
+/* 证据强度徽章：跟在结论后面，各色底上统一用半透明白胶囊 */
+.nlist li .nlv{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:20px;
+ font-size:11.5px;font-weight:700;letter-spacing:.3px;vertical-align:1px;
+ background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.38);color:#fff}
+/* 正文：默认折叠约3行，点击展开；棕灰弱化，红粗只标关键词 */
+.nlist li .nlb{display:block;margin-top:10px;font-size:14px;line-height:1.8;color:#6b584a;
+ max-height:5.4em;overflow:hidden;cursor:pointer}
+.nlist li.open .nlb{max-height:none}
+.nlist li .nlb font{color:#c23a1c;font-weight:700}
+.nlist.cold li .nlb font{color:#0e7a44}
+.nlist li .nmore{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:800;color:#b34526;cursor:pointer}
+.nlist.cold li .nmore{color:#0f7a3d}
+
+/* ── 黄金坑观测台 · DDE决策系统（双龙会之资金流）── */
+.gpstage{margin:2px 0 12px;padding:9px 12px;border-radius:10px;background:#fff8f2;
+ border:1px dashed #f0a56a;font-size:12.5px;color:#8a6a52;line-height:1.6}
+.gpstage b{color:#c22a0e}
+.legend{display:flex;gap:7px;margin-bottom:12px}
+.legend .lg{flex:1;background:#fff8f2;border:1px solid #ffd9b8;border-radius:10px;padding:8px 6px;text-align:center}
+.legend .lg b{display:block;font-size:13px;color:#e23a0e;letter-spacing:.5px}
+.legend .lg i{font-style:normal;font-size:9.5px;color:#a8917f;line-height:1.45;display:block;margin-top:2px}
+.grow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:11px 10px;
+ background:#fff8f2;border-radius:11px;margin-bottom:8px;border-left:3px solid #ff6a00}
+.grow:last-of-type{margin-bottom:0}
+.grow .rk{flex:0 0 22px;height:22px;border-radius:7px;
+ background:linear-gradient(135deg,#ff7a30,#e23a0e);color:#fff;font-size:11px;font-weight:800;
+ display:flex;align-items:center;justify-content:center}
+.grow .gname{flex:0 0 80px;font-size:12.5px;font-weight:800;color:#5a4032}
+.grow .d3{flex:1;display:flex;gap:4px;min-width:0}
+.grow .d3 .cell{flex:1;text-align:center;background:#fff;border-radius:8px;padding:4px 1px;border:1px solid #ffe3d3}
+.grow .d3 .cell em{font-style:normal;display:block;font-size:9px;color:#a8917f;margin-bottom:1px}
+.grow .d3 .cell b{font-size:11.5px;font-weight:800;white-space:nowrap}
+.grow .d3 .up{color:#e23a0e}
+.grow .d3 .down{color:#0f7a3d}
+.grow .st{flex:0 0 58px;text-align:center;font-size:11px;font-weight:800;border-radius:8px;padding:5px 2px}
+.grow .st-gold{background:#fdeeec;color:#c22a0e;border:1px solid #f5c6bd}
+.grow .st-cand{background:#fff7ee;color:#b45309;border:1px dashed #f0b45a}
+.grow .st-watch{background:#fff4e0;color:#b45309;border:1px solid #f5d9a8}
+/* 贰层取数中占位（服务器通道受限 → 学员浏览器直连补齐中） */
+.gmem-wait .wait{color:#b45309;font-weight:700}
+.glist-wait .gwaitline{padding:11px 12px;font-size:11.5px;color:#b45309;line-height:1.7;
+ background:repeating-linear-gradient(90deg,#fff7ee,#fff7ee 14px,#fffaf3 14px,#fffaf3 28px);
+ animation:gpwait 1.6s ease-in-out infinite}
+@keyframes gpwait{0%,100%{opacity:.72}50%{opacity:1}}
+.grow .st-avoid{background:#eef9f0;color:#0f7a3d;border:1px solid #bfe6c9}
+.grow .gwhy{flex-basis:100%;font-size:12px;color:#7a1d0d;font-weight:600;line-height:1.7;
+ margin-top:7px;padding:10px 12px;background:linear-gradient(135deg,#fdeeec,#fff3e2);
+ border-radius:10px;border:1.5px solid #f0a56a;box-shadow:0 2px 8px rgba(226,58,14,.08)}
+.grow .gwhy::before{content:"结论";display:block;font-weight:900;color:#c22a0e;letter-spacing:3px;font-size:11px;margin-bottom:1px}
+.grow .gwhy b{color:#c22a0e;font-weight:800}
+/* ── 三段式漏斗（2026-10-26 deploy47：一筛行业→二筛个股→三验趋势，替换按行业泳道卡） ── */
+.fst{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.fsx{background:#fff;border:1.5px solid #f3e0c8;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(226,58,14,.06)}
+.fsht{display:flex;align-items:center;gap:8px;padding:11px 13px 0}
+.fsno{background:#2b1a08;color:#ffd76a;font-weight:900;font-size:11px;padding:3px 9px;border-radius:7px;letter-spacing:2px;white-space:nowrap}
+.fs2 .fsno{background:#7a2a0c;color:#ffe9d2}
+.fs3 .fsno{background:linear-gradient(135deg,#c22a0e,#e8541a);color:#fff}
+.fstt{font-weight:900;font-size:14.5px;color:#3a2510}
+.fsn{margin-left:auto;font-size:11px;color:#b45309;font-weight:800;white-space:nowrap}
+.fss{padding:5px 13px 9px;font-size:10.5px;color:#a3866a;line-height:1.55}
+.fscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fscroll .fgh,.fscroll .fgr{min-width:520px}
+.fgh{display:flex;gap:6px;padding:7px 13px 6px;font-size:10px;color:#a3866a;border-bottom:1px solid #f3e4d2;letter-spacing:1px;white-space:nowrap}
+.fgh span:nth-child(1){flex:1.25}
+.fgh span:nth-child(n+2){flex:.85;text-align:right}
+.fgh span:nth-child(2){flex:1;text-align:right}
+.fgr{display:flex;gap:6px;padding:9px 13px;font-size:12px;border-bottom:1px solid #faf1e4;align-items:center;white-space:nowrap}
+.fgr:last-child{border-bottom:none}
+.fgr.pit{background:linear-gradient(90deg,#fff4ec,#fffdf8)}
+.fgr .fn{flex:1.25;font-weight:700;color:#4a3423;display:flex;align-items:center;gap:5px;min-width:0}
+.fgr .fi{flex:1;font-size:10px;color:#b09478;overflow:hidden;text-overflow:ellipsis}
+.fgr .fv{flex:.85;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.fgr .fv.u{color:#c22a0e}
+.fgr .fv.d{color:#1c7c43}
+.fsup{font-style:normal;background:linear-gradient(135deg,#241a0c,#5a451c);color:#ffd76a;font-size:8px;font-weight:900;padding:1px 4px;border-radius:4px;line-height:1.2;transform:translateY(-6px);flex-shrink:0;letter-spacing:.5px}
+.fsc{font-style:normal;background:#f3e8d8;color:#8a6a3a;font-size:8.5px;font-weight:900;padding:1px 4px;border-radius:4px;line-height:1.2;transform:translateY(-4px);flex-shrink:0;letter-spacing:.3px}
+.fsc.full{background:linear-gradient(135deg,#241a0c,#5a451c);color:#ffd76a;transform:translateY(-6px)}
+.fjb{flex:.9;text-align:right;font-size:10px;font-weight:900;letter-spacing:1px}
+.jb-g{color:#c22a0e}
+.jb-c{color:#b45309}
+.jb-w{color:#b09478}
+.jb-a{color:#c4b4a2}
+.fwait{margin:0 13px 12px;padding:11px 12px;border-radius:10px;background:#fdf6ec;color:#b45309;font-size:11.5px;font-weight:700;line-height:1.6}
+.fempty{margin:0 13px 12px;padding:11px 12px;border-radius:10px;background:linear-gradient(135deg,#241a0c,#4a3a14);color:#ffd76a;font-size:11.5px;font-weight:700;letter-spacing:.5px;line-height:1.6}
+.fswipe{display:none;margin:6px 13px 5px;padding:6px 10px;font-size:12px;font-weight:800;color:#b34526;
+ text-align:center;letter-spacing:.5px;background:#fff3e4;border:1.5px dashed #f0b98a;border-radius:999px}
+.fswipe .sa{display:inline-block;font-weight:900;animation:swipeNudge 1.3s ease-in-out infinite}
+.fswipe .sa.l{animation-name:swipeNudgeL}
+@keyframes swipeNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes swipeNudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+.fmore{padding:9px 13px 11px;font-size:10px;color:#c0aa94;text-align:center;letter-spacing:1px}
+.fsum{margin:4px 13px 12px;padding:11px 13px;border-radius:10px;background:linear-gradient(135deg,#fff7ec,#fdefdd);border-left:3px solid #e8a33a;font-size:13.5px;line-height:1.85;color:#6b4a1f;font-weight:600;letter-spacing:.3px}
+.fsum b{display:inline-block;background:linear-gradient(135deg,#241a0c,#5a451c);color:#ffd76a;font-size:11px;font-weight:900;padding:3px 9px;border-radius:6px;margin-right:8px;transform:translateY(-2px);letter-spacing:2px}
+@media (max-width:600px){.fswipe{display:block}}
+/* 结论结构化：【档位】块独立行（左侧红条），尾段自然段（2026-10-26） */
+.grow .gwhy .gwr{margin-top:6px;padding:6px 9px;background:rgba(255,255,255,.78);
+ border-left:3px solid #e8541a;border-radius:7px;font-size:11px;line-height:1.6;color:#5a3418;font-weight:600}
+.grow .gwhy .gwr:first-of-type{margin-top:0}
+.grow .gwhy .gwp{margin-top:7px;color:#7a1d0d}
+/* 贰层复验行：成分股三D全红占比 + 红股名单（课件 p107 数值+颜色筛选） */
+.grow .gmem{flex-basis:100%;font-size:10.5px;color:#7a5c48;line-height:1.6;
+ margin-top:6px;padding:7px 10px;background:#fff;border-radius:8px;border:1px solid #ffe3d3}
+.grow .gmem b{color:#c22a0e}
+.grow .gmem .rd{color:#e23a0e;font-weight:800}
+.grow .gmem .lb{display:inline-block;background:#fdeeec;color:#c22a0e;border:1px solid #f5c6bd;
+ border-radius:5px;padding:0 5px;font-weight:800;margin-right:5px}
+.grow .gmem .warn{color:#b45309;font-weight:800}
+/* 强势红股金标（DDZ≥20）：与榜头「强势红股 N 只中筛出」对上号，一眼认出是哪只 */
+.grow .gmem .strg{display:inline-block;margin-left:4px;padding:0 4px;background:#2b2110;
+ color:#ffd76a;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.5px}
+.grow .d3 .cell b.na{color:#a8917f;font-weight:400}
+.gpfail{margin:14px 0;padding:10px 14px;border-radius:10px;background:#fff8f2;border:1px dashed #f5d9a8;color:#b45309;font-size:11.5px;text-align:center}
+.grow .gmem .snap{color:#b09a88;font-size:9.5px}
+/* 跨日兜底标注（2026-10-25）：数据非今日时明示截止日期，不假装实时 */
+.gstale{margin:8px 2px 0;padding:6px 12px;font-size:10.5px;color:#8a6a52;
+ background:#fff8f2;border:1px dashed #f0d9b8;border-radius:8px}
+.grow .gpbbi.stale{background:#f6efe8;border-color:#e4d3c2;color:#8a6a52}
+/* 三红个股榜：常开高亮面板（不再折叠） */
+.glist.open{margin-top:9px;border:1.5px solid #e8896a;border-radius:12px;overflow:hidden;
+ background:linear-gradient(180deg,#fff8f2,#fffdf8);box-shadow:0 3px 12px rgba(226,58,14,.12)}
+.glist .gtt{padding:9px 12px;font-size:12.5px;font-weight:900;letter-spacing:1px;color:#fff;
+ background:linear-gradient(135deg,#c22a0e,#e8541a)}
+/* 0 只达标：榜头改黑金，与有标的的红色榜一眼区分（2026-10-26 用户要求） */
+.glist .gtt.zero{background:linear-gradient(135deg,#241a0c,#5a451c);color:#ffd76a;
+ box-shadow:inset 0 0 0 1px rgba(255,215,106,.25)}
+.glist .gh{display:flex;gap:6px;padding:8px 12px 6px;font-size:10px;color:#a3866a;
+ border-bottom:1px solid #f3e4d2;letter-spacing:1px}
+.glist .gh span:nth-child(1){flex:1.3}.glist .gh span:nth-child(2){flex:.9;text-align:right}
+.glist .gh span:nth-child(3),.glist .gh span:nth-child(4){flex:1;text-align:right}
+.glist .gh span:nth-child(4){flex:1.15}
+.glist .gh span:nth-child(5),.glist .gh span:nth-child(6),.glist .gh span:nth-child(7){flex:.95;text-align:right}
+.glist .gr{display:flex;gap:6px;align-items:center;padding:7px 12px;font-size:12px;
+ border-bottom:1px dashed #f7ecdd}
+.glist .gr:last-of-type{border-bottom:none}
+/* 黄金坑个股榜：四条件全过的主榜行淡红底高亮；差一条的次级行弱化 */
+.glist .gr.pit{background:#fdeeec;box-shadow:inset 3px 0 0 #e23a0e}
+.glist .gr.sub{opacity:.72}
+.glist .gr.sub .gn{font-weight:600}
+.glist .gr .gn{flex:1.2;font-weight:700;color:#4a3423}
+.glist .gr .gc,.glist .gr .gv{flex:.95;text-align:right;font-variant-numeric:tabular-nums}
+.glist .gr .gc{font-size:11px;color:#6b5233}
+.glist .gv{font-weight:700}
+.glist .tv{flex:1.15;text-align:right;font-size:10px;font-weight:800;letter-spacing:.5px;color:#b09478}
+.glist .tv.ok{color:#c22a0e}
+.glist .tv.no{color:#b09478}
+/* 拐头向上 + 资金放大 = 最强形态（红实底高亮）；比"仅拐头"再高一档 */
+.glist .tv.vol{color:#fff;background:linear-gradient(135deg,#e23a0e,#f26a3d);
+ padding:1px 5px;border-radius:5px;box-shadow:0 1px 4px rgba(226,58,14,.3)}
+.glist .u{color:#c22a0e}
+.glist .d{color:#1a7f4b}
+.glist .gmore{padding:6px 12px 2px;font-size:10px;color:#b09a88}
+.glist .gcap{padding:5px 12px 8px;font-size:9.5px;color:#c4ae9a;letter-spacing:.5px}
+/* 手机窄屏：7列表格横向滑动查看（2026-10-26 用户反馈手机显示不全、名称竖排） */
+.glist .gscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.glist .gscroll .gh,.glist .gscroll .gr{min-width:540px}
+.glist .gh span{white-space:nowrap}
+.glist .gr .gn{white-space:nowrap}
+.glist .gr .tv{white-space:nowrap}
+.glist .gswipe{display:none;margin:6px 12px 5px;padding:6px 10px;font-size:12px;font-weight:800;color:#b34526;
+ text-align:center;letter-spacing:.5px;background:#fff3e4;border:1.5px dashed #f0b98a;border-radius:999px}
+@media (max-width:600px){.glist .gswipe{display:block}}
+/* 手机窄屏：成分股点阵格子收缩到 1px 仍能放下全量（2026-10-26 审计发现裁掉近半）
+   注意：选择器要压过后面的 .gdots i 基础规则（同权重会输给靠后的定义） */
+@media (max-width:600px){
+ /* 题材风口结论卡：手机端徽章与文字上下堆叠，避免文字被挤成碎行 */
+ .stagebox{flex-direction:column;align-items:flex-start;gap:11px;padding:15px 15px 16px}
+ .stagebox .stg{align-self:flex-start;font-size:14.5px;letter-spacing:2px;text-indent:2px;
+  padding:9px 14px;border-radius:10px}
+ .stagebox .sdesc{width:100%;font-size:13px;line-height:1.75}
+ .stagebox .sdesc b{font-size:14.5px}
+ .gpL2 .gdots{gap:1px}
+ .gpL2 .gdots i{min-width:1px}
+ .mine .ly .lbar{font-size:9px;padding:0 6px}
+ .mine .ly.l2 .lbar{width:56%}
+ .mine .ly.l3 .lbar{width:32%}
+}
+.gpfoot{font-size:10px;color:#b09a88;line-height:1.6;margin-top:11px;padding-top:9px;border-top:1px dashed #f0d9c4}
+/* ── 黄金坑动态泳道（模板A·坑道剖面）：漏斗 + 三D章 + 成分股点阵 + 占比条动画 ── */
+@keyframes gpp{from{transform:scaleY(.25);opacity:.25}to{transform:scaleY(1);opacity:1}}
+@keyframes gglide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grow .gpL1{display:flex;align-items:center;gap:5px;flex-wrap:wrap;width:100%}
+.gpchip{font-size:11px;font-weight:800;border-radius:7px;padding:3px 7px;white-space:nowrap}
+.gpchip.up{background:#fdeeec;color:#e23a0e;border:1px solid #f5c6bd}
+.gpchip.down{background:#eef7f2;color:#0f7a3d;border:1px solid #bfe6c9}
+.gpchip.na{background:#f6f4ee;color:#a8917f;border:1px solid #eee5d8}
+.gpbbi{font-size:10.5px;font-weight:800;border-radius:7px;padding:3px 7px;background:#fff;
+ border:1px dashed #f0a56a;color:#b45309;white-space:nowrap}
+.gpbbi.ok{border-style:solid;color:#e23a0e;background:#fdeeec;border-color:#f5c6bd}
+.grow .gpL2{display:flex;align-items:center;gap:9px;width:100%;margin-top:8px;min-width:0}
+.gdots{display:flex;gap:1.5px;flex:1;min-width:0;overflow:hidden}
+.gdots i{flex:1 1 0;min-width:2px;height:14px;border-radius:2px;animation:gpp .3s both}
+.gdots i.r{background:#e23a0e}
+.gdots i.g{background:#e8e6de}
+.gnum{flex:0 0 auto;text-align:right;min-width:120px}
+.gnum .big{font-size:16px;font-weight:800;color:#e23a0e}
+.gnum .cap{font-size:10px;color:#a8917f}
+.gbar{height:4px;background:#f1efe8;border-radius:2px;margin-top:3px;overflow:hidden}
+.gbar i{display:block;height:4px;width:0;background:linear-gradient(90deg,#ff7a30,#e23a0e);
+ border-radius:2px;transition:width 1s cubic-bezier(.2,.7,.3,1)}
+.gnum2{flex:0 0 auto;font-size:10px;color:#a8917f;text-align:right;min-width:86px;line-height:1.5}
+.plist{list-style:none}
+.plist li{font-size:13.5px;line-height:1.65;padding:10px 12px;margin-bottom:8px;
+ background:#fff8f2;border-radius:10px;border-left:3px solid #ff6a00;color:#5a4032}
+.plist li:last-child{margin-bottom:0}
+.plist li b{color:#e23a0e}
+
+/* ── 诊断 ── */
+.diag{display:flex;gap:8px;font-size:12.5px;line-height:1.6;padding:10px 12px;
+ margin-bottom:8px;background:#fff8f2;border-radius:10px;color:#5a4032}
+.diag:last-child{margin-bottom:0}
+.diag .ic{flex:0 0 auto;font-size:14px;line-height:1.4}
+
+/* ── 题材 ── */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12px;padding:6px 11px;border-radius:14px;background:#fff2e4;color:#c2410c;font-weight:600}
+.chip.hot{background:linear-gradient(135deg,#e23a0e,#ff6a00);color:#fff}
+.chip i{font-style:normal;opacity:.75;margin-left:3px;font-size:11px}
+
+/* ── 五维体检卡（PART1 分述） ── */
+.card5{background:#fff;border-radius:16px;padding:17px 15px;margin-top:14px;
+ box-shadow:0 3px 14px rgba(180,90,30,.09)}
+.c5h{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.c5ic{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;
+ justify-content:center;font-size:17px;background:linear-gradient(135deg,#fff4e8,#ffe9d6);
+ box-shadow:inset 0 0 0 1px #ffd9b8}
+.c5t{flex:1;min-width:0}
+.c5t b{display:block;font-size:14.5px;color:#3a2a20;letter-spacing:.5px}
+.c5t i{display:block;font-style:normal;font-size:10.5px;color:#a8917f;margin-top:2px}
+.c5s{flex:none;text-align:right}
+.c5s b{font-size:17px;font-weight:800}
+.c5s b i{font-style:normal;font-size:9.5px;font-weight:600;color:#a8917f;margin-left:1px}
+.c5h + .bar{margin-left:0}
+.c5h + .bar::before{display:none}
+.c5v{margin-top:13px}
+.c5c{margin-top:10px;font-size:12.5px;line-height:1.65;padding:10px 12px;border-radius:10px;
+ background:#fff8f2;border-left:3px solid #ff9a4d;color:#5a4032}
+.c5c b{color:#e23a0e}
+.c5c.panic{background:#fff5f5;border-left-color:#dc2626}
+.c5c.panic b{color:#dc2626}
+/* 结论强调条：大字号+渐变底，一眼锁定 */
+.c5c.concl{margin-top:14px;padding:13px 15px;border-radius:12px;border-left:none;
+ background:linear-gradient(135deg,#fff1e3,#ffe3cc);border:1.5px solid #f5c08a;
+ box-shadow:0 3px 10px rgba(226,58,14,.10);
+ font-size:14.5px;font-weight:700;line-height:1.7;color:#7c2d12}
+.c5c.concl::before{content:"◆ 结论";display:block;font-size:11px;font-weight:800;
+ letter-spacing:3px;color:#fff;margin-bottom:5px;width:fit-content;
+ padding:2px 10px;border-radius:7px;
+ background:linear-gradient(135deg,#e23a0e,#ff6a00)}
+.c5c.concl b{color:#c2410c;font-weight:800}
+.bignum{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.bignum em{font-style:normal;font-size:27px;font-weight:800;color:#e23a0e;line-height:1;
+ font-variant-numeric:tabular-nums}
+.bignum span{font-size:12px;color:#8a7365}
+.kv4{display:flex;gap:8px}
+.kv{flex:1;background:linear-gradient(135deg,#fff4e8,#ffe9d6);border-radius:11px;
+ padding:11px 4px;text-align:center;border:1px solid #ffd9b8;min-width:0}
+.kv b{display:block;font-size:19px;font-weight:800;color:#e23a0e;line-height:1.1;
+ font-variant-numeric:tabular-nums}
+.kv b small{font-size:10.5px;font-weight:600;color:#b09a8a;margin-left:1px}
+.kv span{display:block;font-size:10px;color:#a8917f;margin-top:3px}
+.kv i{display:block;font-style:normal;font-size:9.5px;color:#8a7365;margin-top:3px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.splitbar{display:flex;height:30px;border-radius:9px;overflow:hidden;
+ font-size:11.5px;font-weight:700;color:#fff}
+.splitbar .sp{display:flex;align-items:center;justify-content:center;min-width:36px;
+ white-space:nowrap;overflow:hidden;transition:width .8s ease}
+.splitbar .spu{background:linear-gradient(90deg,#dc2626,#ef4444)}
+.splitbar .spd{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.splbl{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#a8917f;margin-top:7px}
+.splbl b{color:#3a2a20}
+.mchart{width:100%;height:auto;display:block;margin-top:4px}
+.stackbar{display:flex;height:22px;border-radius:8px;overflow:hidden;
+ font-size:10px;color:#fff;font-weight:700}
+.stackbar .ss{display:flex;align-items:center;justify-content:center;
+ white-space:nowrap;min-width:0;overflow:hidden}
+.stlg{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:9px;font-size:11px;color:#5a4032}
+.stlg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-.5px}
+/* 总结论卡 */
+.vsum{border-top-width:5px}
+.vnum{display:flex;align-items:center;gap:10px}
+.vnum b{font-size:50px;font-weight:200;color:#e23a0e;line-height:1;
+ font-variant-numeric:tabular-nums}
+.vnum i{font-style:normal;font-size:10px;color:#a8917f;letter-spacing:1px;line-height:1.4}
+.lvb{margin-left:auto;font-size:15px;font-weight:800;color:#fff;padding:7px 15px;
+ border-radius:11px;letter-spacing:2px;box-shadow:0 4px 12px rgba(154,44,12,.3)}
+.vchips{display:flex;flex-direction:column;gap:8px}
+.vchip{display:flex;align-items:center;gap:9px;background:#fff8f2;border:1px solid #ffd9b8;
+ border-radius:11px;padding:9px 12px}
+.vchip .vt{flex:none;font-size:12px;font-weight:700;color:#3a2a20;width:66px}
+.vchip .vc{flex:1;font-size:11.5px;color:#7a6255;min-width:0}
+.vchip .vs{flex:none;font-size:13.5px;font-weight:800}
+.vmore{text-align:center;font-size:11.5px;color:#c2410c;font-weight:700;
+ letter-spacing:1.5px;margin-top:15px}
+
+/* ── 其它 ── */
+.foot{text-align:center;font-size:11px;color:#a8917f;margin-top:18px;line-height:1.9}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:none;border-radius:14px;
+ background:linear-gradient(135deg,#e23a0e,#ff6a00);color:#fff;font-size:16px;font-weight:700;
+ letter-spacing:2px;cursor:pointer;box-shadow:0 5px 16px rgba(226,58,14,.3)}
+.btn:active{transform:scale(.97)}
+.loading{text-align:center;padding:80px 20px;color:#c2410c;font-size:15px}
+.err{background:#fff;border-radius:16px;padding:26px 18px;margin-top:18px;text-align:center}
+.err .t{font-size:16px;color:#e23a0e;font-weight:700;margin-bottom:8px}
+.err .c{font-size:13px;color:#8a7365;line-height:1.7}
+.beian-footer{margin-top:26px;padding:14px 12px 20px;text-align:center;background:#fafafa;border-top:1px solid #eee;font-size:12px;color:#888;line-height:1.9}
+.beian-row{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center}
+.beian-link{display:inline-flex;align-items:center;gap:5px;color:#888;text-decoration:none}
+.beian-badge{flex:0 0 auto;display:block}
+/* 极端恐慌压分提示 */
+.vetoline{margin-top:9px;background:#fff1f0;border-left:3px solid #dc2626;border-radius:8px;
+ padding:9px 11px;font-size:12.5px;line-height:1.65;color:#7f1d1d}
+.vetoline .vtag{display:inline-block;background:#dc2626;color:#fff;border-radius:5px;
+ padding:1px 7px;font-size:11px;font-weight:800;margin-right:7px;vertical-align:1px}
+.advice .vetoline{background:rgba(255,255,255,.20);border-left-color:#fff;color:#fff}
+.advice .vetoline .vtag{background:#fff;color:#e23a0e}
+/* 情绪周期爬梯修正提示（修复中=琥珀橙） */
+.ctxline{margin-top:9px;background:#fff7ee;border-left:3px solid #f59e0b;border-radius:8px;
+ padding:9px 11px;font-size:12.5px;line-height:1.65;color:#7c4a03}
+.ctxline .vtag{display:inline-block;background:#f59e0b;color:#fff;border-radius:5px;
+ padding:1px 7px;font-size:11px;font-weight:800;margin-right:7px;vertical-align:1px}
+.advice .ctxline{background:rgba(255,255,255,.20);border-left-color:#fff;color:#fff}
+.advice .ctxline .vtag{background:#fff;color:#b45309}
+</style>
+</head>
+<body data-page-node-id="0CvrawPitHxuRrSDzXwMdM">
+<div class="wrap" data-page-node-id="TblUGbMLRVq4nJDN3K0PaP">
+  <div id="app">
+   <div class="hero">
+    <div class="fx">
+     <span class="snow" style="left:7%;top:26%;animation-delay:.2s">❄</span>
+     <span class="snow" style="left:16%;top:62%;animation-delay:1.6s;font-size:10px">❄</span>
+     <span class="snow" style="left:5%;top:78%;animation-delay:3.1s;font-size:15px">❄</span>
+     <span class="snow" style="left:26%;top:14%;animation-delay:2.2s;font-size:9px">❄</span>
+     <span class="snow" style="left:33%;top:82%;animation-delay:4.4s;font-size:11px">❄</span>
+     <span class="ember" style="right:9%;top:20%;animation-delay:.9s">✦</span>
+     <span class="ember" style="right:20%;top:38%;animation-delay:2.6s;font-size:9px">✦</span>
+     <span class="ember" style="right:5%;top:56%;animation-delay:3.8s">✦</span>
+     <span class="ember" style="right:26%;top:10%;animation-delay:5s;font-size:9px">✦</span>
+    </div>
+    <div class="eyebrow">SENTIMENT &amp; THEME · V2.0</div>
+    <h1>斩势猎金作战系统</h1>
+    <div class="date"><span id="homeDate"></span> · 待诊断</div>
+    <div class="trow">
+     <svg class="thermo" width="80" height="260" viewBox="0 0 80 260" aria-hidden="true">
+      <defs>
+       <linearGradient id="tmerc" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#bfe9ff"/>
+        <stop offset=".45" stop-color="#ffe9c8"/>
+        <stop offset="1" stop-color="#ff8a3d"/>
+       </linearGradient>
+       <radialGradient id="tbulb" cx=".35" cy=".35" r=".9">
+        <stop offset="0" stop-color="#eafaff"/>
+        <stop offset=".6" stop-color="#b5e3f5"/>
+        <stop offset="1" stop-color="#8fc6de"/>
+       </radialGradient>
+      </defs>
+      <rect x="33" y="8" width="14" height="204" rx="7" fill="rgba(255,255,255,.16)"
+       stroke="rgba(255,255,255,.40)" stroke-width="1"/>
+      <rect x="35.5" y="15" width="2" height="188" rx="1" fill="rgba(255,255,255,.30)"/>
+      <line x1="47" y1="171.2" x2="55" y2="171.2" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+      <line x1="47" y1="130.4" x2="55" y2="130.4" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+      <line x1="47" y1="89.6" x2="55" y2="89.6" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+      <line x1="47" y1="48.8" x2="55" y2="48.8" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+      <line x1="47" y1="8" x2="55" y2="8" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+      <rect class="merc idle" x="36.5" y="110" width="7" height="112" rx="3.5" fill="url(#tmerc)"/>
+      <circle cx="40" cy="228" r="18" fill="url(#tbulb)" stroke="rgba(255,255,255,.60)" stroke-width="1.5"/>
+      <circle cx="35" cy="223" r="4" fill="rgba(255,255,255,.55)"/>
+      <circle cx="45" cy="234" r="2.5" fill="rgba(120,190,220,.55)"/>
+     </svg>
+     <div class="tlbls">
+      <span style="top:15.7%;color:#ffd9c2">退潮</span>
+      <span style="top:31.8%;color:#ffe4c8">高潮</span>
+      <span style="top:47.8%;color:#ffefd8">发酵</span>
+      <span style="top:64.2%;color:#d8f1ff">复苏</span>
+      <span style="top:80.0%;color:#bfe9ff">冰点</span>
+     </div>
+     <div class="tinfo">
+      <div class="twait" id="twait">
+       <div class="kit">
+        <div class="ring"></div>
+        <div class="kfloat">
+         <svg width="92" height="92" viewBox="0 0 96 96">
+          <path d="M38 24 v-4 a5 5 0 0 1 5-5 h10 a5 5 0 0 1 5 5 v4"
+            fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="13" y="24" width="70" height="54" rx="11" fill="#fdf9f4"/>
+          <rect x="44" y="37" width="8" height="28" rx="2.5" fill="#e23a0e"/>
+          <rect x="34" y="47" width="28" height="8" rx="2.5" fill="#e23a0e"/>
+          <line x1="17" y1="40" x2="79" y2="40" stroke="rgba(226,58,14,.25)" stroke-width="2"/>
+          <rect x="15" y="52" width="6" height="10" rx="2" fill="#e8b98a"/>
+          <rect x="75" y="52" width="6" height="10" rx="2" fill="#e8b98a"/>
+         </svg>
+        </div>
+       </div>
+       <div class="tw-t">等待体检</div>
+       <div class="tw-d">正在连接行情数据源<br>点击下方「开始诊断」<br>逐项检验 · 出具体检报告</div>
+      </div>
+      <div class="tresult" id="tresult" style="display:none">
+       <div class="tnum"><b id="tnumV">0</b><i>情绪分 / 100</i></div>
+       <div class="tlv" id="tlvV"></div>
+       <div class="tlvsub" id="tlvsubV"></div>
+      </div>
+     </div>
+    </div>
+    <button class="diagbtn" id="diagBtn" onclick="startDiag()">
+     <svg class="syr" viewBox="0 0 52 52"><g transform="rotate(-32 26 26)">
+      <line x1="43" y1="26" x2="51" y2="26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <rect x="38" y="23.5" width="6" height="5" rx="1.5" fill="#ffd9b8"/>
+      <rect x="14" y="20" width="25" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2.4"/>
+      <rect class="liquid" x="16.5" y="22.5" width="14" height="7" rx="1.5" fill="rgba(120,15,0,.55)"/>
+      <line x1="21" y1="20" x2="21" y2="24" stroke="#fff" stroke-width="1.4" opacity=".55"/>
+      <line x1="27" y1="20" x2="27" y2="24" stroke="#fff" stroke-width="1.4" opacity=".55"/>
+      <line x1="33" y1="20" x2="33" y2="24" stroke="#fff" stroke-width="1.4" opacity=".55"/>
+      <g class="plunger">
+       <line x1="14" y1="26" x2="6" y2="26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+       <rect x="2.5" y="21.5" width="3.5" height="9" rx="1.7" fill="#fff"/>
+      </g></g></svg>
+     <span class="dtxt">开 始 诊 断<span class="sub2">打板情绪体检 · 病灶定位 · 开具处方</span></span>
+    </button>
+   </div>
+  <div class="foot">数据来源：东方财富 · 腾讯行情<br>本系统仅作市场情绪量化参考，不构成投资建议</div>
+  </div>
+</div>
+
+<script src="/diagnosis.js"></script>
+<script>
+/* 静态首页：本地日期即时填充 */
+try{document.getElementById("homeDate").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});}catch(e){}
+
+const LV={
+ "冰点":{a:"情绪冰点，恐慌弥漫。空仓等信号，别急着抄底——冰点里最忌重仓。"},
+ "复苏":{a:"情绪触底回升，资金试探性进场。可小仓位试错，聚焦刚启动的主线。"},
+ "发酵":{a:""},
+ "高潮":{a:"情绪亢奋，赚钱效应最强。但物极必反，冲高宜减仓、只留最强。"},
+ "退潮":{a:"情绪透支，连板断层+炸板激增+跌停抬头。防守为主，空仓等新周期。"}
+};
+/* 仓位建议与情绪分挂钩：任何分数段不出现"重仓/满仓" */
+function lvAdvice(lv,t){
+ if(lv==="发酵"){
+  return t>=50
+   ? "情绪偏暖、主线渐明。半仓以内参与主线龙头，跌破 5 日线或情绪分回落即撤。"
+   : "情绪转暖但未过半（"+t+"分）。小仓位试错主线龙头，不打满、不追高、走弱即撤。";
+ }
+ return (LV[lv]||{}).a||"";
+}
+/* 压分提示：极端恐慌（压到冰点）+ 情绪周期爬梯修正（压回复苏）
+   （用户对「凭空变分」极敏感，压分必须给原因）*/
+function vetoNote(d,plain){
+ if(!d) return "";
+ let out="";
+ if(d.veto){
+  const tail="加权平均会被健康维度稀释，这种日子不看平均——直接按冰点算。";
+  out+= plain
+   ? "⚠️ 极端恐慌压分："+d.veto+"。"+tail
+   : `<div class="vetoline"><span class="vtag">⚠ 极端恐慌压分</span>${d.veto}。${tail}</div>`;
+ }
+ if(d.ctx){
+  const tail="情绪周期要爬梯：恐慌之后先修复，一日反弹不叫高潮。";
+  const seg=plain
+   ? "↺ 周期修正："+d.ctx+"。"+tail
+   : `<div class="ctxline"><span class="vtag">↺ 周期修正</span>${d.ctx}。${tail}</div>`;
+  out+=(out&&plain?" ":"")+seg;
+ }
+ return out;
+}
+const S={
+ "涨停家数":"第一看 · 涨停相当于考试满分，越多情绪越好；<em>在下降=情绪变差</em>",
+ "赚钱效应":"第二看 · 无利不起早；昨日涨停今天真能赚到钱，短线资金才敢来",
+ "资金活跃度":"第三看 · 龙虎榜是短线主力资金的窗口，在上升=钱在进场",
+ "连板高度":"第四看 · 突破前期压制位是情绪走强的重要信号",
+ "晋级效率":"新增 · N板能变N+1板，说明资金<em>敢接力</em>；晋级率低=只做低位不敢追高",
+ "恐慌程度":"新增 · 跌停越多、昨日涨停今天被砸的越多，打板环境越恶化",
+ "封板质量":"新增 · 封单厚不厚、早盘封不封板，看的是<em>资金抢筹决心</em>",
+ "题材聚焦":"新增 · 涨停集中在哪个行业，决定有没有<em>明确主线</em>"
+};
+function cls(v){return v>=60?"c-good":v>=35?"c-mid":"c-bad"}
+function bg(v){return v>=60?"bg-good":v>=35?"bg-mid":"bg-bad"}
+/* 单个热点板块的白话解读：把数字翻译成学员能懂的一句话 */
+function themeWord(t,rank,topShare){
+ const parts=[];
+ // 热度（占比）
+ if(t.share>=topShare*0.9&&t.share>=10) parts.push("今日资金抱团的主战场，人气全场最旺");
+ else if(t.share>=8) parts.push("资金开始往这里聚，抱团已有雏形");
+ else parts.push("人气一般，只是局部活跃");
+ // 课件『涨得好』：近5日涨停家数
+ if(t.zt5>=15) parts.push("近5日累计涨停 "+t.zt5+" 家，已过『涨得好』强势线（≥15家）");
+ else if(t.zt5>=8) parts.push("近5日累计涨停 "+t.zt5+" 家，热度在积累但还没过强势线");
+ // 课件『资金追』：龙虎榜
+ if(t.lhb_n>=5) parts.push("近5日龙虎榜上榜 "+t.lhb_n+" 次、净买 "+t.lhb_net+" 亿，大资金真金白银在进");
+ // 梯队（高度/连板）
+ if(t.maxlbc>=4) parts.push("龙头已经走出 "+t.maxlbc+" 板的高度，方向辨识度高");
+ else if(t.lb>=3) parts.push("梯队完整（连板 "+t.lb+" 家），有龙头带队的样子");
+ else if(t.maxlbc>=2) parts.push("最高才 "+t.maxlbc+" 板，还没走出真正的龙头");
+ else parts.push("清一色首板，属于刚启动或纯跟风，没有梯队");
+ // 晋级率（接力意愿）
+ if(t.promo===null||t.promo===undefined) parts.push("昨日无板可晋级，接力数据暂缺");
+ else if(t.promo>=70) parts.push("晋级率 "+t.promo+"%，资金接力意愿很强");
+ else if(t.promo>=40) parts.push("晋级率 "+t.promo+"%，接力尚可但不高");
+ else parts.push("晋级率只有 "+t.promo+"%，警惕冲高后没人接、一日游");
+ // 结论建议
+ const tip=t.score>=65?"可重点跟踪龙头，分歧低吸不追高":t.score>=55?"值得盯盘，等分歧转一致再动手":"仅观察名单，暂不动手";
+ return "👉 "+parts.join("；")+"。"+tip+"。";
+}
+/* PART2 结论：当下最可能成功的题材 */
+function TCON(t){
+ const s=t.stage,n=t.top&&t.top[0];
+ if(!n) return "";
+ if(s==="主升"||s==="发酵") return `结论：当下最可能成功的是「${n.name}」（风口分 ${n.score}，抱团 ${n.n} 家）`;
+ if(s==="萌芽") return `结论：「${n.name}」有抱团苗头但未确认，小仓试错等晋级`;
+ if(s==="退潮") return "结论：昨日风口已瓦解，今日观望为主，不碰高位题材股";
+ return "结论：当下没有值得做的题材，管住手，等抱团成形";
+}
+
+/* 秒开改造 v2（2026-11-06）：首页恢复原版温度计等待体检态并秒开；
+   数据打开页面后即在后台静默预载，点「开始诊断」渲染报告并自动落柱 */
+window._diagRunning=false;
+window._DATA_P=fetch("/api/sentiment.json?lite=1&t="+Date.now()).then(r=>r.json());
+function startDiag(){
+ if(window._diagRunning) return;
+ window._diagRunning=true;
+ try{
+  var twT=document.querySelector(".tw-t"),twD=document.querySelector(".tw-d"),hb=document.getElementById("diagBtn");
+  if(twT) twT.textContent="正在拉取真实行情";
+  if(twD) twD.innerHTML="数据准备中，通常秒开<br>拉取完成自动出体检报告<br>请稍候…";
+  if(hb) hb.disabled=true;
+ }catch(e){}
+ var p=window._DATA_P||fetch("/api/sentiment.json?lite=1&t="+Date.now()).then(r=>r.json());
+ window._DATA_P=null;
+ p.then(d=>{ try{ renderAll(d); window._diagRunning=false; setTimeout(function(){ try{ runDiag(); }catch(e2){} },100); }catch(e3){ errCard(e3); } })
+  .catch(function(e){ errCard(e); });
+}
+function nlItem(x){
+ const n=typeof x==="string"?{h:x,b:"",c:""}:x;
+ const h=n.h||n.t||"", b=n.b||"";
+ /* 2026-11-11：AI 研判结论里的「证据第X级·档名」做成小胶囊，学员一眼看成色 */
+ let c=n.c||"";
+ c=c.replace(/（(证据第\d级·[^）]+)）/g,' <span class="nlv">$1</span>');
+ /* 2026-11-09：nmore 默认隐藏，渲染后由 fixNmore() 检测——只有正文真被折叠（超出约3行）
+    的消息才显示"展开全文"，短消息不再出现点不动的假按钮 */
+ return `<li><span class="nlt">${h}</span>${c?`<span class="nlc">💬 结论 · ${c}</span>`:""}${b?`<span class="nlb" onclick="nlToggle(this)">${b}</span><span class="nmore" onclick="nlToggle(this)" style="display:none">▼ 点击查看全文</span>`:""}</li>`;
+}
+/* 消息卡正文折叠切换：展开↔收起，按钮文案随状态变化 */
+function nlToggle(el){
+ var li=el.parentNode;
+ li.classList.toggle("open");
+ var m=li.querySelector(".nmore");
+ if(m) m.textContent=li.classList.contains("open")?"▲ 收起":"▼ 点击查看全文";
+}
+/* 渲染后检测：正文溢出（scrollHeight>clientHeight）才亮出"展开全文"按钮 */
+function fixNmore(){
+ var items=document.querySelectorAll(".nlist li");
+ for(var i=0;i<items.length;i++){
+  var b=items[i].querySelector(".nlb"), m=items[i].querySelector(".nmore");
+  if(!b||!m) continue;
+  var cut=b.scrollHeight>b.clientHeight+1;
+  m.style.display=(cut||items[i].classList.contains("open"))?"inline-block":"none";
+ }
+}
+function errCard(e){
+ window._diagRunning=false;
+ document.getElementById("app").innerHTML='<div class="err"><div class="t">数据获取失败</div><div class="c">'+((e&&e.message)||e)+'<br>请稍后点击下方按钮重试</div><button class="btn" onclick="startDiag()">重新加载</button></div>';
+}
+function renderAll(d){
+ if(!d||d.status!=="ok") throw new Error((d&&d.msg)||"取数失败");
+ const m=d.metrics, sc=d.scores;
+ DIAG_DATA=d;   // 供诊断引擎使用
+ const core=d.core4, ext=d.extra4;
+
+ /* ── ④ 赚钱效应结论：分数 + 炸板率 + 上涨占比 三重判定，防"虚高乐观"，每档带具体数据 ── */
+ const effC=(()=>{
+  const s=sc["赚钱效应"], zb=m.zbf_rate||0, ru=m.ret_up, ra=m.ret_avg, ud=m.updown_ratio, dt=m.dt||0;
+  const raTxt=(ra!=null&&ra!==undefined)?("昨日涨停今天均收 "+(ra>0?"+":"")+ra+"%"):"昨日涨停实收待更新";
+  const udTxt=(ud!=null&&ud!==undefined)?("全市场涨跌比 "+ud+":1，"):"";
+  if(s>=60&&zb<28&&(ru==null||ru>=58))
+   return "赚钱效应在："+udTxt+raTxt+"，接力有溢价，可积极参与（设好止损，不满仓）";
+  if(s>=60)
+   return "大盘面不弱但接力在分化"+(ru!=null&&ru<=55?"（昨日涨停约半数在亏钱）":"")+(zb>=30?"、炸板率 "+zb+"% 偏高":"")+"，"+raTxt+"；只打最硬的板，不碰跟风杂毛";
+  if(s>=35)
+   return "赚钱效应温而不热："+udTxt+raTxt+"，炸板率 "+zb+"%；"+(dt>=10?"跌停 "+dt+" 家偏多，":"")+"只做主线内确定性最高的票，不广撒网";
+  return "亏钱效应主导："+udTxt+raTxt+"，炸板率 "+zb+"%；接力容易亏钱，管住手、多看少动";
+ })();
+
+ /* ── PART1 可视化：迷你柱状图 ── */
+ function barsSVG(vals, ma, lastLbl){
+  const max=Math.max(...vals,1), W=300, H=78, step=W/vals.length,
+        bw=Math.min(26, step*0.62);
+  const yy=v=>H-10-(v/max)*(H-26);
+  const may=ma>0?yy(ma):null;
+  const bars=vals.map((v,i)=>{
+   const h=Math.max(3,H-10-yy(v)), x=i*step+(step-bw)/2;
+   return `<rect x="${x.toFixed(1)}" y="${yy(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i===vals.length-1?"url(#gbg)":"#f3d0ae"}"/>`;
+  }).join("");
+  const lbl=lastLbl?`<text x="${W-2}" y="${H-1}" text-anchor="end" font-size="8" fill="#b09a8a">${lastLbl}</text>`:"";
+  return `<svg class="mchart" viewBox="0 0 ${W} ${H}">
+   <defs><linearGradient id="gbg" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e23a0e"/>
+   </linearGradient></defs>
+   ${may!==null?`<line x1="0" y1="${may.toFixed(1)}" x2="${W}" y2="${may.toFixed(1)}" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 3"/>`:""}
+   ${bars}${lbl}</svg>`;
+ }
+ const ztDates=Object.keys(d.detail||{});
+ const ztSer=d.zt_series&&d.zt_series.length?d.zt_series:[m.zt];
+ const ztChart=barsSVG(ztSer, m.zt_ma5,
+  ztDates.length===ztSer.length?("最新 "+m.zt+" 家"):"");
+ const volChart=barsSVG(m.vol_series||[], (m.vol_series||[]).length>=6?m.vol_series.slice(-6,-1).reduce((a,b)=>a+b,0)/5:0,
+  m.vol_dates&&m.vol_dates.length===(m.vol_series||[]).length?("今日 "+m.vol_chg+"%"):"");
+
+ document.getElementById("app").innerHTML=`
+ <div class="hero">
+  <div class="fx">
+   <span class="snow" style="left:7%;top:26%;animation-delay:.2s">❄</span>
+   <span class="snow" style="left:16%;top:62%;animation-delay:1.6s;font-size:10px">❄</span>
+   <span class="snow" style="left:5%;top:78%;animation-delay:3.1s;font-size:15px">❄</span>
+   <span class="snow" style="left:26%;top:14%;animation-delay:2.2s;font-size:9px">❄</span>
+   <span class="snow" style="left:33%;top:82%;animation-delay:4.4s;font-size:11px">❄</span>
+   <span class="ember" style="right:9%;top:20%;animation-delay:.9s">✦</span>
+   <span class="ember" style="right:20%;top:38%;animation-delay:2.6s;font-size:9px">✦</span>
+   <span class="ember" style="right:5%;top:56%;animation-delay:3.8s">✦</span>
+   <span class="ember" style="right:26%;top:10%;animation-delay:5s;font-size:9px">✦</span>
+  </div>
+  <div class="eyebrow">SENTIMENT &amp; THEME · V2.0</div>
+  <h1>斩势猎金作战系统</h1>
+  <div class="date">${d.date_h} · 更新于 ${d.updated||"--"}</div>
+  <div class="trow">
+   <svg class="thermo" width="80" height="260" viewBox="0 0 80 260" aria-hidden="true">
+    <defs>
+     <linearGradient id="tmerc" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#bfe9ff"/>
+      <stop offset=".45" stop-color="#ffe9c8"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+     </linearGradient>
+     <radialGradient id="tbulb" cx=".35" cy=".35" r=".9">
+      <stop offset="0" stop-color="#eafaff"/>
+      <stop offset=".6" stop-color="#b5e3f5"/>
+      <stop offset="1" stop-color="#8fc6de"/>
+     </radialGradient>
+    </defs>
+    <!-- 管壁 -->
+    <rect x="33" y="8" width="14" height="204" rx="7" fill="rgba(255,255,255,.16)"
+     stroke="rgba(255,255,255,.40)" stroke-width="1"/>
+    <!-- 玻璃高光 -->
+    <rect x="35.5" y="15" width="2" height="188" rx="1" fill="rgba(255,255,255,.30)"/>
+    <!-- 五档刻度 -->
+    ${[20,40,60,80,100].map(v=>`<line x1="47" y1="${(212-204*v/100).toFixed(1)}" x2="55" y2="${(212-204*v/100).toFixed(1)}" stroke="rgba(255,255,255,.55)" stroke-width="1"/>`).join("")}
+    <!-- 水银柱（待检时上下波动，诊断后落到真实分位） -->
+    <rect class="merc idle" x="36.5" y="${(212-204*d.total/100).toFixed(1)}" width="7"
+     height="${(204*d.total/100+10).toFixed(1)}" rx="3.5" fill="url(#tmerc)"/>
+    <!-- 球泡：冰冷储液泡 -->
+    <circle cx="40" cy="228" r="18" fill="url(#tbulb)" stroke="rgba(255,255,255,.60)" stroke-width="1.5"/>
+    <circle cx="35" cy="223" r="4" fill="rgba(255,255,255,.55)"/>
+    <circle cx="45" cy="234" r="2.5" fill="rgba(120,190,220,.55)"/>
+   </svg>
+   <div class="tlbls">
+    <span style="top:15.7%;color:#ffd9c2">退潮</span>
+    <span style="top:31.8%;color:#ffe4c8">高潮</span>
+    <span style="top:47.8%;color:#ffefd8">发酵</span>
+    <span style="top:64.2%;color:#d8f1ff">复苏</span>
+    <span style="top:80.0%;color:#bfe9ff">冰点</span>
+   </div>
+   <div class="tinfo">
+    <div class="twait" id="twait">
+     <div class="kit">
+      <div class="ring"></div>
+      <div class="kfloat">
+       <svg width="92" height="92" viewBox="0 0 96 96">
+        <path d="M38 24 v-4 a5 5 0 0 1 5-5 h10 a5 5 0 0 1 5 5 v4"
+          fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="13" y="24" width="70" height="54" rx="11" fill="#fdf9f4"/>
+        <rect x="44" y="37" width="8" height="28" rx="2.5" fill="#e23a0e"/>
+        <rect x="34" y="47" width="28" height="8" rx="2.5" fill="#e23a0e"/>
+        <line x1="17" y1="40" x2="79" y2="40" stroke="rgba(226,58,14,.25)" stroke-width="2"/>
+        <rect x="15" y="52" width="6" height="10" rx="2" fill="#e8b98a"/>
+        <rect x="75" y="52" width="6" height="10" rx="2" fill="#e8b98a"/>
+       </svg>
+      </div>
+     </div>
+     <div class="tw-t">等待体检</div>
+     <div class="tw-d">今日盘面数据已就绪<br>点击下方「开始诊断」<br>逐项检验 · 出具体检报告</div>
+    </div>
+    <div class="tresult" id="tresult" style="display:none">
+     <div class="tnum"><b id="tnumV">0</b><i>情绪分 / 100</i></div>
+     <div class="tlv" id="tlvV"></div>
+     <div class="tlvsub" id="tlvsubV"></div>
+    </div>
+   </div>
+  </div>
+  <button class="diagbtn" id="diagBtn" onclick="runDiag()">
+   <svg class="syr" viewBox="0 0 52 52"><g transform="rotate(-32 26 26)">
+    <line x1="43" y1="26" x2="51" y2="26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <rect x="38" y="23.5" width="6" height="5" rx="1.5" fill="#ffd9b8"/>
+    <rect x="14" y="20" width="25" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2.4"/>
+    <rect class="liquid" x="16.5" y="22.5" width="14" height="7" rx="1.5" fill="rgba(120,15,0,.55)"/>
+    <line x1="21" y1="20" x2="21" y2="24" stroke="#fff" stroke-width="1.4" opacity=".55"/>
+    <line x1="27" y1="20" x2="27" y2="24" stroke="#fff" stroke-width="1.4" opacity=".55"/>
+    <line x1="33" y1="20" x2="33" y2="24" stroke="#fff" stroke-width="1.4" opacity=".55"/>
+    <g class="plunger">
+     <line x1="14" y1="26" x2="6" y2="26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+     <rect x="2.5" y="21.5" width="3.5" height="9" rx="1.7" fill="#fff"/>
+    </g></g></svg>
+   <span class="dtxt">开 始 诊 断<span class="sub2">打板情绪体检 · 病灶定位 · 开具处方</span></span>
+  </button>
+ </div>
+
+ <div id="diagOut"></div>
+
+ <div id="part1Wrap" style="display:none" class="reveal">
+ <!-- ═══ PART 1 打板情绪 ═══ -->
+ <div class="part"><span class="pn">PART 1</span><div class="pt"><b>分述 · 打板情绪判断</b><i>五个方面 · 涨停家数 / 连板质量 / 资金活跃度 / 赚钱效应 / 题材聚焦</i></div></div>
+
+<!-- ① 涨停家数 -->
+<div class="card5">
+ <div class="c5h">
+  <span class="c5ic">🎯</span>
+  <div class="c5t"><b>① 涨停家数</b><i>情绪总量 · 涨停越多，打板情绪越旺</i></div>
+  <div class="c5s"><b class="${cls(sc["涨停家数"])}">${sc["涨停家数"]}<i>分</i></b></div>
+ </div>
+ <div class="bar"><i class="${bg(sc["涨停家数"])}" style="width:${sc["涨停家数"]}%"></i></div>
+ <div class="c5v">
+  <div class="bignum"><em>${m.zt}</em><span>家 · 5日均 ${m.zt_ma5}</span>
+   ${m.zt_trend==="上升"?'<span style="color:#dc2626;font-weight:700;font-size:13px">↑ 上升</span>':m.zt_trend==="下降"?'<span style="color:#16a34a;font-weight:700;font-size:13px">↓ 下降</span>':'<span style="font-size:13px">→ 走平</span>'}</div>
+  ${ztChart}
+  <div class="c5c concl">${sc["涨停家数"]>=60?"涨停 "+m.zt+" 家（5日均 "+m.zt_ma5+"，趋势"+m.zt_trend+"），规模在，情绪有底气，打板有环境":sc["涨停家数"]>=35?"涨停 "+m.zt+" 家（5日均 "+m.zt_ma5+"，趋势"+m.zt_trend+"），情绪温吞，只做最强方向":"涨停仅 "+m.zt+" 家（5日均 "+m.zt_ma5+"），打板情绪接近冰点，空仓观望为主"}</div>
+ </div>
+</div>
+
+<!-- ② 连板质量 -->
+<div class="card5">
+ <div class="c5h">
+  <span class="c5ic">🏢</span>
+  <div class="c5t"><b>② 连板质量</b><i>高度 · 晋级 · 封板 · 梯队，四项合一</i></div>
+  <div class="c5s"><b class="${cls(sc["连板质量"])}">${sc["连板质量"]}<i>分</i></b></div>
+ </div>
+ <div class="bar"><i class="${bg(sc["连板质量"])}" style="width:${sc["连板质量"]}%"></i></div>
+ <div class="c5v">
+  <div class="kv4">
+   <div class="kv"><b>${m.cur_max}<small> 板</small></b><span>连板高度</span><i style="${m.broke?"color:#16a34a":"color:#b91c1c"}">${m.broke?"✅破 "+m.pressure+" 板压制":"压制位 "+m.pressure+" 板"}</i></div>
+   <div class="kv"><b>${m.promo_rate}<small>%</small></b><span>加权晋级率</span><i>${m.promo_rate>=40?"资金敢接力":"接力偏谨慎"}</i></div>
+   <div class="kv"><b>${m.fengcheng}<small>%</small></b><span>封成比</span><i>早盘封板 ${m.early_ratio}%</i></div>
+   <div class="kv"><b>${m.lianban}<small> 家</small></b><span>连板家数</span><i>首板 ${m.first} 家</i></div>
+  </div>
+  <div class="ladder" style="margin-top:11px">
+   ${d.ladder.map(x=>`<div class="lad ${x.lb>=3?"top":""}">
+    <div class="n">${x.n}</div><div class="l">${x.lb} 板</div></div>`).join("")}
+  </div>
+  ${d.promo.length?d.promo.slice(0,2).map(p=>{
+   const v=Math.min(100,Math.round(p.rate*2.4));
+   return `<div class="pr" style="margin-top:11px">
+    <div class="prl"><b>${p.from} 板 → ${p.to} 板<em>${p.got}/${p.tot} 家</em></b>
+     <span class="${cls(v)}">${p.rate.toFixed(0)}%</span></div>
+    <div class="bar"><i class="${bg(v)}" style="width:${Math.min(100,p.rate*2.5)}%"></i></div>
+   </div>`}).join(""):""}
+  <div class="c5c concl">${m.broke?"最高板突破 "+m.pressure+" 板压制，连板空间已经打开":"高度受 "+m.pressure+" 板压制，追高要谨慎"}；晋级率 ${m.promo_rate}%，${m.promo_rate>=40?"达标，资金敢做接力":"偏低，只做低位、不碰高位跟风"}</div>
+ </div>
+</div>
+
+<!-- ③ 资金活跃度 -->
+<div class="card5">
+ <div class="c5h">
+  <span class="c5ic">💰</span>
+  <div class="c5t"><b>③ 资金活跃度</b><i>量在价先 · 大盘量能为主，龙虎榜为辅</i></div>
+  <div class="c5s"><b class="${cls(sc["资金活跃度"])}">${sc["资金活跃度"]}<i>分</i></b></div>
+ </div>
+ <div class="bar"><i class="${bg(sc["资金活跃度"])}" style="width:${sc["资金活跃度"]}%"></i></div>
+ <div class="c5v">
+  ${m.amt_yi?`
+  <div class="bignum"><em>${(m.amt_yi/1e4).toFixed(2)}</em><span>万亿 · 沪 ${Math.round(m.amt_sh)}亿 + 深 ${Math.round(m.amt_sz)}亿${m.vol_pro?"（盘中预估）":""}</span></div>
+  ${volChart}
+  <div class="splbl" style="margin-top:8px"><span>量能 vs 5日均</span><b style="color:${m.vol_chg>5?"#dc2626":m.vol_chg<-5?"#16a34a":"#8a7365"}">${m.vol_chg>0?"+":""}${m.vol_chg}% · ${m.vol_word}</b></div>`:`<div class="c5c">量能数据暂缺</div>`}
+  <div class="c5c"><b>龙虎榜：</b>${m.lhb_yi} 亿（${m.lhb_trend}）${m.lhb_ref&&m.lhb_ref!==d.date?"｜"+m.lhb_ref.slice(5).replace("-","/")+" 数据，今日盘后更新":""}</div>
+  <div class="c5c concl">${m.vol_word==="放量"?"放量（较5日均 "+(m.vol_chg>0?"+":"")+m.vol_chg+"%）：资金真金白银进场"+(m.lhb_trend==="上升"?"，龙虎榜同步走升，情绪有资金底子":m.lhb_trend==="下降"?"，但龙虎榜资金在退，防冲高虚涨":""):m.vol_word==="缩量"?"缩量（较5日均 "+m.vol_chg+"%）：资金在观望，反弹容易一日游，该降仓位"+(m.lhb_trend==="下降"?"，龙虎榜也在退，防守为主":""):"量能平稳（较5日均 "+(m.vol_chg>0?"+":"")+m.vol_chg+"%）：资金不进不出，跟随盘面走，不轻易加码"}</div>
+ </div>
+</div>
+
+<!-- ④ 赚钱效应 -->
+<div class="card5">
+ <div class="c5h">
+  <span class="c5ic">⚖️</span>
+  <div class="c5t"><b>④ 赚钱效应</b><i>个股涨跌比为主 · 昨日涨停实收 + 恐慌程度</i></div>
+  <div class="c5s"><b class="${cls(sc["赚钱效应"])}">${sc["赚钱效应"]}<i>分</i></b></div>
+ </div>
+ <div class="bar"><i class="${bg(sc["赚钱效应"])}" style="width:${sc["赚钱效应"]}%"></i></div>
+ <div class="c5v">
+  ${m.up!==null&&m.up!==undefined?`
+  <div class="splitbar">
+   <div class="sp spu" style="width:${(m.up/(m.up+m.down)*100).toFixed(1)}%">涨 ${m.up}</div>
+   <div class="sp spd" style="width:${(m.down/(m.up+m.down)*100).toFixed(1)}%">跌 ${m.down}</div>
+  </div>
+  <div class="splbl"><span>全市场涨跌比 <b>${m.updown_ratio} : 1</b></span><span>平 ${m.flat} · 涨≥5% ${m.strong} 家 · 跌≥5% ${m.weak} 家</span></div>`:`
+  <div class="splitbar">
+   <div class="sp spu" style="width:${(m.zt/(m.zt+m.dt)*100).toFixed(1)}%">涨停 ${m.zt}</div>
+   <div class="sp spd" style="width:${(m.dt/(m.zt+m.dt)*100).toFixed(1)}%">跌停 ${m.dt}</div>
+  </div>
+  <div class="splbl"><span>涨跌停天平</span><span>全市场涨跌比数据暂缺</span></div>`}
+  ${m.ret_avg!==null&&m.ret_avg!==undefined?`<div class="c5c"><b>昨日涨停今日实收：</b>均涨 <b style="color:${m.ret_avg>=0?"#dc2626":"#16a34a"}">${m.ret_avg>0?"+":""}${m.ret_avg}%</b> · 上涨占比 ${m.ret_up}% · 炸板率 ${m.zbf_rate}%</div>`:`<div class="c5c"><b>炸板率：</b>${m.zbf_rate}%</div>`}
+  <div class="c5c ${m.dt>=20||m.crash>=3?"panic":""}"><b>恐慌程度：</b>跌停 ${m.dt} 家（占比 ${m.dt_ratio}%）${m.crash?"｜🚨 昨日涨停今日跌停 "+m.crash+" 家，打板断层":"，无断层"}</div>
+  <div class="c5c concl">${effC}</div>
+ </div>
+</div>
+
+<!-- ⑤ 题材聚焦 -->
+<div class="card5">
+ <div class="c5h">
+  <span class="c5ic">🧲</span>
+  <div class="c5t"><b>⑤ 题材聚焦</b><i>涨停集中在哪，主线就在哪</i></div>
+  <div class="c5s"><b class="${cls(sc["题材聚焦"])}">${sc["题材聚焦"]}<i>分</i></b></div>
+ </div>
+ <div class="bar"><i class="${bg(sc["题材聚焦"])}" style="width:${sc["题材聚焦"]}%"></i></div>
+ <div class="c5v">
+  ${d.top_hy.length?`
+  <div class="stackbar">
+   ${d.top_hy.slice(0,3).map((h,i)=>`<div class="ss" style="width:${(h.n/m.zt*100).toFixed(1)}%;background:${["#e23a0e","#ff8a3d","#f5b04d"][i]}">${(h.n/m.zt*100).toFixed(0)}%</div>`).join("")}
+   <div class="ss" style="flex:1;background:#e8ddd2">其他</div>
+  </div>
+  <div class="stlg">
+   ${d.top_hy.slice(0,3).map((h,i)=>`<span><i style="background:${["#e23a0e","#ff8a3d","#f5b04d"][i]}"></i>${h.name} ${h.n} 家</span>`).join("")}
+   <span style="color:#a8917f">TOP3 合计占比 ${m.hy3_ratio}%</span>
+  </div>`:'<div class="c5c">今日无涨停行业数据</div>'}
+  <div class="c5c concl">${(m.hy_ratio>=45||m.hy3_ratio>=55)?"涨停高度集中在「"+(d.top_hy.length?d.top_hy[0].name:"-")+"」，主线明确，注意拥挤度":(m.hy3_ratio>=32||m.hy_ratio>=25)?"主线初步聚焦在「"+(d.top_hy.length?d.top_hy[0].name:"-")+"」（TOP3 合计 "+m.hy3_ratio+"%），跟随最强方向低吸即可":((m.dt&&m.zt&&m.dt>=m.zt)||(m.down&&m.up&&m.down>m.up))?"涨停分散无主线，且跌停 "+m.dt+" 家多于涨停 "+m.zt+" 家，属普跌行情，聚焦度不足，多看少动":"涨停分散无主线，属普涨行情，聚焦度不足"}</div>
+ </div>
+</div>
+</div><!-- /part1Wrap -->
+
+
+ <!-- PART 2 推演入口（诊断完成后显示） -->
+ <div id="part2Teaser" style="display:none">
+  <div class="wgate">
+   <div class="weg">HOTSPOT OBSERVATORY · PART 2</div>
+   <div class="wt">热点观测台</div>
+   <div class="wsub">钱正在往哪里抱团 · 当下值得做、最可能成功的题材<br>观测资金风向 · 判断风口等级 · 只站对的位置</div>
+   <div class="wpin"><div class="blades"><span></span><span></span><span></span></div>
+    <div class="pole"></div><div class="hubc"></div></div>
+   <button class="wbtn" id="themeBtn" onclick="runTheme()"><span class="tapcorner"><span class="rip2"></span><svg class="hand" viewBox="0 0 24 24"><path fill="#fff3dc" stroke="#c26a3a" stroke-width="1.1" stroke-linejoin="round" d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span><span><b>观 测 风 口</b><i>风向研判 · 风力等级 · 起飞名单</i></span></button>
+  </div>
+ </div>
+
+ <div id="part2Wrap" style="display:none" class="reveal">
+ <!-- ═══ PART 2 热门题材推演 ═══ -->
+ <div class="part p2"><span class="pn">PART 2</span><div class="pt"><b>热门题材推演</b><i>钱正在往哪抱 · 当下值得做、最可能成功的题材</i></div></div>
+ <div class="wstrip">
+  <div class="wpin"><div class="blades"><span></span><span></span><span></span></div>
+   <div class="pole"></div><div class="hubc"></div></div>
+  <div class="wtx"><b>风向观测中</b><i>风车持续转动 · 盯紧资金抱团方向，风口一起一落都在这里</i></div>
+ </div>
+
+ 
+${TcardHTML(d.themes)}
+
+<!-- 重大消息面（偏多 / 偏空 / 中性）· 来自 daily-stock-news-v2 框架梳理真实财经新闻 -->
+ <div class="card">
+  <h2>重大消息面 · 偏多 / 偏空 / 中性</h2>
+  <div class="sub">${d.news&&d.news.ai?"🧠 AI 语义研判 · 照妖镜内核（三层传导链 · 五级证据强度）":"经「投资每日早报」框架梳理真实财经新闻"} · 数据日期 ${d.news?d.news.date:""}<br>逐条读懂消息方向与证据成色，不靠关键词硬判；方向不清的才归入中性</div>
+  ${d.news&&d.news.warm&&d.news.warm.length?`
+  <div class="wsec"><span class="wsn nwarm">暖</span><span class="wst">🔴 偏暖 · 利好催化</span></div>
+  <ul class="nlist warm">${d.news.warm.map(nlItem).join("")}</ul>`:""}
+  ${d.news&&d.news.cold&&d.news.cold.length?`
+  <div class="wsec"><span class="wsn ncold">冷</span><span class="wst">🟢 偏空 · 利空压制</span></div>
+  <ul class="nlist cold">${d.news.cold.map(nlItem).join("")}</ul>`:""}
+  ${d.news&&d.news.neutral&&d.news.neutral.length?`
+  <div class="wsec"><span class="wsn nneutral">中</span><span class="wst nneutralt">🟡 中性 · 信息备忘（方向不明确，不作买卖依据）</span></div>
+  <ul class="nlist neutral">${d.news.neutral.map(nlItem).join("")}</ul>`:""}
+  ${d.news&&(!d.news.warm||!d.news.warm.length)&&(!d.news.cold||!d.news.cold.length)&&(!d.news.neutral||!d.news.neutral.length)?`<div class="diag">📡 消息面数据生成中，请稍后刷新…</div>`:""}
+ </div>
+
+ <button class="btn" onclick="startDiag()">刷新数据 · 重新诊断</button>
+ </div><!-- /part2Wrap -->
+
+ <!-- PART 3 黄金坑检测入口（题材观测展开后才显示） -->
+ <div id="gpTeaser" style="display:none">
+  <div class="ggate">
+   <div class="weg">GOLD PIT OBSERVATORY · PART 3</div>
+   <div class="gt">黄金坑观测台</div>
+   <div class="gsub">「钱 · 人 · 势」三D模型两层漏斗 · 第一层板块定方向<br>第二层成分股验真伪 · 坑沿以站稳 BBI 成本线为准</div>
+   <svg class="gpit" viewBox="0 0 150 92">
+    <ellipse cx="75" cy="16" rx="66" ry="9" fill="#8a5a22"/>
+    <path d="M9 16 Q30 20 40 44 Q52 72 75 78 Q98 72 110 44 Q120 20 141 16 L141 20 Q122 24 112 48 Q100 78 75 86 Q50 78 38 48 Q28 24 9 20 Z" fill="#3a1e06"/>
+    <path d="M9 16 Q30 20 40 44 Q52 72 75 78 Q98 72 110 44 Q120 20 141 16 L138 17 Q120 22 108 46 Q97 74 75 82 Q53 74 42 46 Q30 22 12 17 Z" fill="#1f0f02" opacity=".8"/>
+    <circle class="glowdot" cx="62" cy="66" r="2.6" fill="#ffd056"/>
+    <circle class="glowdot" cx="82" cy="72" r="2" fill="#ffb84e"/>
+    <circle class="glowdot" cx="72" cy="58" r="1.8" fill="#ffe28a"/>
+    <circle class="glowdot" cx="90" cy="62" r="2.2" fill="#ffc95e"/>
+    <path d="M40 44 Q52 72 75 78" fill="none" stroke="#ffcf6e" stroke-width="1" opacity=".5"/>
+   </svg>
+   <button class="gbtn" id="gpBtn" onclick="runGoldpit()"><span class="tapcorner"><span class="rip2"></span><svg class="hand" viewBox="0 0 24 24"><path fill="#ffd056" stroke="#8a5c08" stroke-width="1.1" stroke-linejoin="round" d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span><span><b>黄 金 坑 检 测</b><i>三D筛坑 · 成分股验坑 · BBI坑沿</i></span></button>
+  </div>
+ </div>
+
+ <div id="gpWrap" style="display:none" class="reveal">
+  <div class="part p2"><span class="pn">PART 3</span><div class="pt"><b>黄金坑观测台 · DDE决策系统</b><i>两层漏斗筛真坑 · 权重股假坑自动降级</i></div></div>
+  <div id="goldpitSlot"></div>
+ </div>
+
+ <div class="foot">数据来源：东方财富 · 腾讯行情<br>
+ 本系统仅作市场情绪量化参考，不构成投资建议<br>盘中随行情自动刷新 · 收盘后为当日定盘</div>`;
+ try{ fixNmore(); }catch(e){}
+ setTimeout(function(){ try{ fixNmore(); }catch(e){} },400);
+}
+
+/* ══ PART 2 热门个股展开 ══ */
+function tgStocks(btn){
+ const box=btn.nextElementSibling;
+ const open=box.style.display!=="none";
+ box.style.display=open?"none":"block";
+ btn.textContent=open?"🔥 查看该热点的热门个股（涨停梯队）":"▲ 收起个股列表";
+ btn.classList.toggle("open",!open);
+}
+
+/* ══════════════诊断系统 ══════════════ */
+let DIAG_DATA = null;
+
+/* ── 自动升级检测（2026-11-06）：微信 WebView 常驻不刷新，学员会一直看到旧版页面。
+   页面加载后每 5 分钟问一次 /__v（index.html 的 mtime），版本变化→自动刷新；
+   且新版本首次加载时清掉旧版留下的 sessionStorage 数据缓存（gp_/cptmap_），防止新旧错配。 ── */
+(function(){
+ try{
+  fetch("/__v",{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){
+   var prev=localStorage.getItem("sysv");
+   if(prev&&prev!==v){
+    try{Object.keys(sessionStorage).forEach(function(k){
+     if(k.indexOf("gp_")===0||k.indexOf("cptmap_")===0) sessionStorage.removeItem(k);
+    });}catch(e){}
+   }
+   try{localStorage.setItem("sysv",v)}catch(e){}
+   window._SYSV=v;
+   setInterval(function(){
+    fetch("/__v",{cache:"no-store"}).then(function(r){return r.text()}).then(function(v2){
+     if(window._SYSV&&v2!==window._SYSV){window._SYSV=v2;location.reload();}
+    }).catch(function(){});
+   },300000);
+  }).catch(function(){});
+ }catch(e){}
+})();
+
+/* ══════════════ 题材风口卡（概念兜底重算后也复用此函数重渲染） ══════════════ */
+function TcardHTML(th){
+ if(!th||!th.top||!th.top.length) return `<div class="card" id="themeCard">
+  <h2>题材风口 · 资金抱团方向</h2>
+  <div class="sub">根据育鸿老师的情绪战法 · 热点三检验：涨得多（近3日涨幅）· 涨得好（近5日涨停≥15家）· 资金追（龙虎榜上榜+净买）</div>
+  <div class="stagebox st-my">
+   <span class="stg">风口散沙</span>
+   <span class="sdesc"><b style="color:#e23a0e">结论：当下没有值得做的题材，管住手，等抱团成形再动手。</b><br>今日涨停分散在多个行业，资金未形成抱团，题材风口尚未成形。</span>
+  </div>
+ </div>`;
+ return `<div class="card" id="themeCard">
+  <h2>题材风口 · 资金抱团方向</h2>
+  <div class="sub">根据育鸿老师的情绪战法 · 热点三检验：涨得多（近3日涨幅）· 涨得好（近5日涨停≥15家）· 资金追（龙虎榜上榜+净买）</div>
+  <div class="stagebox st-${th.stage==="主升"?"zs":th.stage==="发酵"?"fj":th.stage==="退潮"?"tc":"my"}">
+   <span class="stg">风口${th.stage==="主升"?"主升":th.stage}</span>
+   <span class="sdesc"><b style="color:#e23a0e">${TCON(th)}</b><br>${th.stage_desc}</span>
+  </div>
+  ${th.top.map((t,i)=>{
+   const pr=t.promo===null||t.promo===undefined?null:t.promo;
+   return `<div class="row">
+    <div class="rname"><b>${i===0?"🥇 ":i===1?"🥈 ":i===2?"🥉 ":""}${t.name}</b><span class="${cls(t.score)}">风口分 ${t.score}</span></div>
+    <div class="bar"><i class="${bg(t.score)}" style="width:${Math.min(100,t.share*2.8)}%"></i></div>
+    <div class="rdesc">涨停 <em>${t.n} 家</em>（占比 ${t.share}%）· 最高 <em>${t.maxlbc} 板</em> · 连板 ${t.lb} 家 · 晋级率 ${pr===null?"-":pr+"%"} · 昨日 ${t.yday_n} 家</div>
+    <div class="tkchk">
+     <span class="tk ${t.gain3>=10?"ok":t.gain3>=5?"mid":""}">${t.gain3!==null&&t.gain3!==undefined?((t.gain3>=10?"✓":t.gain3>=5?"🔸":"▫️")+" 涨得多 · 近3日 "+(t.gain3>0?"+":"")+t.gain3+"%"):"▫️ 涨得多 · 数据待补"}</span>
+     <span class="tk ${t.zt5>=15?"ok":t.zt5>=8?"mid":""}">${t.zt5>=15?"✓":t.zt5>=8?"🔸":"▫️"} 涨得好 · 近5日 ${t.zt5} 家涨停${t.zt5>=15?"（达标）":""}</span>
+     <span class="tk ${t.lhb_n>=5||t.lhb_net>=1?"ok":""}">${t.lhb_n>=5||t.lhb_net>=1?"✓":"▫️"} 资金追 · 上榜 ${t.lhb_n} 次${t.lhb_net?" · 净买 "+t.lhb_net+" 亿":""}</span>
+    </div>
+    <div class="tword">${themeWord(t,i,th.top[0].share)}</div>
+   </div>
+   <button class="stbtn" onclick="tgStocks(this)">🔥 查看该热点的热门个股（涨停梯队）</button>
+   <div class="stkbox" style="display:none">
+    <div class="skh"><span>个股 · 按梯队高度排序</span><span>封单 / 封板时间</span></div>
+    ${(t.stocks&&t.stocks.length?t.stocks:[]).map((s,j)=>{
+     const hh=String(Math.floor(s.lbt/100)).padStart(2,"0"), mm=String(s.lbt%100).padStart(2,"0");
+     return `<div class="stk ${j===0?"top1":""}">
+      <span class="nm">${s.n}<i>${s.c}</i></span>
+      <span class="bd2 ${s.lbc===1?"b1":""}">${s.lbc}板</span>
+      <span class="meta">封${s.fund}亿 · ${hh}:${mm} · ${s.ltsz}亿</span>
+     </div>`}).join("")||'<div class="rdesc">暂无个股数据</div>'}
+   </div>`}).join("")}
+  ${th.decay?`<div class="diag" style="background:#fff1f0;border-left:3px solid #dc2626"><span class="ic">🚨</span><span>昨日风口「${th.decay.name}」家数 ${th.decay.y} → ${th.decay.t}，抱团瓦解，回避该方向高位股</span></div>`:""}
+ </div>`;
+}
+
+/* ══════════════ 概念层兜底（服务器IP被东财限流时，学员浏览器直连重算） ══════════════ */
+const CPT_BAD_RE=/昨日|含一字|打二板|表现|题材股|次新|退市|ST板块|B股|股通|重仓|指数|宁组合|融资融券|转融券|破净|百元股|低价|高价|微盘|预盈|预亏|预增|预减|业绩|送转|申购|壳资源|同花顺|热股|人气|多板|连板|涨停|首板|活跃|强势|热门|龙虎|榜单|成交|换手|振幅|量比|涨幅|跌幅|举牌|回购|增持|重组|可转债|新高|新低|反转/;
+let CPT_MAP=null,CPT_SIZE=null;
+/* 本页会话内已知失败的 host：WAF 封禁是全封，失败过一次的 host 短时间内
+   不会恢复，后续请求直接跳过，避免 21 个请求×8 host 的最坏情况拖延。
+   2026-10-23 修正：改为「带冷却期的失败记忆」——原来用 Set 永久拉黑，
+   一旦 8 个 host 在同一瞬间全部失败（学员网络抖动/东财抖动），
+   本会话的直连通道就永久死掉（黄金坑贰层再无数据可取）。
+   现在失败 60 秒自动复活；全部 host 都冷却时也照常轮询（宁可慢不可瘫）。*/
+const CPT_BAD_HOSTS=new Map();   // host -> 冷却结束时间戳
+const CPT_BAD_COOL=60000;       // 失败 host 冷却 60 秒
+
+function cptHostOK(h){
+ const until=CPT_BAD_HOSTS.get(h);
+ if(!until) return true;
+ if(Date.now()>=until){ CPT_BAD_HOSTS.delete(h); return true; }
+ return false;
+}
+function cptHostBad(h){ CPT_BAD_HOSTS.set(h,Date.now()+CPT_BAD_COOL); }
+
+async function cptGet(path,params){
+ const all=["28.push2","12.push2","15.push2","82.push2","107.push2","20.push2","36.push2","7.push2"];
+ const hosts=all.filter(cptHostOK);
+ const list=hosts.length?hosts:all;    // 全部冷却中也要试（宁可慢不可瘫）
+ for(const h of list){
+  try{
+   const u=new URL("https://"+h+".eastmoney.com"+path);
+   Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
+   const r=await fetch(u.toString(),{signal:AbortSignal.timeout(6000)});
+   if(r.status===200){ const j=await r.json(); if(j&&j.data) return j; }
+   cptHostBad(h);
+  }catch(e){ cptHostBad(h); }
+ }
+ return null;
+}
+
+async function fetchConceptMap(){
+ const day=new Date().toISOString().slice(0,10);
+ try{
+  const c=sessionStorage.getItem("cptmap_"+day);
+  if(c){ CPT_MAP=JSON.parse(c); try{ CPT_SIZE=JSON.parse(sessionStorage.getItem("cptsize_"+day)||"null"); }catch(e){}
+   return CPT_MAP; }
+ }catch(e){}
+ try{
+  const j=await cptGet("/api/qt/clist/get",{pn:1,pz:80,po:1,np:1,fltt:2,invt:2,fid:"f3",fs:"m:90+t:3",fields:"f12,f14,f3"});
+  const rows=(j&&j.data&&j.data.diff)||[];
+  const cands=rows.filter(r=>r.f14&&!CPT_BAD_RE.test(r.f14)).slice(0,60);
+  const smap={},ssz={};
+  for(let i=0;i<cands.length;i+=8){
+   const batch=cands.slice(i,i+8);
+   const js=await Promise.all(batch.map(r=>cptGet("/api/qt/clist/get",{pn:1,pz:600,po:1,np:1,fltt:2,invt:2,fid:"f3",fs:"b:"+r.f12,fields:"f12"})));
+   js.forEach((j2,bi)=>{
+    const ds=(j2&&j2.data&&j2.data.diff)||[];
+    ssz[batch[bi].f14]=(j2&&j2.data&&j2.data.total)||0;
+    for(const s of ds){ (smap[s.f12]=smap[s.f12]||[]).push(batch[bi].f14); }
+   });
+  }
+  if(Object.keys(smap).length){
+   CPT_MAP=smap; CPT_SIZE=ssz;
+   try{ sessionStorage.setItem("cptmap_"+day,JSON.stringify(smap));
+    sessionStorage.setItem("cptsize_"+day,JSON.stringify(ssz)); }catch(e){}
+  }
+ }catch(e){}
+ return CPT_MAP;
+}
+
+function _hmV(lbt){
+ // lbt 为 HHMMSS 数字（如 92500=09:25:00）→ 先转 HHMM 再转分钟
+ const v=Math.floor(lbt/100);
+ return Math.floor(v/100)*60+(v%100);
+}
+
+function recalcThemes(d,cmap){
+ const raw=d.themes.raw;
+ if(!raw||!raw.zt||!raw.zt.length) return null;
+const lbcMap={};
+for(const x of raw.zt) lbcMap[x.c]=x.lbc||1;
+/* 主归属（与引擎同口径）：一股只计入成分股最少的概念（最窄=最具体），
+   避免机器人股被「新能源车」这类宽容器概念冒领计票；
+   旧缓存可能含统计型板块名，再滤一道 CPT_BAD_RE */
+const prim=c=>{
+ const cs=cmap[c];
+ if(cs&&cs.length){
+  let best=null,bn=null;
+  for(const k of cs){
+   if(CPT_BAD_RE.test(k)) continue;
+   const n=(CPT_SIZE&&CPT_SIZE[k])||1e9;
+   if(bn===null||n<bn){ best=k; bn=n; }
+  }
+  if(best) return best;
+ }
+ return null;
+};
+// ① 概念聚合（主归属：一股一票）
+const sect={};
+for(const x of raw.zt){
+ const k=prim(x.c)||x.hybk||"其他";
+ const dd=sect[k]||(sect[k]={n:0,maxlbc:0,lb:0,early:0,stocks:[]});
+ dd.n++; dd.maxlbc=Math.max(dd.maxlbc,x.lbc||1);
+ if((x.lbc||1)>=2) dd.lb++;
+ try{ if(_hmV(x.lbt)<=630) dd.early++; }catch(e){}
+ dd.stocks.push({c:x.c,n:x.n,lbc:x.lbc||1,fund:+((x.fund||0)/1e8).toFixed(2),lbt:x.lbt,ltsz:+((x.ltsz||0)/1e8).toFixed(1)});
+}
+const zt_now=raw.zt_now, cur_max=raw.cur_max||1;
+// ② 昨日风口（主归属口径）
+const yday_hy={};
+for(const c of raw.prev_codes){
+ const k=prim(c)||raw.prev_hy[c]||"";
+ if(k) yday_hy[k]=(yday_hy[k]||0)+1;
+}
+ const yday_top3=new Set(Object.entries(yday_hy).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]));
+ const themes=[];
+ for(const k in sect){
+  const dd=sect[k];
+  const share=dd.n/zt_now*100;
+  const p_codes=raw.prev_codes.filter(c=>(prim(c)||raw.prev_hy[c])===k);
+  let promo_s=null;
+  if(p_codes.length){
+   const got=p_codes.filter(c=>(lbcMap[c]||0)>=2).length;
+   promo_s=got/p_codes.length*100;
+  }
+  const yday_n=yday_hy[k]||0;
+  const s_v=Math.max(0,Math.min(100,
+   Math.min(100,share*2.8)*0.35 +
+   (dd.maxlbc/cur_max*100)*0.30 +
+   (promo_s===null?50:promo_s)*0.20 +
+   Math.min(100,(yday_n/dd.n*60)+(yday_top3.has(k)?40:0))*0.15));
+  themes.push({name:k,n:dd.n,share:+share.toFixed(1),maxlbc:dd.maxlbc,lb:dd.lb,early:dd.early,
+   promo:promo_s===null?null:+promo_s.toFixed(1),yday_n:yday_n,score:Math.round(s_v),
+   stocks:dd.stocks.sort((a,b)=>b.lbc-a.lbc||b.fund-a.fund).slice(0,10)});
+ }
+ themes.sort((a,b)=>b.score-a.score||b.n-a.n);
+ const top6=themes.slice(0,6);
+ // ③ 三大标准（zt5/lhb/k3 均来自服务器已算好的 raw）
+const zt5_cnt={};
+for(const c of raw.zt5_codes){
+ const k=prim(c)||((raw.zt5_hy||{})[c])||"其他";
+ zt5_cnt[k]=(zt5_cnt[k]||0)+1;
+}
+for(const t of themes){
+ t.zt5=zt5_cnt[t.name]||t.n;
+ const o=raw.lhb;
+ t.lhb_n=0; t.lhb_net=0;
+ for(const c in o){
+  if(prim(c)===t.name){ t.lhb_n+=o[c].cnt; t.lhb_net+=o[c].net; }
+ }
+  t.lhb_net=+t.lhb_net.toFixed(2);
+  if(top6.indexOf(t)>=0){
+   const g=t.stocks.slice(0,5).map(s=>raw.k3[s.c]).filter(v=>v!==null&&v!==undefined);
+   t.gain3=g.length?+(g.reduce((a,b)=>a+b,0)/g.length).toFixed(1):null;
+  } else t.gain3=null;
+  const zt5s=Math.min(100,t.zt5/15*100);
+  const g3s=t.gain3===null?50:Math.max(0,Math.min(100,t.gain3/15*100));
+  const lhb_s=Math.max(0,Math.min(100,Math.min(100,t.lhb_n/5*70)+Math.min(30,Math.max(0,t.lhb_net)/2*30)));
+  t.score=Math.round(Math.max(0,Math.min(100,
+   zt5s*0.25+g3s*0.20+lhb_s*0.20+Math.min(100,t.share*2.8)*0.20+(t.promo===null?50:t.promo)*0.15)));
+ }
+ themes.sort((a,b)=>b.score-a.score||b.n-a.n);
+ const top=themes.slice(0,5);
+ // ④ 退潮检测 + 阶段判定
+ let decay=null;
+ const ye=Object.entries(yday_hy);
+ if(ye.length){
+  ye.sort((a,b)=>b[1]-a[1]);
+  const yn=ye[0];
+  if(yn[1]>=8){
+   const tn=(sect[yn[0]]||{}).n||0;
+   if(tn<=yn[1]*0.4) decay={name:yn[0],y:yn[1],t:tn};
+  }
+ }
+ let stage,stage_desc;
+ if(!top.length||zt_now<10){
+  stage="散沙"; stage_desc="涨停过于分散，资金没有抱团方向，暂无题材风口。";
+ }else{
+  const t1=top[0];
+  if(decay&&decay.name===t1.name) stage="退潮",stage_desc=`昨日最大风口「${t1.name}」今日明显缩水，抱团正在瓦解。`;
+  else if(t1.share<12||t1.score<40) stage="散沙",stage_desc="涨停过于分散，最大方向占比不足 12%，抱团不成立。";
+  else if(t1.score>=68&&t1.share>=28) stage="主升",stage_desc=`资金抱团确认，「${t1.name}」就是当前主流题材风口。`;
+  else if(t1.score>=55&&t1.share>=18) stage="发酵",stage_desc=`风口正在发酵，「${t1.name}」抱团初步形成。`;
+  else stage="萌芽",stage_desc=`「${t1.name}」有抱团苗头，还需晋级确认。`;
+ }
+ // ⑤ 两个选择打法
+ const t1=top.length?top[0]:null;
+ let play_zhui,play_diwei;
+ if(t1){
+  const pr=t1.promo===null?"无数据":t1.promo+"%";
+  if((stage==="主升"||stage==="发酵")&&(t1.promo||0)>=30)
+   play_zhui=`可跟：只做「${t1.name}」封板最坚决的高标（当前最高 ${t1.maxlbc} 板），板块晋级率 ${pr} 支承接力；分歧转一致时再上，不追一字。`;
+  else
+   play_zhui=`慎追：「${t1.name}」虽有苗头（晋级率 ${pr}），但抱团未成形、体量不足，追高容易被挂在山顶；等占比、晋级率双双走强再跟。`;
+  play_diwei=`看高做低：「${t1.name}」最高 ${t1.maxlbc} 板打开空间（占比 ${t1.share}%），做同题材低位首板/二板补涨，不碰高位跟风。`;
+ }else{
+  play_zhui="无抱团方向，追高没有目标，等风口成形。";
+  play_diwei="无风口参考，低位挖掘改做个股逻辑，不做题材跟风。";
+ }
+ return {stage:stage,stage_desc:stage_desc,top:top,decay:decay,play_zhui:play_zhui,play_diwei:play_diwei};
+}
+
+/* 黄金坑卡渲染：服务器数据 / 学员直连兜底共用 */
+/* 三表速查折叠：默认收起省版面，学员点开对照；展开状态记 localStorage（刷新不丢） */
+function gpToggleTables(){
+ const w=document.getElementById('ddxwrap');
+ if(!w) return;
+ const open=w.classList.toggle('open');
+ try{localStorage.setItem('gp_tables_open',open?'1':'0')}catch(e){}
+}
+function gpRestoreTables(){
+ const w=document.getElementById('ddxwrap');
+ if(!w) return;
+ let open='0';
+ try{open=localStorage.getItem('gp_tables_open')||'0'}catch(e){}
+ w.classList.toggle('open',open==='1');
+}
+function GcardHTML(gp){
+ if(!gp) return "";
+ const _nd=new Date();
+ gp._today=String(_nd.getFullYear())+String(_nd.getMonth()+1).padStart(2,"0")+String(_nd.getDate()).padStart(2,"0");
+ const hasLanes=gp.top&&gp.top.length;
+ /* 榜首板块的 DDX 档位：折叠条副标题显示"当前档位"，速查表内高亮对应行 */
+ gp._hitPat=(hasLanes&&gp.top[0].ddx_pat)||null;
+ const confirms=hasLanes?gp.top.filter(x=>x.status==='黄金坑'):[];
+ const cands=hasLanes?gp.top.filter(x=>x.status==='候选坑'):[];
+ const nCheck=hasLanes?gp.top.filter(x=>x.m_n!=null).length:0;
+ /* 2026-10-26：判决主语改成【个股】——hit = 有四条件全过的黄金坑个股 */
+ const stkTop=(gp.stk_top||[]);
+ const nStk=gp.n_stk||0;
+ const hit=nStk>0;
+ const candHit=cands.length>0;
+ const hitNames=stkTop.slice(0,2).map(x=>x.name+'（'+x.ind+'）').join(' · ')+(nStk>2?' 等':'');
+ const candNames=cands.slice(0,2).map(x=>x.name).join(' · ')+(cands.length>2?' 等':'');
+ return `<div class="card">
+ <div class="gphead"><span class="hbar"></span><h2>黄金坑观测台 · DDE决策</h2><span class="hz">PART 3</span></div>
+ ${gp.fallback?'<div class="gfb">当前为实时取数数据（同口径：钱·人·势 + 个股BBI趋势）</div>':''}
+ ${gp.l2_filled?'<div class="gfb gfb2">贰层成分股与个股趋势数据已拉取完成（同口径：钱·人·势 + 个股站上BBI拐头）</div>':''}
+ ${gp.pool_refreshed?'<div class="gfb gfb2">东财三级行业净流入榜已实时刷新（数据截至'+gp.pool_ts+'）</div>':''}
+${gp.stale?'<div class="gfb gfb-warn">⚠️ '+(gp.stale_reason||'行情接口暂未响应')+(gp.stale_from?('（数据截至 '+new Date(gp.stale_from*1000).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).split('/').join('-')+'）'):'')+'，仅供参考</div>':''}
+ <div class="mini4">
+  <div class="m4"><b>DDX·钱</b><i>大单净买力</i></div>
+  <div class="m4"><b>DDY·人</b><i>散户离场度</i></div>
+  <div class="m4"><b>DDZ·势</b><i>主力造势力</i></div>
+  <div class="m4 gold"><b>贰层·验</b><i>成分股验坑</i></div>
+ </div>
+ <div class="ddxwrap" id="ddxwrap">
+  <div class="ddxwt" onclick="gpToggleTables()">
+   <span class="ddxwti">📋</span><span class="ddxwtm">三表速查 · DDX / DDZ / DDY</span><span class="ddxwts">${gp._hitPat?('当前 '+gp._hitPat.text+' · '+gp._hitPat.act):'钱·人·势档位对照表，点此展开'}</span><span class="ddxwta">▸</span>
+  </div>
+  <div class="ddxwc">
+ <div class="ddxtb">
+  <div class="ddxth">《DDX多日资金流速查表》<span>当日 / 5日 / 10日 三色组合 = 资金持续性，一级权重</span></div>
+  <div class="ddxrow ${gp._hitPat&&gp._hitPat.tone}">
+   <span class="dc r">红</span><span class="dc r">红</span><span class="dc r">红</span>
+   <span class="dm">主力持续买入，趋势确认</span><span class="da best">✅ 重仓，拿趋势</span>
+  </div>
+  <div class="ddxrow">
+   <span class="dc r">红</span><span class="dc r">红</span><span class="dc g">绿</span>
+   <span class="dm">短期行情，中线未反转</span><span class="da">⚠️ 轻仓短线</span>
+  </div>
+  <div class="ddxrow">
+   <span class="dc r">红</span><span class="dc g">绿</span><span class="dc g">绿</span>
+   <span class="dm">一日游概率大</span><span class="da">⚠️ 不追</span>
+  </div>
+  <div class="ddxrow">
+   <span class="dc g">绿</span><span class="dc r">红</span><span class="dc r">红</span>
+   <span class="dm">短期调整，中线趋势还在</span><span class="da">⏸ 等回踩</span>
+  </div>
+  <div class="ddxrow">
+   <span class="dc g">绿</span><span class="dc g">绿</span><span class="dc g">绿</span>
+   <span class="dm">主力持续流出</span><span class="da worst">❌ 回避</span>
+  </div>
+ </div>
+ <div class="ddxtb ddztab">
+  <div class="ddxth">《DDZ大资金博弈强弱参考》<span>DDZ = 主力净占比（%），数值越大说明大单控场越强</span></div>
+  <div class="ddzrow">
+   <span class="dzv best">&gt;50</span><span class="dzm">大单控场，主力主动买入占比超60%</span><span class="dza best">🎯 重点关注，短线爆发力强</span>
+  </div>
+  <div class="ddzrow">
+   <span class="dzv best">20~50</span><span class="dzm">大单博弈激烈，主力有动作</span><span class="dza">👀 可关注，结合DDX/DDY验证</span>
+  </div>
+  <div class="ddzrow">
+   <span class="dzv mid">10~20</span><span class="dzm">力度一般，逆转大势劲头不足</span><span class="dza">⚠️ 谨慎介入，别重仓</span>
+  </div>
+  <div class="ddzrow">
+   <span class="dzv mid">0~10</span><span class="dzm">小打小闹，大单参与度低</span><span class="dza">💤 多为散户行情，观望</span>
+  </div>
+  <div class="ddzrow">
+   <span class="dzv worst">&lt;-10</span><span class="dzm">大单出逃明显，主力在卖</span><span class="dza worst">❌ 回避或减仓</span>
+  </div>
+ </div>
+ <div class="ddxtb ddytab">
+  <div class="ddxth">《DDY散户行为参考》<span>DDY = 散户离场强度 · 看趋势不看单日（经验绝对值仅供参考，不卡死）</span></div>
+  <div class="ddyrow">
+   <span class="dyv best">&gt;0.191</span><span class="dym">散户离场比例较明显，筹码从散户流向主力，主力悄悄吸筹</span><span class="dya best">+ 值得关注</span>
+  </div>
+  <div class="ddyrow">
+   <span class="dyv mid">0~0.191</span><span class="dym">散户小幅离场，方向偏主力</span><span class="dya">可关注</span>
+  </div>
+  <div class="ddyrow">
+   <span class="dyv worst">&lt;0</span><span class="dym">散户在接盘，筹码从主力流向散户，主力可能在派发</span><span class="dya worst">⚠️ 警惕</span>
+  </div>
+  <div class="ddyrule">
+   真正用法：<b>看趋势不看单日</b> —— ① DDY正值且数值大：散户在卖在离场，筹码流向主力（好事）　② DDY负值：散户在买在进场，筹码流向散户（危险）
+   ③ <b>DDY三线持续向上</b>：筹码持续向少数人集中，主力在收集，中长线看涨，回调就是买点　④ <b>股价涨但DDY三线向下</b>：游资短线+散户行情，没有主力真收集，别追高
+  </div>
+ </div>
+ </div>
+ </div>
+${(gp.em_rank&&gp.em_rank.length)?`
+ <div class="emrank">
+  <div class="emrt">东财「三级行业 · 今日净流入」榜<span class="emts">与东财 App 资金流向-行业板块-三级行业 同口径${gp.pool_ts?' · 数据截至'+gp.pool_ts+(gp.pool_date&&gp.pool_date!==gp._today?'（'+gp.pool_date.slice(4,6)+'-'+gp.pool_date.slice(6)+'收盘）':''):''}</span></div>
+  <div class="emrel">榜 = 资金流入量排序（全部三级行业）· 下方候选 = <b>从这张榜里筛出的</b>「钱·人·势三D全红」的行业方向；每个方向里的个股再按四条件逐只核（回撤≥12% + 站上BBI拐头≤5日 + DDZ≥20），红底高亮=已入围候选，没上榜=还没通过三D检验</div>
+  <div class="emrow">
+   ${gp.em_rank.map(x=>`<span class="emc${x.code&&gp.top.some(t=>t.code===x.code)?' hit':''}"><b>${x.rank}</b>${x.name}<i>${x.main_yi>0?'+':''}${x.main_yi}亿</i></span>`).join("")}
+  </div>
+ </div>`:""}
+ <div class="mine${hit?' hit':(candHit?' cand':'')}">
+  <div class="mv"><span class="mvw">${hit?'黄金坑个股 ×'+nStk:(candHit?'候选坑 ×'+cands.length:'今日无坑')}</span><span class="mvs">${hit?(hitNames+' 四条件全过：坑（35日回撤≥12%）· 钱（DDX进场）· 线（站上BBI拐头≤5日）· 人势（DDY>0 · DDZ≥20）'):(candHit?(candNames+' 板块层三D全红，贰层成分股复验未完成，还不能定性为黄金坑'):(gp.stage_desc||'主力进场迹象不足 · 观望为主'))}</span><span class="mrico">${hit?'⛏️':(candHit?'🪨':'🪨')}</span></div>
+ </div>
+ ${(gp.his_date&&gp.his_date!==gp._today)?'<div class="gstale">板块K线与资金流截至 '+gp.his_date.slice(4,6).replace(/^0+/,'')+'月'+gp.his_date.slice(6).replace(/^0+/,'')+'日 收盘 · 开盘后自动更新为最新</div>':''}
+ ${hasLanes?`
+ <div class="fst">
+  ${(()=>{ /* 三段式漏斗（2026-10-26 用户拍板）：一筛行业 → 二筛个股 → 三验趋势，替换按行业泳道卡 */
+   const lanes=gp.top||[];
+   const w=t=>t.status==='黄金坑'?0:t.status==='候选坑'?1:t.status==='观察'?2:3;
+   const live=lanes.filter(t=>t.status!=='回避');
+   const avoid=lanes.length-live.length;
+   const jb=t=>'<span class="fjb '+(t.status==='黄金坑'?'jb-g':t.status==='候选坑'?'jb-c':t.status==='回避'?'jb-a':'jb-w')+'">'+t.status+'</span>';
+   /* 段1：一筛行业 —— 三D数值逐项摆出来 */
+   const l1=[...lanes].sort((a,b)=>w(a)-w(b)).map(t=>`<div class="fgr"><span class="fn">${t.name}</span><span class="fv ${t.ddx_d>0?'u':'d'}">${t.ddx_d!=null?((t.ddx_d>0?'+':'')+t.ddx_d):'—'}</span><span class="fv ${t.ddy>0?'u':'d'}">${t.ddy!=null?((t.ddy>0?'+':'')+t.ddy):'—'}</span><span class="fv ${t.ddz_d>0?'u':'d'}">${t.ddz_d!=null?((t.ddz_d>0?'+':'')+t.ddz_d+'%'):'—'}</span><span class="fv ${t.main_yi>0?'u':'d'}">${t.main_yi!=null?((t.main_yi>0?'+':'')+t.main_yi+'亿'):'—'}</span>${jb(t)}</div>`).join("");
+   /* 段2：二筛个股 —— 方向内三D全红的个股（快照口径），三维计分排序：
+      ①DDX三线递增且全红 ②DDY三线递增且全红 ③DDY当日>0.191；score 降序，平分按当日 DDX */
+   const l2raw=[];
+   live.forEach(t=>(t.red_all||[]).forEach(x=>l2raw.push({ind:t.name,x})));
+   l2raw.sort((a,b)=>((b.x.score||0)-(a.x.score||0))||((b.x.ddx||0)-(a.x.ddx||0)));
+   /* 多题材去重（2026-11-06 用户要求）：同一只个股（mkt代码/名称一致）只算 1 只，
+      按分数取最优一条，行业标签合并显示（如"种子·种植业"），总数=去重后真实数量 */
+   const _seen={};let _dup=0;
+   const l2=[];
+   l2raw.forEach(o=>{const k=o.x.mkt||o.x.name;
+    if(_seen[k]){_dup++;const f=_seen[k];
+     if(o.ind&&f.inds.indexOf(o.ind)<0){f.inds.push(o.ind);f.o.ind=f.inds.join("·");}
+     return;}
+    _seen[k]={inds:[o.ind],o};l2.push(o);});
+   const l2rows=l2.slice(0,15).map(o=>{const x=o.x;const sc=x.score||0;
+    return `<div class="fgr"><span class="fn">${x.name}${sc>0?`<i class="fsc${sc>=3?' full':''}">${sc>=3?'强':sc+'/3'}</i>`:''}</span><span class="fi">${o.ind}</span><span class="fv ${x.chg>0?'u':x.chg<0?'d':''}">${x.chg>0?'+':''}${x.chg}%</span><span class="fv ${x.ddx>0?'u':'d'}">${x.ddx>0?'+':''}${x.ddx}</span><span class="fv ${x.ddy>0?'u':'d'}">${x.ddy>0?'+':''}${x.ddy!=null?x.ddy:'—'}</span><span class="fv ${x.ddz>0?'u':'d'}">${x.ddz!=null?x.ddz:'—'}</span></div>`;}).join("");
+   const l2wait=live.length>0&&live.every(t=>t.m_n==null);
+   const snap=live.find(t=>t.m_snap);
+   /* 段3：三验趋势 —— 二筛个股里回撤≥12% + 站上BBI拐头≤5日的（stk_top 跨行业已核完） */
+   const l3=(gp.stk_top||[]).map(x=>`<div class="fgr pit"><span class="fn">${x.name}</span><span class="fi">${x.ind||'—'}</span><span class="fv ${x.chg>0?'u':x.chg<0?'d':''}">${x.chg>0?'+':''}${x.chg}%</span><span class="fv u">✓${x.dd}%</span><span class="fv u">✓${x.fresh_days}日${x.vol?'·放量':''}</span><span class="fv ${x.ddx>0?'u':'d'}">${x.ddx>0?'+':''}${x.ddx}</span></div>`).join("");
+   /* 各段小结（2026-10-26 用户要求：每段底部一句总结，大白话说清"意味着什么"） */
+   const tot=live.reduce((a,t)=>a+(t.main_yi||0),0);
+   const s1=live.length
+    ?'这 '+live.length+' 个行业钱·人·势三项全红，主力资金正往这些方向集中（今日合计净流入 '+(tot>0?'+':'')+tot.toFixed(1)+' 亿）。钱先到、股后涨——先锁定方向，再去里面挑个股。'
+    :'今日暂无行业三D转好，主力没有集中进场——空仓观望，不硬做。';
+   const nStrg=l2.filter(o=>(o.x.score||0)>=3).length;
+   const s2=l2.length
+    ?('这 '+l2.length+' 只个股主力资金已经进场（三D全红），是真金白银在买，不是嘴上说说。但钱进了不等于马上涨——继续看第三步：谁回调到位了、谁站上了主力成本线。'+(nStrg?('其中 '+nStrg+' 只三维满分（「强」标：主力持续加码＋散户持续离场＋当日离场明显）。'):''))
+    :'';
+   const s3=(gp.n_stk||0)
+    ?('这 '+gp.n_stk+' 只先跌出坑、又爬回主力成本线之上，"回调充分＋主力重新发力"两样都齐了，是三步里最接近「可以动手」的信号。动手前仍要看大盘脸色、守仓位纪律。')
+    :'暂无个股爬出坑——坑没跌够、或线没站上，都还在等待期。不猜底、不抄底，迹象出现再动手。';
+   return `
+  <div class="fsx fs1">
+   <div class="fsht"><span class="fsno">一筛</span><span class="fstt">筛行业 · 钱往哪流</span><span class="fsn">${live.length} 个方向三D转好</span></div>
+   <div class="fss">DDX＝主力净买（钱）· DDY＝散户离场（人）· DDZ＝主力净占比（势）——三项为正，主力才在进场</div>
+   <div class="fswipe"><span class="sa l">👈</span> 手机一屏显示不全，左右滑动表格查看全部 <span class="sa">👉</span></div><div class="fscroll"><div class="fgh"><span>行业</span><span>钱 DDX</span><span>人 DDY</span><span>势 DDZ</span><span>今日净流入</span><span>判定</span></div>${l1}</div>
+   ${avoid?'<div class="fmore">另有 '+avoid+' 个行业三D不齐或资金流出，已剔除</div>':''}
+   <div class="fsum"><b>小结</b>${s1}</div>
+  </div>
+  <div class="fsx fs2">
+   <div class="fsht"><span class="fsno">二筛</span><span class="fstt">筛个股 · 谁在被买</span><span class="fsn">${l2wait?'取数中':(l2.length?l2.length+' 只三D全红':'暂无')}</span></div>
+   <div class="fss">上面行业里的成分股，钱·人·势三项全红＝主力资金真实进场。排序按资金持续性三维计分：①DDX当日/5日/10日递增且全红 ②DDY三线递增且全红 ③DDY当日&gt;0.191（离场明显）${snap?' · 快照'+((snap.m_date&&snap.m_date!==gp._today)?(snap.m_date.slice(4,6)+'-'+snap.m_date.slice(6)+' '):'')+snap.m_snap:''}</div>
+   ${l2wait?'<div class="fwait">正在拉取成分股三D快照，数据量较大，手机正在快速取数，请耐心等待几秒钟…</div>':(l2rows?'<div class="fswipe"><span class="sa l">👈</span> 手机一屏显示不全，左右滑动表格查看全部 <span class="sa">👉</span></div><div class="fscroll"><div class="fgh"><span>个股</span><span>行业</span><span>涨跌</span><span>钱 DDX</span><span>人 DDY</span><span>势 DDZ</span></div>'+l2rows+'</div>'+(l2.length>15?'<div class="fmore">共 '+l2.length+' 只，此处列前 15</div>':'')+(s2?'<div class="fsum"><b>小结</b>'+s2+'</div>':''):'<div class="fempty">这些行业里暂无三D全红个股 · 继续观察</div>')}
+  </div>
+  <div class="fsx fs3">
+   <div class="fsht"><span class="fsno">三验</span><span class="fstt">验趋势 · 有没有爬坑迹象</span><span class="fsn">${(gp.n_stk||0)?gp.n_stk+' 只全过':'待验'}</span></div>
+   <div class="fss">二筛个股再核两条：①先跌出坑——近35日高点回撤≥12%　②再爬出坑——站上BBI主力成本线、拐头≤5个交易日（新鲜，不追高）</div>
+   ${l3?'<div class="fswipe"><span class="sa l">👈</span> 手机一屏显示不全，左右滑动表格查看全部 <span class="sa">👉</span></div><div class="fscroll"><div class="fgh"><span>个股</span><span>行业</span><span>涨跌</span><span>坑·回撤</span><span>线·站上</span><span>钱 DDX</span></div>'+l3+'</div><div class="fsum"><b>小结</b>'+s3+'</div>':'<div class="fempty">暂无个股同时满足「回撤≥12% + 站上BBI拐头≤5日」——等坑跌出来、线站上来再动手</div>'}
+  </div>`;})()}
+ </div>
+ <div class="gpfoot">三步看完：<b>一筛行业</b>（钱·人·势三D转好的方向）→ <b>二筛个股</b>（方向里三D全红、主力真实进场的个股）→ <b>三验趋势</b>（个股是否回调够深 + 慢慢站上BBI主力成本线）。三步全过＝黄金坑个股；行业层只回答"钱从哪来"，个股结论以三验为准。红=主力进 / 绿=主力出</div>`
+ :""}
+</div>`;
+}
+/* 黄金坑泳道动画：占比数字滚动 + 占比条填充。在卡片揭晓（观测风口展开）时触发；
+   兜底路径先渲染的话不重播（.gpB 已有宽度即跳过） */
+/* 黄金坑个股榜：展开/收起（数据来自贰层快照，零新增请求） */
+function tgGlist(n,btn){
+ const p=document.getElementById("glist"+n);
+ if(!p) return;
+ const open=p.style.display!=="none";
+ p.style.display=open?"none":"block";
+ if(btn){const ar=btn.querySelector(".ar"); if(ar) ar.textContent=open?"▼":"▲";}
+}
+function initGpAnim(scope){
+ scope=scope||document;
+ if(!scope.querySelector(".gpN")) return;
+ const bars=scope.querySelectorAll(".gpB");
+ if(bars.length&&bars[0].style.width) return;
+ let t0=null;
+ function tick(ts){
+  if(!t0)t0=ts;
+  const p=Math.min(1,(ts-t0)/900);
+  scope.querySelectorAll(".gpN").forEach(el=>el.textContent=Math.round(+el.dataset.v*p));
+  if(p<1)requestAnimationFrame(tick);
+  else bars.forEach(el=>el.style.width=el.dataset.v+"%");
+ }
+ requestAnimationFrame(tick);
+}
+
+async function applyConceptFallback(d){
+ if(!d.themes||d.themes.concept_ok) return false;
+ const cmap=await fetchConceptMap();
+ if(!cmap||!Object.keys(cmap).length) return false;
+ const th=recalcThemes(d,cmap);
+ if(!th) return false;
+ // 同步 DIAG_DATA（保证刷新/其他交互一致）
+ d.themes.stage=th.stage; d.themes.stage_desc=th.stage_desc;
+ d.themes.top=th.top; d.themes.decay=th.decay;
+ d.themes.play_zhui=th.play_zhui; d.themes.play_diwei=th.play_diwei;
+ d.themes.concept_ok=true;
+ // 重渲染风口卡（题材风口）
+ const tc=document.getElementById("themeCard");
+ if(tc) tc.innerHTML=TcardHTML(th);
+ const pc=document.getElementById("planChoice");
+ if(pc) pc.innerHTML=(th.top&&th.top.length)?`
+  <div class="wsec"><span class="wsn">贰</span><span class="wst">两个选择 · 钱在抱团，怎么跟</span></div>
+  <div class="choice">
+   <div class="ct">① 跟着抱团资金去追高</div>
+   <div class="cc">${th.play_zhui||"等占比、晋级率双双走强再跟。"}</div>
+  </div>
+  <div class="choice alt">
+   <div class="ct">② 看高做低 · 低位挖掘</div>
+   <div class="cc">${th.play_diwei||"做同题材低位首板/二板补涨，不碰高位跟风。"}</div>
+  </div>`:"";
+ return true;
+}
+
+/* ══════════════ 黄金坑兜底（服务器IP被东财限流、缓存也过期时，学员浏览器直连重算两层DDE漏斗） ══════════════
+   数据路径全部自适应，缺什么降什么、绝不造假：
+   ① 板块池 clist（push2域，CORS已实测）：f62当日主力净额/f184主力净占比/f21流通市值，
+      另试富字段 f84小单/f164五日/f174十日——东财对无效字段会整请求丢弃，失败自动退基础字段；
+   ② 板块日K（push2his域）：BBI坑沿 + 成交额（算DDZ五日/十日）；失败则BBI显示"—"、黄金坑档不升；
+   ③ 成分股 clist（b:BK，f84已实测支持）：贰层三D全红占比，并用Σf84/Σf164/Σf174
+      反补板块级DDY/五日/十日（板块clist缺字段时的降级路径）。 */
+const GP_BAD_RE=/QFII|重仓|沪深|中证|上证|深证|大盘|小盘|微盘|白马|核心资产|茅|宁组合|融资融券|转融券|注册制|破净|百元股|低价|高价|ST|退市|B股|股通|举牌|回购|增持|减持|送转|申购|业绩|预盈|预亏|预增|预减|重组|可转债|壳资源|次新|昨日|含一字|打二板|连板|涨停|首板|龙虎|热股|人气|多板|活跃|强势|热门|榜单|成交|换手|振幅|量比|涨幅|跌幅|表现|题材股|新高|新低|反转/;
+const GP_HIS_HOSTS=["92.push2his","22.push2his","36.push2his","push2his","push2delay"];
+let GP_T0=0;               // fetchGoldpit 每次调用时重置（截止时间从取数开始算，不是页面加载）
+const GP_DEADLINE=28000;   // 总预算28s（仿引擎45s deadline）：到点用已算出的 items 出榜
+const GP_BEG=(()=>{const d=new Date(Date.now()-65*864e5);
+ return ""+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");})();
+
+/* his域（push2his）请求：klines 非空才算成功——
+   2026-10-22 实测 push2 域对 kline 返回 data 非空但 klines 为[]，空数据必须换 host。
+   2026-10-23：坏 host 改冷却期（60s 复活），避免一次抖动导致整会话 his 通道瘫痪 */
+const GP_BAD_HOSTS=new Map();
+const GP_BAD_COOL=60000;
+function gpHostOK(h){
+ const u=GP_BAD_HOSTS.get(h);
+ if(!u) return true;
+ if(Date.now()>=u){ GP_BAD_HOSTS.delete(h); return true; }
+ return false;
+}
+async function hisGet(path,params){
+ const all=GP_HIS_HOSTS;
+ const list=all.filter(gpHostOK);
+ const use=list.length?list:all;
+ for(const h of use){
+  try{
+   const u=new URL("https://"+h+".eastmoney.com"+path);
+   Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
+   const r=await fetch(u.toString(),{signal:AbortSignal.timeout(6000)});
+   if(r.status===200){ const j=await r.json();
+    if(j&&j.data&&j.data.klines&&j.data.klines.length) return j; }
+   GP_BAD_HOSTS.set(h,Date.now()+GP_BAD_COOL);
+  }catch(e){ GP_BAD_HOSTS.set(h,Date.now()+GP_BAD_COOL); }
+ }
+ return null;
+}
+
+/* 板块资金流候选池：t=2行业/t=3概念，按主力净额降序。富字段失败自动退基础字段 */
+/* 东财板块层级判定（与引擎 board_level 同口径）：
+   名称罗马数字后缀优先；否则 BK11xx~BK16xx=三级行业，BK0xxx/BK10xx=一级行业。
+   只保留三级行业，候选池才和东财 App「资金流向-行业板块→三级行业」对得上。
+   2026-10-23 补充：申万一级行业名称白名单兜底（电子/计算机代码≥1100 会被
+   代码区段法误判为三级，实测用户截图里"电子"排第1，必须按名称排除）。*/
+const EM_L1_NAMES=new Set(["电子","计算机","通信","传媒","国防军工","机械设备","电力设备","汽车",
+ "有色金属","钢铁","基础化工","煤炭","石油石化","建筑材料","建筑装饰","家用电器","食品饮料",
+ "纺织服饰","轻工制造","医药生物","公用事业","交通运输","房地产","商贸零售","社会服务","银行",
+ "非银金融","农林牧渔","美容护理","环保","综合"]);
+function emBoardLevel(name,code){
+ const nm=(name||"").trim();
+ if(EM_L1_NAMES.has(nm)) return "一级";
+ if(/[ⅠⅡⅢ]$/.test(nm)) return nm.endsWith("Ⅲ")?"三级":(nm.endsWith("Ⅱ")?"二级":"一级");
+ const m=/^BK(\d{4})$/.exec(code||"");
+ if(!m) return null;
+ return parseInt(m[1],10)>=1100?"三级":"一级";
+}
+function emIsL3(name,code){ return emBoardLevel(name,code)==="三级"; }
+
+async function gpPool(t){
+ let j=await cptGet("/api/qt/clist/get",{pn:1,pz:120,po:1,np:1,fltt:2,invt:2,fid:"f62",
+  fs:"m:90+t:"+t,fields:"f12,f14,f3,f62,f84,f164,f174,f184,f20,f21"});
+ let rows=(j&&j.data&&j.data.diff)||[];
+ if(!rows.length){
+  j=await cptGet("/api/qt/clist/get",{pn:1,pz:120,po:1,np:1,fltt:2,invt:2,fid:"f62",
+   fs:"m:90+t:"+t,fields:"f12,f14,f3,f62,f184,f20,f21"});
+  rows=(j&&j.data&&j.data.diff)||[];
+ }
+ let out=rows.filter(r=>r.f14).map(r=>({code:r.f12,name:r.f14,chg:+(r.f3||0),
+  main:+(r.f62||0),
+  small:r.f84!=null?+r.f84:null,
+  m5:r.f164!=null?+r.f164:null,
+  m10:r.f174!=null?+r.f174:null,
+  main_pct:+(r.f184||0),circ_yi:+(r.f21||0)/1e8}));
+ /* 行业池只保留东财三级行业（对齐 App 三级行业榜） */
+ if(t===2) out=out.filter(b=>emIsL3(b.name,b.code));
+ return out;
+}
+
+/* 板块指数日K（BBI + 成交额） */
+async function gpKline(code){
+ const j=await hisGet("/api/qt/stock/kline/get",{secid:"90."+code,klt:101,fqt:1,
+  beg:GP_BEG,end:"20500101",fields1:"f1,f2,f3,f4,f5,f6",fields2:"f51,f52,f53,f54,f55,f56,f57"});
+ return ((j&&j.data&&j.data.klines)||[]).map(line=>{const p=line.split(",");
+  return {d:p[0],o:+p[1],c:+p[2],h:+p[3],l:+p[4],v:+p[5],amt:+p[6]};});
+}
+
+/* 成分股DDE批量快照（同引擎口径：DDX=主力净额/流通市值×1000、DDY=-小单净额/流通市值×1000、DDZ=f184）。
+   同时汇总Σf84/Σf164/Σf174，供板块级字段缺失时反补 */
+async function gpMembers(code){ let j=await cptGet("/api/qt/clist/get",{pn:1,pz:200,po:1,np:1,fltt:2,invt:2,fid:"f62",
+  fs:"b:"+code,fields:"f12,f14,f13,f3,f62,f84,f164,f168,f174,f178,f184,f21"});
+ let rows=(j&&j.data&&j.data.diff)||[];
+ if(!rows.length){
+  /* 全富字段（f168/f178 十日/五日小单）若被东财判无效会整请求丢弃 → 回退半富（f164/f174 已实测有效） */
+  j=await cptGet("/api/qt/clist/get",{pn:1,pz:200,po:1,np:1,fltt:2,invt:2,fid:"f62",
+   fs:"b:"+code,fields:"f12,f14,f13,f3,f62,f84,f164,f174,f184,f21"});
+  rows=(j&&j.data&&j.data.diff)||[];
+ }
+ const data=(j&&j.data)||{};
+ const total=+(data.total||rows.length);
+ const items=[];let s84=null,s164=null,s174=null;
+ for(const r of rows){
+  const circ=+(r.f21||0);
+  if(circ<=0) continue;
+  if(r.f84!=null) s84=(s84||0)+(+r.f84);
+  if(r.f164!=null) s164=(s164||0)+(+r.f164);
+  if(r.f174!=null) s174=(s174||0)+(+r.f174);
+  const ddx=+(r.f62||0)/circ*1000, ddy=-(+(r.f84||0))/circ*1000, ddz=+(r.f184||0);
+  /* 5日/10日三D（与引擎同口径；富字段缺失为 null，计分只算可得项） */
+  const ddx5=r.f164!=null?+(+r.f164)/circ*1000:null, ddx10=r.f174!=null?+(+r.f174)/circ*1000:null;
+  const ddy5=r.f168!=null?-(+r.f168)/circ*1000:null, ddy10=r.f178!=null?-(+r.f178)/circ*1000:null;
+  /* 三维计分：①DDX三线递增且全红 ②DDY三线递增且全红 ③DDY当日>0.191（课件阈值） */
+  let sc=0;
+  if(ddx>0&&ddx5!=null&&ddx10!=null&&ddx5>ddx&&ddx10>ddx5) sc++;
+  if(ddy>0&&ddy5!=null&&ddy10!=null&&ddy5>ddy&&ddy10>ddy5) sc++;
+  if(ddy>0.191) sc++;
+  items.push({name:r.f14||"",chg:+(r.f3||0),ddx:+ddx.toFixed(3),ddy:+ddy.toFixed(3),ddz:+ddz.toFixed(2),
+   ddx5:ddx5!=null?+ddx5.toFixed(3):null,ddy5:ddy5!=null?+ddy5.toFixed(3):null,
+   ddx10:ddx10!=null?+ddx10.toFixed(3):null,ddy10:ddy10!=null?+ddy10.toFixed(3):null,score:sc,
+   mkt:String(r.f13!=null?r.f13:0)+"."+String(r.f12||""),
+   red:ddx>0&&ddy>0&&ddz>0});
+ }
+ const red=items.filter(x=>x.red).sort((a,b)=>b.ddx-a.ddx);
+ return {n:items.length,total:total,red_n:red.length,
+  red_ratio:items.length?+(red.length/items.length).toFixed(3):0,
+  red_top:red.slice(0,3),
+  red_all:red.slice(0,30).map(x=>({name:x.name,chg:x.chg,ddx:x.ddx,ddy:x.ddy,ddz:x.ddz,
+   ddx5:x.ddx5,ddy5:x.ddy5,ddx10:x.ddx10,ddy10:x.ddy10,score:x.score,mkt:x.mkt})),
+  red_total:red.length,sample:total>items.length,
+  sum_f84:s84,sum_f164:s164,sum_f174:s174};
+}
+
+function gpBBI(kl){
+ if(kl.length<24) return null;
+ const cs=kl.map(r=>r.c),sum=n=>cs.slice(-n).reduce((s,v)=>s+v,0);
+ return (sum(3)/3+sum(6)/6+sum(12)/12+sum(24)/24)/4;
+}
+const r3=v=>Math.round(v*1000)/1000, r2=v=>Math.round(v*100)/100;
+
+/* 分数（与引擎同公式）：红数×20 + min(五日DDX,5)×4 + clamp(五日DDZ,±10) + 回踩加分 + 板块BBI加分 */
+function gpScore(it){
+ /* 分数：DDX组合底分(0~40) + DDZ档位底分(0~18) + DDY档位底分(0~12) + 三线向上加分(6)
+    + 5日强度 + 坑沿加分（与引擎同口径） */
+ const pat=it.ddx_pat||ddxPattern(it.ddx_d,it.ddx_5,it.ddx_10);
+ const dzp=it.ddz_pat||ddzPattern(it.ddz_d);
+ const dyp=it.ddy_pat||ddyPattern(it.ddy,it.ddy_5,it.ddy_10,it.chg);
+ return r3(pat.score+dzp.score+dyp.score+(dyp.tri_up?6:0)+
+  Math.min(it.ddx_5!=null?it.ddx_5:0,5)*2+
+  Math.max(-10,Math.min(10,it.ddz_5!=null?it.ddz_5:0))*0.5+
+  (it.retest?4:0)+(it.above?3:0));
+}
+/* 五日/十日主力净额（元）与成交额就位后补算 DDZ 五日/十日（反补路径也要走） */
+function gpFillDdz(it){
+ if(it.ddz_5==null&&it._m5!=null&&it._amt5>0) it.ddz_5=r2(it._m5/it._amt5*100);
+ if(it.ddz_10==null&&it._m10!=null&&it._amt10>0) it.ddz_10=r2(it._m10/it._amt10*100);
+}
+
+/* 三D红数统计（只统计已知字段，缺失不计入） */
+/* 《DDX多日资金流速查表》五档（课件标准，与引擎 _ddx_pattern 同口径）：
+   key = 当日/5日/10日 三色；score 为该档底分（0~40）
+   红红红 主力持续买入·趋势确认→重仓拿趋势 ｜ 红红绿 短期行情·中线未反转→轻仓短线
+   红绿绿 一日游概率大→不追 ｜ 绿红红 短期调整·中线还在→等回踩 ｜ 绿绿绿 持续流出→回避 */
+const DDX_PATTERNS={
+ "rrr":{score:40.0,text:"红红红",mean:"主力持续买入，趋势确认",act:"重仓，拿趋势",tone:"best"},
+ "rrg":{score:26.0,text:"红红绿",mean:"短期行情，中线未反转",act:"轻仓短线",tone:"mid"},
+ "rgg":{score:16.0,text:"红绿绿",mean:"一日游概率大",act:"不追",tone:"bad"},
+ "grr":{score:30.0,text:"绿红红",mean:"短期调整，中线趋势还在",act:"等回踩",tone:"mid"},
+ "ggg":{score:0.0,text:"绿绿绿",mean:"主力持续流出",act:"回避",tone:"worst"}};
+const DDX_FALLBACK={
+ "r":{score:22.0,text:"红·待补",mean:"当日主力买入，5日/10日待核",act:"先观察，等中线数据",tone:"mid"},
+ "g":{score:8.0,text:"绿·待补",mean:"当日主力流出，5日/10日待核",act:"不做",tone:"bad"}};
+function ddxPattern(d1,d5,d10){
+ const c1=(d1!=null&&d1>0)?"r":((d1!=null)?"g":"?");
+ const c5=(d5!=null&&d5>0)?"r":((d5!=null)?"g":"?");
+ const c10=(d10!=null&&d10>0)?"r":((d10!=null)?"g":"?");
+ const key=c1+c5+c10;
+ if(DDX_PATTERNS[key]){const p=Object.assign({},DDX_PATTERNS[key]);p.key=key;return p;}
+ const fb=DDX_FALLBACK[c1]||{score:10.0,text:"待核",mean:"当日数据待核",act:"不做",tone:"bad"};
+ const p=Object.assign({},fb); p.key=key;
+ p.text=fb.text+"（"+(c5==="?"?"?":c5)+(c10==="?"?"?":c10)+"）";
+ return p;
+}
+/* 《DDZ大资金博弈强弱参考》五档（课件标准，与引擎 _ddz_pattern 同口径）：
+   DDZ=主力净占比(%)：>50 大单控场(爆发力强)｜20~50 博弈激烈｜10~20 力度一般
+   ｜0~10 散户行情｜<-10 大单出逃(主力在卖) */
+function ddzPattern(dz){
+ if(dz==null) return {key:"na",score:5.0,text:"待核",mean:"主力净占比待核",act:"先观察",tone:"mid"};
+ const v=+dz;
+ if(v>50) return {key:"gt50",score:18.0,text:">50",mean:"大单控场，主力主动买入占比超60%",act:"重点关注，短线爆发力强",tone:"best"};
+ if(v>=20) return {key:"20_50",score:13.0,text:"20~50",mean:"大单博弈激烈，主力有动作",act:"可关注，结合DDX/DDY验证",tone:"best"};
+ if(v>=10) return {key:"10_20",score:8.0,text:"10~20",mean:"力度一般，逆转大势劲头不足",act:"谨慎介入，别重仓",tone:"mid"};
+ if(v>=0)  return {key:"0_10",score:3.0,text:"0~10",mean:"小打小闹，大单参与度低",act:"多为散户行情，观望",tone:"mid"};
+ if(v>=-10) return {key:"0_10",score:3.0,text:"-10~0",mean:"小打小闹，大单参与度低",act:"多为散户行情，观望",tone:"mid"};
+ return {key:"lt-10",score:0.0,text:"<-10",mean:"大单出逃明显，主力在卖",act:"回避或减仓",tone:"worst"};
+}
+/* 《DDY散户行为参考》（课件口径，与引擎 _ddy_pattern 同口径）：
+   DDY>0.191 散户离场明显（加分，不卡死）｜DDY<0 散户在接盘（警惕）
+   真正用法：看趋势不看单日 —— 三线持续向上才是主力真在收筹码 */
+const DDY_TH=0.191;
+const DDY_PATTERNS={
+ "out":{score:12.0,text:"离场明显",mean:"散户离场比例较明显，筹码从散户流向主力",act:"值得关注，主力悄悄吸筹",tone:"best"},
+ "out_mid":{score:7.0,text:"小幅离场",mean:"散户小幅离场，方向偏主力",act:"可关注",tone:"mid"},
+ "flat":{score:4.0,text:"基本持平",mean:"散户进出基本持平，方向不明",act:"看其它条件",tone:"mid"},
+ "in":{score:0.0,text:"散户接盘",mean:"散户在接盘，筹码从主力流向散户",act:"警惕，主力可能在派发",tone:"worst"}};
+function ddyPattern(ddy,ddy5,ddy10,chg){
+ let p;
+ if(ddy==null) p={key:"待核",score:4.0,text:"待核",mean:"散户行为待核",act:"先观察",tone:"mid"};
+ else if(ddy<0) p=Object.assign({},DDY_PATTERNS["in"]);
+ else if(ddy>DDY_TH) p=Object.assign({},DDY_PATTERNS["out"]);
+ else if(ddy>0) p=Object.assign({},DDY_PATTERNS["out_mid"]);
+ else p=Object.assign({},DDY_PATTERNS["flat"]);
+ p.key=p.text;
+ let tri="flat";
+ if(ddy!=null&&ddy5!=null&&ddy10!=null){
+  if(ddy>0&&ddy>ddy5&&ddy5>ddy10) tri="up";
+  else if(ddy<ddy5) tri="down";
+ }
+ p.tri=tri;
+ p.tri_text = tri==="up" ? "三线持续向上，筹码持续向少数人集中，主力在收集（中长线看涨，回调是买点）"
+   : (tri==="down" ? "三线向下，股价涨但没有主力真收集（游资短线+散户行情），没持续性，别追高" : "");
+ p.tri_up=(tri==="up"); p.tri_down=(tri==="down");
+ return p;
+}
+function gpEval(it){
+ const checks=[it.ddx_d>0,
+  it.ddx_5!=null?it.ddx_5>0:null,
+  it.ddx_10!=null?it.ddx_10>0:null,
+  it.ddy!=null?it.ddy>0:null,
+  it.ddz_d>0];
+ const known=checks.filter(x=>x!==null).length;
+ const n=checks.filter(x=>x===true).length;
+ /* DDX 三日组合是【一级权重】（决定资金持续性），远重于人/势的简单计数 */
+ const pat=ddxPattern(it.ddx_d,it.ddx_5,it.ddx_10);
+ it.ddx_pat=pat;
+ /* DDZ 势的强度分五档（课件《DDZ大资金博弈强弱参考》） */
+ const dzp=ddzPattern(it.ddz_d);
+ it.ddz_pat=dzp;
+ /* DDY 散户行为：看趋势不看单日（三线向上才是主力真在收筹码） */
+ const dyp=ddyPattern(it.ddy,it.ddy_5,it.ddy_10,it.chg);
+ it.ddy_pat=dyp;
+ /* 学员逻辑：板块在BBI上只是加分项，不作门槛；个股趋势闸门由红股逐只核 */
+ let status;
+ if(dzp.key==="lt-10") status="回避";        /* 大单出逃明显 → 一律回避 */
+ else if(pat.key==="rrr"&&n===5&&known===5&&(dzp.key==="gt50"||dzp.key==="20_50")&&dyp.key!=="散户接盘") status="候选坑";
+ else if(pat.key==="rrr"&&dyp.key==="散户接盘") status="观察";   /* 散户在接盘 → 派发嫌疑 */
+ else if(pat.key==="rrr"||pat.key==="grr") status="观察";
+ else status="回避";
+ return {n:n,known:known,status:status,pat:pat,dzp:dzp,dyp:dyp};
+}
+
+function gpWhy(it){
+ let mem="";
+ if(it.red_n!=null&&it.m_n){
+  /* 2026-10-26 精简：红股名单已在「贰层复验」行展示（强势红股带金标），结论只留占比 */
+  mem="；成分股 "+it.red_n+"/"+it.m_n+" 三D全红（"+Math.round(it.red_ratio*100)+"%）"+(it.m_sample?"，前200只口径":"");
+ }
+ /* 《DDX多日资金流速查表》：先说资金档位与对应操作 */
+ const pat=it.ddx_pat||ddxPattern(it.ddx_d,it.ddx_5,it.ddx_10);
+ const patTxt="【DDX档位 "+pat.text+"："+pat.mean+" → "+pat.act+"】";
+ /* 《DDZ大资金博弈强弱参考》五档：势的强度分档说清 */
+ const dzp=it.ddz_pat||ddzPattern(it.ddz_d);
+ const ddzTxt="【DDZ档位 "+dzp.text+"："+dzp.mean+" → "+dzp.act+"】";
+ /* 《DDY散户行为参考》：看趋势不看单日，三线向上才是主力真在收筹码 */
+ const dyp=it.ddy_pat||ddyPattern(it.ddy,it.ddy_5,it.ddy_10,it.chg);
+ const ddyTxt="【DDY档位 "+dyp.text+"："+dyp.mean+" → "+dyp.act+"】"+(dyp.tri_text?"【"+dyp.tri_text+"】":"");
+ /* 2026-10-26：【个股层】结论——坑内四条件全过的个股（主语从行业改成个股） */
+ const pits=it.stk_pits||[];
+ let pitTxt="";
+ if(pits.length){
+  const nm=pits.slice(0,3).map(p=>p.name+"（坑"+(p.dd||0).toFixed(1)+"%·"+(p.fresh_days||0)+"日新鲜·DDZ"+Math.round(p.ddz||0)+"）").join("、");
+  pitTxt="【个股层】"+(it.stk_pit_n||pits.length)+"只四条件全过："+nm+((it.stk_pit_n||0)>3?" 等"+it.stk_pit_n+"只":"")+"。";
+ }else if(it.m_n&&it.stk_n!=null){
+  const seg=[];
+  if(!it.stk_pool) seg.push("红股里没有DDZ≥20的（大单没发力）");
+  else{
+   if(it.stk_dd_fail) seg.push(it.stk_dd_fail+"只站上BBI拐头但35日回撤不够12%");
+   if(it.stk_fresh_fail) seg.push(it.stk_fresh_fail+"只回撤够但站上BBI超5日（不新鲜）");
+   if(!it.stk_ready) seg.push("强势红股还没站上BBI拐头");
+  }
+  if(!seg.length) seg.push("条件差一口气");
+  pitTxt="【个股层】贰层已核：强势红股"+(it.stk_n||0)+"只、"+(it.stk_ready||0)+"只站上BBI拐头——"+seg.join("；")+"，暂无个股凑齐四条件。";
+ }
+ const stkLine=it.stk_pool!=null&&it.stk_pool>0
+  ?("强势红股（DDZ≥20）"+it.stk_pool+"只，趋势"+(it.stk_ratio!=null&&it.stk_ratio>=0.5?"过半达标":"未到"))
+  :"个股趋势正在逐只核验中（每只都要拉日K，数据量较大，请稍候）";
+ if(it.status==="黄金坑"){
+  const base=it.verify==="ferment"?"板块层差一口气，但成分股大面积三D翻红，坑在发酵":"三D全红：大单连续进场、散户在离场，主力坑底吸筹";
+  const tail=it.retest?"板块指数回踩BBI不破（加分项），沿坑沿低吸":"等板块指数回踩BBI站稳（加分项）再低吸";
+  return patTxt+ddzTxt+ddyTxt+pitTxt+base+mem+"；"+tail+"；"+stkLine;
+ }
+ if(it.status==="候选坑"){
+  /* 2026-10-23：贰层未复验完成，只能定性为候选坑 */
+  return patTxt+ddzTxt+ddyTxt+"板块层三D全红（钱·人·势齐），但贰层成分股复验尚未完成，只能定为候选坑——等成分股翻红占比与个股趋势核完再定性"+(it.m_n?mem:"（成分股与个股趋势正在拉取中，请稍候几秒）");
+ }
+ if(it.status==="观察"){
+  if(it.verify==="fake") return patTxt+ddzTxt+ddyTxt+"板块层三D全红但成分股没跟上（仅"+Math.round((it.red_ratio||0)*100)+"%翻红），权重股拉动的假坑，只观察不动手";
+  if(it.verify==="nopit") return patTxt+ddzTxt+ddyTxt+pitTxt+"方向成立，但个股没凑齐四条件——先观察，等坑更深（回撤≥12%）、势更强（DDZ≥20）"+mem;
+  if(it.verify==="waitstk") return patTxt+ddzTxt+ddyTxt+pitTxt+"方向成立（钱·人·势齐），等强势红股站上BBI拐头再动手"+mem;
+  /* 未通过一层：按速查表给操作口径 */
+  if(pat.key==="grr") return patTxt+ddzTxt+ddyTxt+"中线趋势还在、只是短期调整（当日资金流出），按速查表等回踩再看，不追也不砍"+mem;
+  if(pat.key==="rrg") return patTxt+ddzTxt+ddyTxt+"短期在进但中线还没反转（10日仍绿），只做短线、轻仓，别当中线持有"+mem;
+  const miss=[];
+  if(it.ddx_d!=null&&it.ddx_d<=0) miss.push("当日大单流出");
+  if(it.ddx_5!=null&&it.ddx_5<=0) miss.push("5日大单流出");
+  if(it.ddx_10!=null&&it.ddx_10<=0) miss.push("10日大单流出");
+  if(it.ddy!=null&&it.ddy<=0) miss.push("散户还在进场");
+  if(it.ddz_d!=null&&it.ddz_d<=0) miss.push("大单强度为负");
+  if(miss.length) return patTxt+ddzTxt+ddyTxt+"三D未凑齐（"+miss.slice(0,2).join("、")+"），主力在进但前面有流出，只观察不动手"+mem;
+  const partial=it.known<5?"（部分字段数据暂缺）":"";
+  const bon=it.above?"；板块指数在BBI上方只是加分项":"";
+  return patTxt+ddzTxt+ddyTxt+pitTxt+"三D已全红"+partial+"，但"+stkLine+"，先观察等拐头"+bon+mem;
+ }
+ if(it.red_n!=null&&it.m_n){
+  return patTxt+ddzTxt+ddyTxt+"按速查表「"+pat.act+"」操作："+pat.mean+"；成分股 "+it.red_n+"/"+it.m_n+" 三D全红（"+Math.round(it.red_ratio*100)+"%），只是权重股拖累的板块假象"+(it.m_sample?"，前200只口径":"");
+ }
+ return patTxt+ddzTxt+ddyTxt+"按速查表「"+pat.act+"」操作："+pat.mean;
+}
+
+/* 2026-10-26 结论结构化渲染：把【档位】块拆成独立行，剩余叙述并成一段——
+   学员扫一眼就知道每层说什么（资金/势/人/个股层/操作），不再是一坨字。
+   短标签（如【个股层】≤6字）与其后正文合并为一行，避免标签孤行 */
+function gwhyHTML(s){
+ if(!s) return "";
+ const rows=[]; const re=/【([^】]*)】/g; let m, last=0;
+ const pushPlain=(t)=>{ if(t&&t.trim()) rows.push('<div class="gwp">'+t.trim()+'</div>'); };
+ while((m=re.exec(s))){
+  if(m.index>last) pushPlain(s.slice(last,m.index));
+  const label=m[1];
+  if(label.length<=6){
+   const nxt=s.indexOf("【", m.index+m[0].length);
+   const end=nxt<0?s.length:nxt;
+   const seg=s.slice(m.index+m[0].length, end).trim();
+   rows.push('<div class="gwr"><b>'+label+'</b>'+seg+"</div>");
+   last=end; re.lastIndex=end;
+  }else{
+   rows.push('<div class="gwr">'+label+"</div>");
+   last=m.index+m[0].length;
+  }
+ }
+ if(last<s.length) pushPlain(s.slice(last));
+ return rows.join("");
+}
+
+async function fetchGoldpit(){
+ /* sessionStorage 5分钟缓存（仿引擎300s）：二次访问/快速刷新零请求 */
+ GP_T0=Date.now();
+ const day=new Date().toISOString().slice(0,10);
+ try{
+  const c=sessionStorage.getItem("gp_"+day);
+  if(c){ const o=JSON.parse(c);
+   if(o&&o.ts&&Date.now()-o.ts<300000&&o.data&&o.data.top&&o.data.top.length) return o.data; }
+ }catch(e){}
+ try{
+  const pools=await Promise.all([gpPool(2),gpPool(3)]);
+  let cands=pools[0].slice(0,12);      /* 三级行业候选放宽到12（与引擎一致） */
+  cands=cands.concat(pools[1].filter(b=>!GP_BAD_RE.test(b.name)).slice(0,6));
+  const items=[];
+  for(const b of cands){
+   if(items.length&&Date.now()-GP_T0>GP_DEADLINE) break;
+   if(b.circ_yi<=0) continue;
+   const it={name:b.name,code:b.code,chg:b.chg,_circ:b.circ_yi,
+    _m5:b.m5,_m10:b.m10,_amt5:0,_amt10:0,
+    main_yi:+((b.main||0)/1e8).toFixed(2),
+    ddx_d:r3(b.main/1e8/b.circ_yi*1000),
+    ddx_5:b.m5!=null?r3(b.m5/1e8/b.circ_yi*1000):null,
+    ddx_10:b.m10!=null?r3(b.m10/1e8/b.circ_yi*1000):null,
+    ddy:b.small!=null?r3(-b.small/1e8/b.circ_yi*1000):null,
+    ddz_d:r2(b.main_pct),
+    ddz_5:null,ddz_10:null};
+   /* 板块日K（BBI坑沿+成交额）：push2his 被墙时降级——BBI/坑沿记"暂缺"，
+      当日三D与成分股复照常出（K线少于10根视为不可用，避免半截数据算错DDZ） */
+   const kl=await gpKline(b.code);
+   if(kl.length>=10){
+    it._amt5=kl.slice(-5).reduce((s,r)=>s+r.amt,0);
+    it._amt10=kl.slice(-10).reduce((s,r)=>s+r.amt,0);
+    gpFillDdz(it);
+    const bbi=gpBBI(kl);
+    it.bbi=bbi!=null?r2(bbi):null;
+    it.close=r2(kl[kl.length-1].c);
+    it.above=!!(bbi&&kl[kl.length-1].c>bbi);
+    it.retest=!!(bbi&&kl[kl.length-1].c>bbi&&Math.min.apply(null,kl.slice(-3).map(r=>r.l))<=bbi*1.015);
+   }else{
+    it.bbi=null; it.close=null; it.above=false; it.retest=false;
+   }
+   const ev=gpEval(it);
+   it.reds=ev.n; it.known=ev.known; it.status=ev.status;
+   it.score=gpScore(it);
+   it.why=gpWhy(it);
+   items.push(it);
+  }
+  if(!items.length) return null;
+  items.sort((a,b)=>b.score-a.score);
+  let top=items.slice(0,5);
+  /* 东财三级行业净流入榜（学员端直连拉到的同一张榜，用于对账） */
+  const emRank=(pools[0]||[]).slice(0,12).map((x,i)=>({name:x.name,code:x.code,
+    main_yi:+( (x.main||0)/1e8 ).toFixed(2), chg:+(x.chg||0).toFixed(2), rank:i+1}));
+  /* ── 第二层：成分股三D全红占比复验（只查一层预筛 reds>=2 的榜上板块，最多5个）── */
+  let checked=0;
+  for(const it of top){
+   if(it.reds<2||checked>=5) continue;
+   if(Date.now()-GP_T0>GP_DEADLINE+10000) break;
+   const mem=await gpMembers(it.code);
+   if(!mem||mem.n<5) continue;
+   checked++;
+   /* 板块级字段缺失时，用成分股汇总反补（同口径：Σ成分股=板块聚合值） */
+   if(mem.sum_f84!=null&&it.ddy==null) it.ddy=r3(-mem.sum_f84/1e8/it._circ*1000);
+   if(mem.sum_f164!=null&&it.ddx_5==null){ it.ddx_5=r3(mem.sum_f164/1e8/it._circ*1000); it._m5=mem.sum_f164; }
+   if(mem.sum_f174!=null&&it.ddx_10==null){ it.ddx_10=r3(mem.sum_f174/1e8/it._circ*1000); it._m10=mem.sum_f174; }
+   gpFillDdz(it);                 // 反补五日/十日后补算 DDZ 五日/十日
+   it.m_n=mem.n; it.m_total=mem.total; it.red_n=mem.red_n;
+   it.red_ratio=mem.red_ratio; it.red_top=mem.red_top; it.m_sample=mem.sample;
+   it.red_all=mem.red_all; it.red_total=mem.red_total;
+   const nw=new Date();
+   it.m_snap=String(nw.getHours()).padStart(2,"0")+":"+String(nw.getMinutes()).padStart(2,"0");
+   const rr=mem.red_ratio;
+   const ev2=gpEval(it);          // 反补字段后重算三D红数与档位
+   it.reds=ev2.n; it.known=ev2.known; it.status=ev2.status;
+   it.score=gpScore(it);          // 分数随红数/DDZ五日重算
+   if(it.status==="候选坑"||it.status==="黄金坑"){
+    /* 兜底模式无个股K线：退回板块坑沿保底闸门（与引擎缺数据时同口径） */
+    const gate=it.above?1:0;
+    if(rr>=0.30&&gate>=0.5) it.verify="confirm";
+    else{ it.status="观察"; it.verify=rr>=0.30?"waitstk":"fake"; }
+   }else if(it.status==="观察"){
+    if(rr>=0.50&&it.above){ it.status="黄金坑"; it.verify="ferment"; }
+    else it.verify="weak";
+   }
+   it.why=gpWhy(it);
+  }
+  /* 反补后重排（降级路径层1分数偏低，层2补齐才是真实序） */
+  items.sort((a,b)=>b.score-a.score);
+  top=items.slice(0,5);
+  const n_gold=top.filter(x=>x.status==="黄金坑").length;
+  const n_cand=top.filter(x=>x.status==="候选坑").length;
+  let stage,desc;
+  if(n_gold>=2){ stage="多坑并存";
+   desc="今日 "+n_gold+" 个方向两层共振（板块三D全红＋成分股大面积翻红），主力入场、散户离场，黄金坑集中出现。";
+  }else if(n_gold===1){ stage="单坑确认";
+   desc="「"+top[0].name+"」两层共振确认——板块三D全红、成分股跟着翻红，是今天唯一的黄金坑。";
+  }else if(n_cand){ stage="候选待验";
+   desc=n_cand+" 个方向板块层三D全红，但贰层复验未通过，只能候选、不能定性为黄金坑。";
+  }else{ stage="无坑";
+   desc="今日没有两层共振的方向，主力进场迹象不足，观望为主。";
+  }
+  if(!n_gold&&top.some(x=>x.bbi==null)) desc+="（板块指数K线暂缺，坑沿判定不完整）";
+  const nw=new Date();
+  const gp={stage:stage,stage_desc:desc,top:top,fallback:true,
+   em_rank:emRank,
+   pool_ts:String(nw.getHours()).padStart(2,"0")+":"+String(nw.getMinutes()).padStart(2,"0")};
+  /* 每条泳道补东财净流入金额（与 App 对账用） */
+  top.forEach(t=>{ if(t.main_yi==null) t.main_yi=+(((pools[0]||[]).find(x=>x.code===t.code)||{}).main/1e8||0).toFixed(2); });
+  try{ sessionStorage.setItem("gp_"+day,JSON.stringify({ts:Date.now(),data:gp})); }catch(e){}
+  return gp;
+ }catch(e){ return null; }
+}
+
+/* 个股BBI趋势判定（与引擎 stock_trend 同口径）：收盘站上BBI 且 BBI 拐头向上 = 趋势到了。
+   学员直连 his 域可用（CORS 已实测），所以混合模式下个股趋势列也能是真数据。*/
+async function gpStockTrend(secid){
+ const j=await hisGet("/api/qt/stock/kline/get",{secid:secid,klt:101,fqt:1,
+  beg:GP_BEG,end:"20500101",fields1:"f1,f2,f3,f4,f5,f6",fields2:"f51,f52,f53,f54,f55,f56,f57"});
+ const kl=((j&&j.data&&j.data.klines)||[]).map(line=>{const p=line.split(",");
+  return {d:p[0],o:+p[1],c:+p[2],h:+p[3],l:+p[4],v:+p[5],amt:+p[6]};});
+ if(kl.length<25) return null;
+ const bbiOf=arr=>{ if(arr.length<24) return null;
+  const cs=arr.map(r=>r.c);
+  return (cs.slice(-3).reduce((a,b)=>a+b,0)/3+cs.slice(-6).reduce((a,b)=>a+b,0)/6+
+          cs.slice(-12).reduce((a,b)=>a+b,0)/12+cs.slice(-24).reduce((a,b)=>a+b,0)/24)/4;};
+ const bt=bbiOf(kl), by=bbiOf(kl.slice(0,-1));
+ if(!bt||!by) return null;
+ const above=kl[kl.length-1].c>bt, turn=bt>by;
+ /* 量能放大（2026-10-23 用户补充：登康口腔是"BBI拐头向上 + 资金放大"）：
+    当日成交额 ≥ 前5日均额 × 1.2 倍 → vol=放大；否则缩量/平量 */
+ const amt5=kl.slice(-6,-1).map(r=>r.amt);
+ const avg5=amt5.length?amt5.reduce((a,b)=>a+b,0)/amt5.length:0;
+ const volUp=avg5>0?(kl[kl.length-1].amt>=avg5*1.2):false;
+ /* 2026-10-26 黄金坑个股四条件同引擎口径（同一份K线，零新增请求）：
+    ① 坑：近35日高点回撤≥12%（跌出坑，现在资金进场）
+    ② 新鲜度：站上BBI且拐头≤5个交易日（"慢慢站上"，超5日=已拉升一段，慎追） */
+ const win=kl.slice(-35);
+ const hi=win.length?Math.max(...win.map(r=>r.h)):0;
+ const dd=hi>0?+((hi-kl[kl.length-1].c)/hi*100).toFixed(1):null;
+ const pit=dd!=null&&dd>=12;
+ let freshDays=0;
+ if(above&&turn){
+  freshDays=1;
+  for(let back=2;back<=8;back++){   /* back=2 起：倒数第二根开始回数，今天不重复计 */
+   const i=kl.length-back;
+   if(i<26) break;
+   const seg=kl.slice(0,i+1);
+   const bi=bbiOf(seg),bp=bbiOf(seg.slice(0,-1));
+   if(!bi||!bp) break;
+   if(kl[i].c>bi&&bi>bp) freshDays++;
+   else break;
+  }
+ }
+ const fresh=above&&turn&&freshDays>=1&&freshDays<=5;
+ return {above:above,turn:turn,ready:above&&turn,vol:volUp,
+         volRatio:avg5>0?+(kl[kl.length-1].amt/avg5).toFixed(2):null,
+         dd:dd,pit:pit,freshDays:freshDays,fresh:fresh,
+         /* 下划线别名：与引擎 stock_trend / stk_pits 字段名一致，兜底链路直接拼接 */
+         fresh_days:freshDays,vol_ratio:avg5>0?+(kl[kl.length-1].amt/avg5).toFixed(2):null};
+}
+
+/* 贰层补齐：服务器已给一层（板块方向），但成分股快照缺失（服务器IP被东财限流）时，
+   用【学员自己的浏览器IP】直连东财补齐该板块成分股三D快照。
+   2026-10-23 实测：服务器 IP 对 push2 是连接级概率丢包（同 URL 6 次仅 1 次成功），
+   而学员直连通道（CORS 已实测放行）稳定可用 → 混合模式是唯一能当晚补上个股榜的路子。
+   只补「已有板块」的成分股，不重跑一层（省请求、也避免与服务器口径打架）。*/
+async function gpFillLayer2(gp){
+ if(!gp||!gp.top||!gp.top.length) return false;
+ /* 触发条件（2026-10-23 修正）：缺【成分股快照】或缺【个股趋势核验】都要补。
+    原��只判 m_n==null —— 服务器若已给出成分股（但个股K线通道被限流拿不到，
+    趋势全是"—"），补齐逻辑整个跳过，趋势永远空着。 */
+ const need=gp.top.filter(t=>t.code && (t.m_n==null || t.stk_n==null || !t.stk_n));
+ if(!need.length) return false;
+ let filled=0;
+ for(const t of need){
+  try{
+   if(t.m_n==null){
+    const mem=await gpMembers(t.code);
+    if(!mem||mem.n<5) continue;
+    t.m_n=mem.n; t.m_total=mem.total; t.red_n=mem.red_n;
+    t.red_ratio=mem.red_ratio; t.red_top=mem.red_top; t.m_sample=mem.sample;
+    t.red_all=mem.red_all; t.red_total=mem.red_total;
+    const nw=new Date();
+    t.m_snap=String(nw.getHours()).padStart(2,"0")+":"+String(nw.getMinutes()).padStart(2,"0");
+   }
+  const mem={red_ratio:t.red_ratio,red_n:t.red_n};
+  /* 黄金坑个股四条件逐只核（与引擎贰层同口径，2026-10-26）：
+     先用快照字段 DDZ≥20 预过滤（零请求），再对通过者拉K线核「坑+线」，
+     把有限的K线请求预算花在最有希望的个股上。
+     ① 坑：近35日高点回撤≥12%  ② 钱：DDX当日红（快照已三D全红）
+     ③ 线：站上BBI拐头≤5日     ④ 人势：DDY>0（快照已全红）+ DDZ≥20 */
+  let tn=0,rd=0,budget=24,poolDdz=0,failDd=0,failFresh=0;
+  const pits=[];
+  for(const x of (t.red_all||[])){
+   if(x.trend&&x.trend.ready!==undefined){
+    if(x.trend.ready) rd++;
+    tn++;
+    if(x.trend.pit&&x.trend.fresh) pits.push(x);
+    else if(x.trend.ready){ if(x.trend.pit) failFresh++; else failDd++; }
+    continue;
+   }
+   if(budget<=0) break;
+   if(!x.mkt||x.mkt.indexOf(".")<0) continue;
+   if((x.ddz||0)<20) continue;          /* ④势门槛：快照预过滤，不花K线预算 */
+   poolDdz++;
+   budget--;
+   const tr=await gpStockTrend(x.mkt);
+   if(tr){
+    x.trend=tr; tn++;
+    if(tr.ready) rd++;
+    if(tr.pit&&tr.fresh) pits.push(x);
+    else if(tr.ready){ if(tr.pit) failFresh++; else failDd++; }
+   }
+  }
+  t.stk_n=tn; t.stk_ready=rd;
+  t.stk_pool=poolDdz;
+  t.stk_dd_fail=failDd; t.stk_fresh_fail=failFresh;
+  pits.sort((a,b)=>(b.ddx||0)-(a.ddx||0));
+  t.stk_pits=pits.slice(0,8).map(x=>({name:x.name,mkt:x.mkt,chg:x.chg,
+   ddx:x.ddx,ddy:x.ddy,ddz:x.ddz,dd:x.trend.dd,fresh_days:x.trend.fresh_days,
+   vol:x.trend.vol,vol_ratio:x.trend.vol_ratio}));
+  t.stk_pit_n=pits.length;
+  t.stk_ratio=tn?+(rd/tn).toFixed(3):null;
+  /* 复验判定（与引擎同口径）：全红占比≥30% 且强势红股趋势过半 = 方向成立；
+     【黄金坑的判决主语是个股】——必须至少有1只四条件全过才升黄金坑 */
+  const rr=mem.red_ratio;
+  const gate=tn?rd/tn:(t.above?1:0);
+  if(t.status==="候选坑"||t.status==="黄金坑"){
+   if(t.stk_pit_n>0&&rr>=0.30&&gate>=0.5){ t.status="黄金坑"; t.verify="confirm"; }
+   else if(rr>=0.30&&gate>=0.5){ t.status="观察"; t.verify="nopit"; }
+   else{ t.status="观察"; t.verify=rr>=0.30?"waitstk":"fake"; }
+  }else if(t.status==="观察"){
+   if(t.stk_pit_n>0&&rr>=0.50&&gate>=0.5){ t.status="黄金坑"; t.verify="ferment"; }
+   else t.verify="weak";
+  }
+  t.why=gpWhy(t);
+  filled++;
+  }catch(e){}
+ }
+ if(filled){
+  /* 2026-10-26 主语改成【个股】：跨行业汇总四条件全过的黄金坑个股（与引擎同构） */
+  const stkAll=[];
+  /* 跨行业去重（与引擎同口径）：同一只个股（mkt代码/名称一致）只算 1 只，
+     行业标签合并（如"种子·种植业"），n_stk=去重后真实数量，n_stk_dup=合并条数 */
+  const _seen={};
+  for(const x of gp.top) for(const s of (x.stk_pits||[])){
+   const d=Object.assign({},s); d.ind=x.name;
+   const key=d.mkt||d.name;
+   if(_seen[key]){
+    const f=_seen[key];
+    if(f.inds.indexOf(d.ind)<0){ f.inds.push(d.ind); f.ind=f.inds.join("·"); }
+    continue;
+   }
+   d.inds=[d.ind];
+   _seen[key]=d; stkAll.push(d);
+  }
+  stkAll.sort((a,b)=>(b.ddx||0)-(a.ddx||0));
+  gp.n_stk=stkAll.length;
+  gp.n_stk_dup=stkAll.reduce((a,s)=>a+(s.inds.length-1),0);
+  gp.stk_top=stkAll.slice(0,10);
+  const g=gp.top.filter(x=>x.status==="黄金坑").length;
+  const c=gp.top.filter(x=>x.status==="候选坑").length;
+  gp.n_gold=g; gp.n_cand=c;
+  if(gp.n_stk>=2){
+   const inds=[]; for(const s of stkAll) if(inds.indexOf(s.ind)<0) inds.push(s.ind);
+   gp.stage="多坑并存";
+   gp.stage_desc="今日 "+gp.n_stk+" 只个股四条件全过（35日回撤≥12%的坑 + DDX资金进场 + 站上BBI拐头≤5日 + 人势齐），来自 "+inds.slice(0,3).join("、")+" 等 "+inds.length+" 个行业；板块层同步确认，坑为真。";
+  }else if(gp.n_stk===1){
+   const s0=stkAll[0];
+   gp.stage="单坑确认";
+   gp.stage_desc="「"+s0.name+"」（"+s0.ind+"）四条件全过——35日高点回撤 "+s0.dd+"% 跌出坑，DDX/DDY/DDZ 转好，"+(s0.fresh_days||0)+" 日前站上BBI拐头，是今天唯一的黄金坑个股。";
+  }else if(c){
+   gp.stage="候选待验";
+   gp.stage_desc=c+" 个方向板块层三D全红（钱·人·势齐），但成分股四条件未凑齐（回撤要≥12%、站上BBI拐头≤5日、DDZ≥20）——还没有个股能定性为黄金坑，先观察。";
+  }else if(gp.top.some(x=>x.verify==="nopit")){
+   gp.stage="个股未凑齐";
+   gp.stage_desc="板块层有方向（三D全红＋成分股翻红＋强势红股趋势过半），但没有个股同时满足四条件——多在回撤不够12%、或DDZ未到20、或站上BBI已超5日（不新鲜）。先观察，等下一只凑齐。";
+  }else{
+   gp.stage="无坑";
+   gp.stage_desc="今日没有四条件全过的个股，主力进场迹象不足，观望为主。";
+  }
+  gp.l2_filled=filled;
+ }
+ return filled>0;
+}
+
+/* 一层候选池实时重算（2026-10-23 升级）：
+   原问题：服务器候选池被限流冻结在旧快照（10:57），而 em_rank 榜是学员浏览器
+   实时拉的（18:00）——两个时间点的盘面是两回事，于是出现
+   "榜里是电子/数字芯片设计，候选却是个护用品/生活用纸"的自相矛盾。
+   修法：用学员 IP 直连东财重拉【三级行业净流入榜】，对榜内板块**重算三D+BBI**，
+   候选池与榜严格同源同时间点（榜单=候选池的超集，候选必在榜内）。
+
+   计算口径与引擎一致：
+     DDX(钱) = 主力净额/流通市值×1000   ← clist f62 实时
+     DDY(人) = -小单净额/流通市值×1000  ← clist f84 实时
+     DDZ(势) = 主力净占比 f184 实时     ← 东财 App「净占比」同源
+     5日/10日 ← f164/f174（板块级东财可能不返回，缺则该字段标"—"，known 相应减少）
+     BBI坑沿 ← push2his 日K（his 域，学员直连可用）
+   概念池：同样实时重拉并重算，保证题材方向不过期。 */
+async function gpRecalcPool(gp){
+ if(!gp||!gp.top||!gp.top.length) return null;
+ try{
+  const pools=await Promise.all([gpPool(2),gpPool(3)]);
+  if(!pools[0]||!pools[0].length) return null;
+  /* 东财三级行业净流入榜前12（= 候选池的超集） */
+  const emRank=pools[0].slice(0,12).map((x,i)=>({name:x.name,code:x.code,
+   main_yi:+((x.main||0)/1e8).toFixed(2), chg:+(x.chg||0).toFixed(2), rank:i+1}));
+  /* 概念池 top6（剔统计型板块） */
+  const cptRank=pools[1].filter(b=>!GP_BAD_RE.test(b.name)).slice(0,6);
+  const cands=emRank.concat(cptRank.map((x,i)=>({name:x.name,code:x.code,
+   main_yi:x.main_yi, chg:x.chg, rank:i+1})));
+  const byCode={}; pools[0].forEach(b=>byCode[b.code]=b);
+  const cptByCode={}; pools[1].forEach(b=>cptByCode[b.code]=b);
+
+  const items=[];
+  const deadline=Date.now()+26000;
+  for(const c of cands){
+   if(items.length&&Date.now()>deadline) break;
+   const b=byCode[c.code]||cptByCode[c.code];
+   if(!b||b.circ_yi<=0) continue;
+   const it={name:b.name,code:b.code,chg:+(b.chg||0),_circ:b.circ_yi,
+    _m5:b.m5,_m10:b.m10,_amt5:0,_amt10:0,
+    main_yi:+((b.main||0)/1e8).toFixed(2),
+    em_rank:c.rank||null, em_kind:(byCode[c.code]?"三级行业":"概念"),
+    ddx_d:r3(b.main/1e8/b.circ_yi*1000),
+    ddx_5:b.m5!=null?r3(b.m5/1e8/b.circ_yi*1000):null,
+    ddx_10:b.m10!=null?r3(b.m10/1e8/b.circ_yi*1000):null,
+    ddy:b.small!=null?r3(-b.small/1e8/b.circ_yi*1000):null,
+    ddz_d:r2(b.main_pct),
+    ddz_5:null,ddz_10:null};
+   /* 板块日K：BBI坑沿 + 成交额（算 DDZ 五日/十日） */
+   const kl=await gpKline(b.code);
+   if(kl.length>=10){
+    it._amt5=kl.slice(-5).reduce((s,r)=>s+r.amt,0);
+    it._amt10=kl.slice(-10).reduce((s,r)=>s+r.amt,0);
+    gpFillDdz(it);
+    const bbi=gpBBI(kl);
+    it.bbi=bbi!=null?r2(bbi):null;
+    it.close=r2(kl[kl.length-1].c);
+    it.above=!!(bbi&&kl[kl.length-1].c>bbi);
+    it.retest=!!(bbi&&kl[kl.length-1].c>bbi&&Math.min.apply(null,kl.slice(-3).map(r=>r.l))<=bbi*1.015);
+   }else{ it.bbi=null; it.close=null; it.above=false; it.retest=false; }
+   const ev=gpEval(it);
+   it.reds=ev.n; it.known=ev.known; it.status=ev.status;
+   it.score=gpScore(it);
+   it.why=gpWhy(it);
+   items.push(it);
+  }
+  if(!items.length) return null;
+  items.sort((a,b)=>b.score-a.score);
+  const top=items.slice(0,5);
+  const g=top.filter(x=>x.status==="黄金坑").length;
+  const c=top.filter(x=>x.status==="候选坑").length;
+  const nw=new Date();
+  gp.top=top;
+  gp.pool_n=items.length;
+  gp.em_rank=emRank;
+  gp.n_gold=g; gp.n_cand=c;
+  gp.stage=g>=2?"多坑并存":(g===1?"单坑确认":(c?"候选待验":"无坑"));
+  gp.stage_desc=g>=2?("今日 "+g+" 个方向两层共振（板块三D全红＋成分股翻红＋个股趋势到位），黄金坑集中出现。")
+   :(g===1?("「"+top[0].name+"」两层共振确认——板块三D全红、成分股跟着翻红。")
+   :(c?(c+" 个方向板块层三D全红，但成分股复验未完成，只能候选、不能定性为黄金坑。")
+   :"今日没有两层共振的方向（候选均未通过三D或坑沿检验），观望为主。"));
+  gp.pool_ts=String(nw.getHours()).padStart(2,"0")+":"+String(nw.getMinutes()).padStart(2,"0");
+  gp.pool_ts_epoch=Math.floor(Date.now()/1000);
+  gp.pool_refreshed=true;
+  return true;
+ }catch(e){ return null; }
+}
+
+/* 兼容旧调用：池子刷新（保留给无需重算的轻量场景） */
+async function gpRefreshPool(gp){
+ if(!gp||!gp.top||!gp.top.length) return null;
+ try{
+  const pool=await gpPool(2);
+  if(!pool||!pool.length) return null;
+  const byCode={}; pool.forEach(b=>byCode[b.code]=b);
+  const emRank=pool.slice(0,12).map((x,i)=>({name:x.name,code:x.code,
+   main_yi:+((x.main||0)/1e8).toFixed(2), chg:+(x.chg||0).toFixed(2), rank:i+1}));
+  let touched=0;
+  for(const t of gp.top){
+   const b=byCode[t.code];
+   if(b){
+    if(t.main_yi==null||Math.abs((b.main||0)/1e8-t.main_yi)>0.05){
+     t.main_yi=+((b.main||0)/1e8).toFixed(2); touched++;
+    }
+    t.chg=+(b.chg||0).toFixed(2);
+   }
+  }
+  gp.em_rank=emRank;
+  const nw=new Date();
+  gp.pool_ts=String(nw.getHours()).padStart(2,"0")+":"+String(nw.getMinutes()).padStart(2,"0");
+  gp.pool_refreshed=true;
+  return {rank:emRank,touched:touched};
+ }catch(e){ return null; }
+}
+
+async function applyGoldpitFallback(d){
+ const slot=document.getElementById("goldpitSlot");
+ /* 2026-11-09 拆分：开始诊断走 lite=1 不再带黄金坑数据，点「黄金坑检测」时
+    先向服务器单独要一份（goldpit_boards 有 300s 缓存+落盘兜底，基本秒回），
+    拿不到才退到学员浏览器直连东财全量自算 */
+ if(!(d.themes&&d.themes.goldpit)){
+  try{
+   const r=await fetch("/api/goldpit.json?t="+Date.now()).then(function(x){return x.json()});
+   if(r&&r.status==="ok"&&r.goldpit&&d.themes) d.themes.goldpit=r.goldpit;
+  }catch(e){}
+ }
+ /* 服务器已有黄金坑数据：直接渲染（门卡改造后 slot 初始为空，渲染职责收拢到这里） */
+ if(d.themes&&d.themes.goldpit){
+  const gp=d.themes.goldpit;
+  if(slot&&!slot.innerHTML.trim()){slot.innerHTML=GcardHTML(gp);gpRestoreTables();}
+  /* 候选池实时重算：服务器候选池可能是旧快照（服务器被限流时冻结），
+     用学员 IP 直连东财重拉三级行业净流入榜并【重算三D+BBI】，
+     保证「榜」与「候选」严格同源同时间点 —— 候选必然是榜内的一个子集 */
+  const poolAge=gp.pool_ts_epoch?Math.floor((Date.now()/1000-gp.pool_ts_epoch)/60):null;
+  if(poolAge==null||poolAge>=5){
+   const ok2=await gpRecalcPool(gp);
+   if(ok2&&slot){slot.innerHTML=GcardHTML(gp);gpRestoreTables();}
+  }
+  /* 混合模式：一层有、贰层缺 → 学员浏览器直连补成分股快照（个股榜就靠这一步回来） */
+  if(gp.top&&gp.top.some(t=>t.m_n==null)){
+   const ok=await gpFillLayer2(gp);
+   if(ok&&slot){slot.innerHTML=GcardHTML(gp);gpRestoreTables();}
+   initGpAnim(slot);
+  }
+  return false;
+ }
+ const gp=await fetchGoldpit();
+ if(!gp){
+  if(slot&&!slot.innerHTML.trim()) slot.innerHTML='<div class="gpfail">数据量较大，正在取数中，请稍候几秒钟再刷新</div>';
+  return false;
+ }
+ d.themes.goldpit=gp;
+ if(slot){slot.innerHTML=GcardHTML(gp);gpRestoreTables();}
+ initGpAnim(slot);
+ return true;
+}
+
+/* 总结论卡：分数 + 诊断结论大横幅 + 核心依据 + 病灶清单 + 处方，一体呈现 */
+function renderSummary(d,r){
+ const m=d.metrics,sc=d.scores;
+ const dz=r.disease, ov=r.overall;
+ const lightCnt=Math.max(0,r.badCount-r.highCount-r.midCount);
+ const chips=[
+  ["① 涨停家数",sc["涨停家数"],"今日 "+m.zt+" 家 · "+m.zt_trend+"（5日均 "+m.zt_ma5+"）"],
+  ["② 连板质量",sc["连板质量"],"最高 "+m.cur_max+" 板 · 晋级率 "+m.promo_rate+"% · 封成比 "+m.fengcheng+"%"],
+  ["③ 资金活跃度",sc["资金活跃度"],(m.amt_yi?(m.amt_yi/1e4).toFixed(2)+" 万亿 · ":"")+m.vol_word+(m.vol_chg!==undefined&&m.vol_chg!==null?" "+(m.vol_chg>0?"+":"")+m.vol_chg+"%":"")],
+  ["④ 赚钱效应",sc["赚钱效应"],(m.updown_ratio?"涨跌比 "+m.updown_ratio+":1 · ":"")+"炸板率 "+m.zbf_rate+"%"+(m.crash?" · 断层 "+m.crash+" 家":"")],
+  ["⑤ 题材聚焦",sc["题材聚焦"],(d.top_hy.length?"主方向「"+d.top_hy[0].name+"」 · ":"")+"TOP3 占比 "+m.hy3_ratio+"%"]
+ ];
+ return `<div class="dcard vsum">
+  <div class="vhead"><span class="vplus">✚</span><span class="vt">体检总结论</span><span class="vsev">${ov.label}</span></div>
+  <div class="vnum"><b>${d.total}</b><i>情绪分<br>/100</i><span class="lvb" style="background:${d.color}">${d.icon} ${d.level}</span></div>
+  <div class="vdesc">${lvAdvice(d.level,d.total)}${vetoNote(d)}</div>
+
+  <div class="dxhero">
+   <div class="dxlab">◉ 诊断结论 · 一句话定性</div>
+   <div class="dxhname">${dz.name}</div>
+   <div class="dxcause"><b>病因：</b>${dz.cause}</div>
+   <div class="dxbrow">
+    <span class="cnt h">${r.highCount} 重症</span>
+    <span class="cnt m">${r.midCount} 中度</span>
+    <span class="cnt l">${lightCnt} 轻症</span>
+    <span class="cnt g">${r.goodCount} 利好</span>
+   </div>
+   <div class="pospill"><div class="pv">${r.position.pct}</div><div class="pd"><b>建议仓位</b><br>${r.position.why}</div></div>
+  </div>
+
+  <div class="sect">核心依据 · 五个方面</div>
+  <div class="vchips">
+   ${chips.map(c=>`<div class="vchip"><span class="vt">${c[0]}</span><span class="vc">${c[2]}</span><span class="vs ${cls(c[1])}">${c[1]}分</span></div>`).join("")}
+  </div>
+
+  <div class="sect">病灶检验 · 报告单</div>
+  <div class="medical">
+   <div class="medhead">
+    <div class="mh-t">盘面病灶检验单</div>
+    <div class="mh-i">体检号 ${d.date} · NO.${String(d.total).padStart(3,"0")}</div>
+   </div>
+   <div class="medbody">
+   ${r.issues.map((x,i)=>{
+     const sk=x.sev.k[0], sc2=sk==="h"?"h":sk==="m"?"m":sk==="g"?"g":"l";
+     return `<div class="medrow">
+    <div class="mno">${String(i+1).padStart(2,"0")}</div>
+    <div class="mbody">
+     <div class="mname">${x.name}<span class="stamp ${sc2}">${x.sev.label}</span></div>
+     <div class="mev">${x.evidence}</div>
+     ${x.dim?`<div class="mdim">检查科室：${x.dim}</div>`:""}
+    </div>
+   </div>`}).join("")}
+   </div>
+   <div class="medfoot">
+    <span>主检医师：<b>赵云 AI</b> · ${d.date}</span>
+    <span>本报告仅作盘面体检参考，不构成投资建议</span>
+   </div>
+  </div>
+
+  <div class="sect">处方 · 应该怎么做</div>
+  <div class="rxslip">
+   <div class="rxhead">
+    <div class="rxt">处　方　笺</div>
+    <div class="rxi">Rp. ${d.date} · 主治：${dz.name}</div>
+   </div>
+   <div class="rxwm">℞</div>
+   <div class="rxbody">
+    ${dz.cure.map((c,i)=>`<div class="rxline"><span class="rxno">${i+1}.</span><span class="rxc">${c}</span></div>`).join("")}
+   </div>
+   <div class="rxbottom">
+    <span>医师：<b>赵云 AI</b> · ${d.date}</span>
+    <span>遵医嘱执行 · 破位即停 · 本笺不构成投资建议</span>
+   </div>
+  </div>
+
+  <div class="vmore">▼ 往下看分述 · 为什么得出这个结论</div>
+ </div>`;
+}
+
+function runDiag(){
+  if(!DIAG_DATA){alert("数据未就绪，请稍候重试");return;}
+  const btn=document.getElementById("diagBtn");
+  const out=document.getElementById("diagOut");
+  if(btn) btn.disabled=true;
+  out.innerHTML=`<div class="scanning">
+   <div class="spin"></div>
+   <div class="tt">正在体检市场情绪…</div>
+   <div class="ss">汇总五个方面 → 生成总结论 → 定位病灶</div>
+   <div class="scanbar"><i></i></div>
+  </div>`;
+  setTimeout(()=>{
+   /* ① 揭晓：水银停止波动、落到真实分位 + 分数跳动 + 等级浮现 */
+   const merc=document.querySelector(".merc");
+   if(merc){merc.classList.remove("idle");merc.classList.add("on");}
+   const tw=document.getElementById("twait"), tr=document.getElementById("tresult");
+   if(tw) tw.style.display="none";
+   if(tr){
+    tr.style.display="block";
+    const tv=document.getElementById("tnumV"), lv=document.getElementById("tlvV"),
+          ls=document.getElementById("tlvsubV");
+    const tgt=DIAG_DATA.total, t0=performance.now(), DUR=1500;
+    (function tick(now){
+     const p=Math.min(1,((now||t0)-t0)/DUR), e=1-Math.pow(1-p,3);
+     tv.textContent=Math.round(tgt*e);
+     if(p<1) requestAnimationFrame(tick);
+     else{ lv.textContent=DIAG_DATA.icon+" "+DIAG_DATA.level;
+           ls.innerHTML=lvAdvice(DIAG_DATA.level,DIAG_DATA.total)+vetoNote(DIAG_DATA); }
+    })(t0);
+   }
+   /* ② 1.9s 后出具体检报告 */
+   setTimeout(()=>{
+    const r=window.Diagnosis.diagnose(DIAG_DATA);
+    out.innerHTML=renderSummary(DIAG_DATA,r);
+    const p1=document.getElementById("part1Wrap");
+    const ts=document.getElementById("part2Teaser");
+    const gts=document.getElementById("gpTeaser");
+    if(p1) p1.style.display="block";
+    if(ts) ts.style.display="block";
+    if(gts) gts.style.display="block";
+    out.scrollIntoView({behavior:"smooth",block:"start"});
+    if(btn) btn.disabled=false;
+   },1900);
+  },1200);
+}
+
+/* ══ PART 2 题材推演：点击后才展开 ══ */
+function runTheme(){
+ const btn=document.getElementById("themeBtn");
+ const ts=document.getElementById("part2Teaser");
+ const wrap=document.getElementById("part2Wrap");
+ if(!DIAG_DATA||btn.disabled) return;
+ btn.disabled=true;
+ ts.innerHTML=`<div class="scanning">
+  <div class="spin"></div>
+  <div class="tt">正在推演题材风口…</div>
+  <div class="ss">统计资金抱团方向 → 计算风口分 → 判定阶段 → 匹配打法</div>
+  <div class="scanbar"><i></i></div>
+ </div>`;
+ /* 概念层兜底：服务器IP被东财限流时，学员浏览器直连拉概念映射重算
+    （与扫描动画并行，学员无感；命中sessionStorage缓存后刷新不再请求）。
+    黄金坑拆到 PART 3 门卡（runGoldpit），点「黄金坑检测」才进入 */
+ (async()=>{
+  try{
+   await Promise.race([
+    applyConceptFallback(DIAG_DATA),
+    new Promise(r=>setTimeout(r,9000))
+   ]);
+  }catch(e){}
+  ts.style.display="none";
+  wrap.style.display="block";
+  wrap.scrollIntoView({behavior:"smooth",block:"start"});
+  /* 2026-11-09 修复：渲染时 part2Wrap 还在 display:none，fixNmore 测到 scrollHeight=0
+     把所有"点击查看全文"按钮都藏了。容器展开后必须重测——短消息仍无按钮，
+     真被折叠截断的消息亮出按钮 */
+  try{ fixNmore(); }catch(e){}
+  setTimeout(function(){ try{ fixNmore(); }catch(e){} },350);
+ })();
+}
+
+/* ══ PART 3 黄金坑检测：点击后才展开（服务器数据渲染 / 学员直连兜底） ══ */
+function runGoldpit(){
+ const btn=document.getElementById("gpBtn");
+ const ts=document.getElementById("gpTeaser");
+ const wrap=document.getElementById("gpWrap");
+ if(!DIAG_DATA||btn.disabled) return;
+ btn.disabled=true;
+ ts.innerHTML=`<div class="scanning">
+  <div class="spin"></div>
+  <div class="tt">正在勘探黄金坑…</div>
+  <div class="ss">板块三D定方向 → 成分股批量验坑 → BBI坑沿确认</div>
+  <div class="scanbar"><i></i></div>
+ </div>`;
+ (async()=>{
+  try{
+   await Promise.race([
+    applyGoldpitFallback(DIAG_DATA),
+    new Promise(r=>setTimeout(r,15000))
+   ]);
+  }catch(e){}
+  const slot=document.getElementById("goldpitSlot");
+  if(slot&&!slot.innerHTML.trim()) slot.innerHTML='<div class="gpfail">数据量较大，正在取数中，请稍候几秒钟再刷新</div>';
+  ts.style.display="none";
+  wrap.style.display="block";
+  initGpAnim(wrap);
+  wrap.scrollIntoView({behavior:"smooth",block:"start"});
+ })();
+}
+
+</script>
+
+<div class="global-risk-tip" style="margin:24px 12px 0;padding:13px 15px;border-radius:12px;background:#fff8ec;border:1px solid #f3d6b6;font-size:12.5px;line-height:1.85;color:#a0651a">
+  <b style="color:#c0392b">⚠️ 风险提示：</b>以上内容为AI生成的公开数据整理，仅供参考，不构成任何投资建议。股市有风险，投资决策请自行判断，或咨询持牌证券投资咨询机构。
+</div>
+
+<footer class="beian-footer" data-page-node-id="TZRFlnzipPZdkl8sctZhev">
+  <div class="beian-row" data-page-node-id="GignLyBgl72Nk3ULDZgvFI">
+    <a class="beian-link" href="https://beian.mps.gov.cn" target="_blank" rel="noopener" data-page-node-id="q2st6wkZ1iBSXnwfpQzIMY">
+      <img class="beian-badge" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAoCAYAAACWwljjAAAFQklEQVRYw+3Wa1BUdRjH8SOpMeg4WhZGpDIxiaaTeUFgWrxE4AVRQJGlRRAVIV1JkbgMgQLi5AVBQSVLSp0xlEAUKBEEFZCrCstll8UV2AV2YbmoGCrYv31+R95UL5pmmtamZ+bz6rz5nvOc/5zDcX9jGLs/iTxuyvIlWYkRFeTHA2HVRFtzfhthTG5KuH96/vUgNlC4mMgyw1NJit/aAXLKazYje9xtIMZ/OZz50gW+9hcNkvoLEemEPbnrSP47QYwxQ5Ifv54RqzcXwFFvSyjaOhfavN8F7Y5ZcC/HH9JOB4LNa9Zw5YA76OZV8vIGMdZtSp7cDrtOnOavYiQhTAiPwi1AMtIQaqyngsxpBtw2GAGDKfaQmpUAa6xc4Vfp4UtEdzAMycsT9JQ1Tyctl/2eEkuTlYysF/rCUNxMqDEzgTqzSXBnpgnIHCzgjvEEuD52DLBr3rA1MAaWmNtB582wdtIljZ9G9D+IPU6aTxIPBjHCcXvg3CEh9K2fDLWvjIH6D6fwTIyheuwEqLUyhzLOALq8pkN+bgRw3HY4FBsMzxojZxP9DequLjAlQwVrbpIjhyIY4UYGQ/buhdBqPxlk3Gion2IMDQIz3kJe/ZS34I7uHkmD7VSQVgYDNyIAwsNCgfXGXoOBPjP9DKrOCAogA2etGTmTHAMcFwFZye7wS5QlVHGjoEw4A2qPCUBZ6AzNcQ5Q/YYRdO+YB1U3dsDwypLio4FJ3ECryIzWz6Cm3NgTRHN8HiPF6eHAGSbAdh8feFZkB7krzaHE9h2o85sDsiAbkIsXQMN+e2CtGyF0kzdwXCgU5++D/ouLQFV4OEU/g2Q/iNuIPNaKkQflAWBqexxGjhLDVUcL6IwSQN3SGVChe6FJg9dckCx6D1QBliDZLIAxo7eA8eyv4KE0BJqTrHkZvnL9DJKn+Twmt0NsGGHZy2Dn3kQYfsQ53Hh4/r4RNGz8AIpdzKEuaAF0RC2E57MmQgE3ATjuM/CPiANW7AqSfQJQ5vk362eQKmd3JrmXsoSRocpNIMnbB9zbceDIWUPmuHFQNMkISqa9DpUvNK6YDpW2s8DfwBK48WFQnhMCgzUBoLy0BrRVe5P0NWjPLdKUsJiR1tR1wGp8IeZwMgx/SrgRvjxuAziNcwLvyathLOcJHLflhRDYGRYFrNET2rJ5yvPLoas0tOj/oL8UpC4JHyTSU+6MNCS4gvKoAB5WiKG+MAQSg0WwLXQ/ZJ3xhao0FxB5hYCbUwAEfhEF3Td8QP2dAOQnPwFlxgrolUVq9TPoaX+ZB2nLc2Gk6awj1MU78HZZwJMid2Byb550JQwVO0NfxlJgdz14vWKeRAiK6DlQF28PLZdcoLNcBIO92bb6GTQ8Q/13RURT6tlH2gvXMlITLYD6uI+gp2ozdF0VQXumM6ivCqGvahM8kPiDItkeGo8tB025GFQ3xFrSr06zI3/4yde7oN7m0sWk5eKWDqK5JWJQvAHac9ygq3Adr9gTNNc3QG85rzPfHe5/7wDtPwuhp/Zz6CjyhaZzwi6ivfetHdH/oP77+3PJQOsuRnqkQdCa4wWqyx6gyecpL64GTaEX7ycXUJz4GJp1B4O0X/Hg0Xp1tFV+8Ei1k6c5coHofxBrrzQinbKYo0SVJ+wn6iurGHlY5gY911aDJnMFaHXXiDp9GQyvtKfUA9QFTtBZ7gPdit0tpFd9OpwwFmlA9D/o9yNLDpxIKmI8PMnNSNtviCLVpYTITzrXEGWaq4qos0WgOPdpCenIF+eRrurjB4k0PXopYZG6gMg/D/gNBUxhAbSAmKMAAAAASUVORK5CYII=" width="18" height="20" alt="公安备案徽标"/>
+      <span data-page-node-id="OgAEGagdlxsKKJVJLfWy7B">京公网安备11010502062722号</span>
+    </a>
+    <a class="beian-link" href="https://beian.miit.gov.cn" target="_blank" rel="noopener" data-page-node-id="GLKiEpkQo7F1vEtYYU0xo0">
+      <span data-page-node-id="nkd17w0EfiURU0ImbAfGBV">京ICP备2026054143号-1</span>
+    </a>
+  </div>
+</footer>
+</body>
+</html>
