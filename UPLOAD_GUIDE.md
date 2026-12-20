@@ -4,10 +4,10 @@
 
 ## 一、推送脚本（推荐，最省事）
 
-仓库根目录的 `一键推送.command` 已配置好（`SFYanming / zhanshiliejin-system`）。
+仓库根目录的 `push.command` 已配置好（`SFYanming / zhanshiliejin-system`）。
 
 1. 先在 GitHub 网页新建仓库（见下方「二、新建仓库」）。
-2. 双击 `一键推送.command`（若打不开：终端里 `chmod +x 一键推送.command` 后再双击）。
+2. 双击 `push.command`（若打不开：终端里 `chmod +x push.command` 后再双击）。
 3. 提示时粘贴你的 GitHub Token（ghp_ 开头），**输入时不显示字符是正常的**。
 4. 回车完成推送。
 
@@ -34,7 +34,7 @@ git push -u origin main             # 首次推送；会提示输入用户名与
 
 ## 四、日常更新代码
 
-改完代码后在仓库目录运行 `一键推送.command`，脚本会自动提交改动再推送，无需重复建仓库。
+改完代码后在仓库目录运行 `push.command`，脚本会自动提交改动再推送，无需重复建仓库。
 
 ## 五、安全须知
 
